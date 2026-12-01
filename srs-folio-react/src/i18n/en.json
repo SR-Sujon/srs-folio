@@ -124,11 +124,18 @@
     "viewAll": "View All Certifications",
     "showing": "Showing {filtered} of {total} certifications",
     "categories": {
-      "graduate": "Graduate Credentials",
+      "programs": "Programs & Specializations",
       "exam": "Professional Examination",
       "training": "Training Programs",
-      "coursera": "Online Courses",
+      "courses": "Online Courses",
       "conference": "Conference & Workshop"
+    },
+    "filters": {
+      "all": "All"
+    },
+    "programTypes": {
+      "financialEngineering": "Financial Engineering Program",
+      "multiProject": "Multi-Project Certificate Program"
     }
   },
   "research": {
@@ -205,9 +212,9 @@
       "keywords": "experience, software engineer, systems architect, distributed systems, full stack developer, AI researcher, Tokyo, career, professional journey"
     },
     "certifications": {
-      "title": "Certifications - SR Sujon | Professional Achievements",
-      "description": "Professional certifications and achievements by Saidur Rahman Sujon including WorldQuant University MSc in Financial Engineering (Foundations), ITEE, B-JET, and specialized systems credentials.",
-      "keywords": "certifications, WorldQuant University, Financial Engineering, quantitative finance, ITEE, B-JET, Coursera, professional development, training programs"
+      "title": "Certifications & Programs - SR Sujon | Professional Achievements",
+      "description": "Explore certifications and programs earned by Saidur Rahman Sujon, including WorldQuant University's Foundations of Financial Engineering and Applied Data Science Lab multi-project certificate with eight end-to-end projects in ETL, machine learning, forecasting, A/B testing, and API deployment.",
+      "keywords": "certifications, certificate programs, specializations, WorldQuant University, Foundations of Financial Engineering, quantitative finance, Applied Data Science Lab, eight data science projects, ETL, machine learning, GARCH forecasting, A/B testing, ITEE, B-JET, Coursera"
     },
     "research": {
       "title": "Publications & Books - SR Sujon | Architecting for Scale & Chaos",
@@ -423,10 +430,10 @@
     },
     "certifications": {
       "categories": {
-        "graduate": "Graduate Credentials",
+        "programs": "Programs & Specializations",
         "exam": "Professional Exam Certifications",
         "training": "Training Programs",
-        "coursera": "Online Course Certifications"
+        "courses": "Online Course Certifications"
       },
       "badges": {
         "Full-Passer": "Full-Passer",
@@ -435,7 +442,9 @@
         "Perfect Attendance (100%)": "Perfect Attendance (100%)",
         "Programming Contest Achievement": "Programming Contest Achievement",
         "8 Graduate Credits": "8 Graduate Credits",
-        "MSc in Financial Engineering": "MSc in Financial Engineering"
+        "MSc in Financial Engineering": "MSc in Financial Engineering",
+        "8 End-to-End Projects": "8 End-to-End Projects",
+        "Applied Data Science": "Applied Data Science"
       },
       "links": {
         "April-2024 Govt Issued Certificate": "April-2024 Govt. Issued Certificate",
@@ -479,8 +488,16 @@
         "9": {
           "title": "Foundations of Financial Engineering",
           "institution": "WorldQuant University",
+          "date": "August 2026",
           "shortDescription": "The first two courses of WorldQuant University's MSc in Financial Engineering (8 Graduate Credits): Financial Markets (MScFE 560 — credit risk, securitization, derivatives & market structure) and Financial Data (MScFE 600 — SVD/PCA linear algebra, yield curves, risk analytics & alternative data with Python).",
           "description": "Foundations of Financial Engineering\nWorldQuant University · 8 Graduate Credits · August 2026\n\nThe first two courses of WorldQuant University's MSc in Financial Engineering, taken as a stackable graduate credential. Together they establish the institutional context of financial markets and the data and mathematical infrastructure that quantitative finance is built on.\n\nFinancial Markets (MScFE 560 — 4 credits)\nAn introduction to professional finance as a system: markets, products, participants, and regulation, and the activities that run through them — trading, financing, brokering, pricing, hedging, optimizing, and managing risk.\n• Credit risk and financing — the mathematics of present and forward value, cash-flow discounting, return and volatility measurement, credit risk factors\n• Securitization and structured credit — collateral pools, LTV and debt-to-income statistics, the mortgage-to-MBS pipeline, moral hazard and the regulatory response\n• Rates, equity, and derivatives — instrument types across asset classes, share valuation, derivative terminology, function, valuation basics, and the specific risks each instrument carries\n• Market structure — buy side versus sell side, brokers, traders, market makers, asset managers; concentration and liquidity risk\n• Model failure and crisis — how sound models produce catastrophic outcomes when their assumptions stop holding\n\nFinancial Data (MScFE 600 — 4 credits)\nThe engineering and quantitative core: sourcing, validating, transforming, and extracting signal from financial and alternative data.\n• Data architecture and integrity — structured, semi-structured, and unstructured financial data; security identifiers (CUSIP, ISIN, SEDOL); transmission protocols (FIX, PTP); the four pillars of data quality; survivorship bias, corporate-action adjustment, and generic/rolled series\n• Fixed income and curve construction — bootstrapping and fitting yield curves via piecewise cubic spline interpolation (avoiding Runge's phenomenon) and the Nelson-Siegel parameterization, including its calibration limits under structural regime shifts\n• Linear algebra for finance — SVD and PCA from first principles: eigendecomposition, Cholesky factorization, full versus economy SVD and their memory/compute trade-offs, condition number and numerical stability, low-rank approximation under Eckart-Young, cumulative variance thresholds, and effective dimensionality via the participation ratio\n• Return and risk analytics — simple versus log returns and time additivity, geometric versus arithmetic means, Sharpe, Treynor and Jensen's alpha, semivariance and downside risk, Expected Shortfall versus VaR and why ES yields a convex optimization surface, normality testing\n• Market microstructure — tick data, VWAP, order-book mechanics, latent liquidity, market impact, spoofing detection\n• Alternative data — text — vector semantics and the distributional hypothesis, TF-IDF and its limits, word2vec embeddings, cosine and Minkowski distances, domain-specific models (FinBERT), Locality-Sensitive Hashing and minhashing for similarity at scale, sentiment pipelines over social and search data\n• Alternative data — news, geospatial, climate — GDELT tone and event data, Non-negative Matrix Factorization for topic modeling, remote sensing and Landsat band composition, NDVI, Geographically Weighted Regression, raster versus vector geodata\n• Preprocessing and modeling at scale — robust scaling versus standardization, outlier detection, sparse matrix formats (CSR), regime detection with Hidden Markov Models, GARCH and hybrid volatility modeling, multi-factor risk models\n\nTooling: Python (NumPy, Pandas, SciPy, scikit-learn, GeoPandas, Folium), Jupyter\nAssessment: graded module quizzes and collaborative group work projects."
+        },
+        "10": {
+          "title": "Applied Data Science Lab",
+          "institution": "WorldQuant University",
+          "date": "December 2026",
+          "shortDescription": "An end-to-end, project-based program by WorldQuant University spanning 8 real-world data science projects: data wrangling & ETL pipelines (SQLite, MongoDB, APIs), supervised/unsupervised ML (regression, decision trees, ensembles, K-Means, PCA), time-series & GARCH volatility forecasting, and A/B testing with Python.",
+          "description": "Applied Data Science Lab\nWorldQuant University · 8 End-to-End Projects · December 2026\n\nA multi-month, hands-on certificate program by WorldQuant University covering applied machine learning and data engineering across 8 real-world datasets. Each end-to-end project includes four self-paced lessons and a programmatically graded assessment, with a 90% pass threshold.\n\nCore Curriculum & 8 Applied Projects:\n• Project 1 — Housing in Mexico: Tabular data ingestion and cleaning (CSV), geospatial and statistical exploratory data analysis (EDA), and correlation analysis of property pricing drivers.\n• Project 2 — Apartment Sales in Buenos Aires: Predictive real estate valuation using Linear and Ridge Regression, scikit-learn imputation/encoding pipelines, and regularization to control overfitting.\n• Project 3 — Air Quality in Nairobi: NoSQL data extraction from MongoDB (pymongo), time-series wrangling, and PM2.5 particulate forecasting with AR/ARMA models and hyperparameter tuning.\n• Project 4 — Earthquake Damage in Nepal: Querying relational SQLite databases and building binary classification pipelines with Logistic Regression and Decision Trees to predict structural vulnerability.\n• Project 5 — Bankruptcy in Poland: Linux command-line data workflows, handling severe class imbalance via resampling, and corporate distress classification with Random Forest and Gradient Boosting.\n• Project 6 — Customer Segmentation in the US: Unsupervised clustering (K-Means, silhouette analysis) and dimensionality reduction via Principal Component Analysis (PCA) on consumer finance data.\n• Project 7 — A/B Testing at WorldQuant University: Experimental design, chi-square statistical hypothesis testing, custom object-oriented Python ETL modules, and interactive data web applications.\n• Project 8 — Volatility Forecasting in India: Financial market data ingestion via web APIs, SQLite persistence, GARCH volatility modeling, and serving predictions through a FastAPI microservice.\n\nTooling: Python (Pandas, NumPy, scikit-learn, statsmodels, arch, Matplotlib, Plotly, pymongo, SQLite, FastAPI), Jupyter, Linux CLI\nAssessment: 8 end-to-end applied data science projects and automated notebook evaluations."
         }
       }
     },

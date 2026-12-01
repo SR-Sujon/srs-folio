@@ -1,20 +1,32 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FaCertificate, FaExternalLinkAlt, FaAward, FaUniversity, FaTrophy, FaArrowRight } from 'react-icons/fa';
+import { FaCertificate, FaExternalLinkAlt, FaUniversity, FaTrophy, FaArrowRight } from 'react-icons/fa';
 import { SiCredly } from 'react-icons/si';
 import { useLanguage } from '../contexts/LanguageContext';
+
+const getCertificationTimestamp = (cert) => {
+  const dates = [...(cert.date || '').matchAll(/(January|February|March|April|May|June|July|August|September|October|November|December)\s+(?:\d{1,2},?\s+)?(\d{4})/gi)];
+  return dates.reduce((latest, match) => {
+    const timestamp = Date.parse(`${match[1]} 1 ${match[2]}`);
+    return Number.isNaN(timestamp) ? latest : Math.max(latest, timestamp);
+  }, 0);
+};
+
+const sortLatestFirst = (certifications) => [...certifications].sort(
+  (a, b) => getCertificationTimestamp(b) - getCertificationTimestamp(a)
+);
 
 const Certifications = ({ featured = false }) => {
   const { t } = useLanguage();
   const certifications = {
-    graduate: [
+    programs: [
       {
         id: 9,
         title: 'Foundations of Financial Engineering',
         institution: 'WorldQuant University',
         date: 'August 2026',
         logos: ['/images/certifications/WQU/wqu_logo.png'],
-        type: 'graduate',
+        type: 'program',
         achievements: [
           { label: '8 Graduate Credits', color: '#0d9488' },
           { label: 'MSc in Financial Engineering', color: '#4f46e5' }
@@ -33,6 +45,32 @@ const Certifications = ({ featured = false }) => {
         ],
         shortDescription: "The first two courses of WorldQuant University's MSc in Financial Engineering (8 Graduate Credits): Financial Markets (MScFE 560 — credit risk, securitization, derivatives & market structure) and Financial Data (MScFE 600 — SVD/PCA linear algebra, yield curves, risk analytics & alternative data with Python).",
         description: "The first two courses of WorldQuant University's MSc in Financial Engineering (8 Graduate Credits): Financial Markets (MScFE 560 — credit risk, securitization, derivatives & market structure) and Financial Data (MScFE 600 — SVD/PCA linear algebra, yield curves, risk analytics & alternative data with Python)."
+      },
+      {
+        id: 10,
+        title: 'Applied Data Science Lab',
+        institution: 'WorldQuant University',
+        date: 'December 2026',
+        badge: '/images/certifications/WQU/applied-data-science-lab.2.png',
+        type: 'program',
+        achievements: [
+          { label: '8 End-to-End Projects', color: '#0891b2' },
+          { label: 'Applied Data Science', color: '#0d9488' }
+        ],
+        certificates: [
+          {
+            title: 'Certificate of Completion',
+            url: '/images/certifications/WQU/AppliedDataScienceLab20261201-21-oc93qe.pdf',
+            color: '#0891b2'
+          },
+          {
+            title: 'Credly Verification',
+            url: 'https://www.credly.com/badges/dabfcabb-dd08-49ef-8b8a-0fbea3bb9a12/public_url',
+            color: '#FF6B00'
+          }
+        ],
+        shortDescription: "An end-to-end, project-based program by WorldQuant University spanning 8 real-world data science projects: data wrangling & ETL pipelines (SQLite, MongoDB, APIs), supervised/unsupervised ML (regression, decision trees, ensembles, K-Means, PCA), time-series & GARCH volatility forecasting, and A/B testing with Python.",
+        description: "An end-to-end, project-based program by WorldQuant University spanning 8 real-world data science projects: data wrangling & ETL pipelines (SQLite, MongoDB, APIs), supervised/unsupervised ML (regression, decision trees, ensembles, K-Means, PCA), time-series & GARCH volatility forecasting, and A/B testing with Python."
       }
     ],
     exam: [
@@ -100,7 +138,7 @@ const Certifications = ({ featured = false }) => {
         description: 'N5 to N4 level Japanese Language Proficiency, Japanese Culture and Business Manners, IT skills including Project Management techniques, Github collaboration, Developed a Full-Stack Online Learning Management System with Next.js, PostgreSQL and Microservice Architecture. Participated in B-JET Programming Contest.'
       }
     ],
-    coursera: [
+    courses: [
       {
         id: 4,
         title: 'Prompt Engineering for ChatGPT',
@@ -161,7 +199,14 @@ const Certifications = ({ featured = false }) => {
     ]
   };
 
-  const totalCertsCount = (certifications.graduate?.length || 0) + certifications.exam.length + certifications.training.length + certifications.coursera.length;
+  const programs = sortLatestFirst(certifications.programs);
+  const exams = sortLatestFirst(certifications.exam);
+  const training = sortLatestFirst(certifications.training);
+  const courses = sortLatestFirst(certifications.courses);
+  const totalCertsCount = programs.length + exams.length + training.length + courses.length;
+  const displayedCertsCount = featured
+    ? programs.length + exams.slice(0, 1).length + training.slice(0, 2).length + courses.slice(0, 2).length
+    : totalCertsCount;
 
   const CertificateCard = ({ cert, index, category }) => (
     <motion.div
@@ -175,7 +220,7 @@ const Certifications = ({ featured = false }) => {
       <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg dark:shadow-gray-950/40 hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-800 h-full flex flex-col">
         {/* Decorative Header */}
         <div className={`h-2 ${
-          category === 'graduate' ? 'bg-gradient-to-r from-emerald-500 to-teal-600' :
+          category === 'program' ? 'bg-gradient-to-r from-emerald-500 to-teal-600' :
           category === 'exam' ? 'bg-gradient-to-r from-yellow-400 to-orange-500' :
           category === 'training' ? 'bg-gradient-to-r from-blue-500 to-purple-600' :
           'bg-gradient-to-r from-green-400 to-blue-500'
@@ -229,7 +274,7 @@ const Certifications = ({ featured = false }) => {
 
           {/* Date */}
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
-            {cert.date}
+            {cert.date ? t(`items.certifications.items.${cert.id}.date`, cert.date) : null}
           </p>
 
           {/* Achievements (for graduate / exam / awards) */}
@@ -321,8 +366,8 @@ const Certifications = ({ featured = false }) => {
           <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto text-lg">{t('certifications.subtitle')}</p>
         </motion.div>
 
-        {/* Graduate Credentials */}
-        {certifications.graduate && certifications.graduate.length > 0 && (
+        {/* Programs & Specializations */}
+        {programs.length > 0 && (
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -331,33 +376,15 @@ const Certifications = ({ featured = false }) => {
           >
             <div className="flex items-center gap-3 mb-8">
               <div className="h-1 w-12 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-full"></div>
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100">{t('certifications.categories.graduate', 'Graduate Credentials')}</h3>
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100">{t('certifications.categories.programs', 'Programs & Specializations')}</h3>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-              {(featured ? certifications.graduate.slice(0, 1) : certifications.graduate).map((cert, index) => (
-                <CertificateCard key={cert.id} cert={cert} index={index} category="graduate" />
+              {(featured ? programs.slice(0, 2) : programs).map((cert, index) => (
+                <CertificateCard key={cert.id} cert={cert} index={index} category="program" />
               ))}
             </div>
           </motion.div>
         )}
-
-        {/* Professional Exam Certifications */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <div className="flex items-center gap-3 mb-8">
-            <div className="h-1 w-12 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full"></div>
-            <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100">{t('certifications.categories.exam')}</h3>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-            {(featured ? certifications.exam.slice(0, 1) : certifications.exam).map((cert, index) => (
-              <CertificateCard key={cert.id} cert={cert} index={index} category="exam" />
-            ))}
-          </div>
-        </motion.div>
 
         {/* Professional Training Certifications */}
         <motion.div
@@ -371,8 +398,26 @@ const Certifications = ({ featured = false }) => {
             <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100">{t('certifications.categories.training')}</h3>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-            {(featured ? certifications.training.slice(0, 2) : certifications.training).map((cert, index) => (
+            {(featured ? training.slice(0, 2) : training).map((cert, index) => (
               <CertificateCard key={cert.id} cert={cert} index={index} category="training" />
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Professional Exam Certifications */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="mb-16"
+        >
+          <div className="flex items-center gap-3 mb-8">
+            <div className="h-1 w-12 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full"></div>
+            <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100">{t('certifications.categories.exam')}</h3>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+            {(featured ? exams.slice(0, 1) : exams).map((cert, index) => (
+              <CertificateCard key={cert.id} cert={cert} index={index} category="exam" />
             ))}
           </div>
         </motion.div>
@@ -385,11 +430,11 @@ const Certifications = ({ featured = false }) => {
         >
           <div className="flex items-center gap-3 mb-8">
             <div className="h-1 w-12 bg-gradient-to-r from-green-400 to-blue-500 rounded-full"></div>
-            <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100">{t('certifications.categories.coursera')}</h3>
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100">{t('certifications.categories.courses')}</h3>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {(featured ? certifications.coursera.slice(0, 2) : certifications.coursera).map((cert, index) => (
-              <CertificateCard key={cert.id} cert={cert} index={index} category="coursera" />
+            {(featured ? courses.slice(0, 2) : courses).map((cert, index) => (
+              <CertificateCard key={cert.id} cert={cert} index={index} category="courses" />
             ))}
           </div>
         </motion.div>
@@ -413,8 +458,8 @@ const Certifications = ({ featured = false }) => {
                 <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
               </motion.button>
             </Link>
-            <p className="text-gray-500 mt-3 text-sm">
-              Showing {Math.min(6, totalCertsCount)} of {totalCertsCount} certifications
+            <p className="text-gray-500 dark:text-gray-400 mt-3 text-sm">
+              {t('certifications.showing', { filtered: displayedCertsCount, total: totalCertsCount })}
             </p>
           </motion.div>
         )}
