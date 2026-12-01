@@ -124,11 +124,18 @@
     "viewAll": "全ての資格を見る",
     "showing": "{total}件中{filtered}件の資格を表示",
     "categories": {
-      "graduate": "大学院認定プログラム",
+      "programs": "認定プログラム・専門コース",
       "exam": "専門試験資格",
       "training": "研修プログラム",
-      "coursera": "オンラインコース認定",
+      "courses": "オンラインコース認定",
       "conference": "学会・ワークショップ"
+    },
+    "filters": {
+      "all": "すべて"
+    },
+    "programTypes": {
+      "financialEngineering": "金融工学プログラム",
+      "multiProject": "複数プロジェクト型認定プログラム"
     }
   },
   "research": {
@@ -205,9 +212,9 @@
       "keywords": "職歴, ソフトウェアエンジニア, システムアーキテクト, 分散システム, フルスタック開発者, AI研究者, キャリア, 東京"
     },
     "certifications": {
-      "title": "資格 - SR Sujon | 専門資格・実績",
-      "description": "スジョン エムディ サイドゥル ラーマンの専門資格と実績。WorldQuant University 金融工学修士課程（Foundations）、ITEE、B-JET、Courseraコースなど。",
-      "keywords": "資格, WorldQuant University, 金融工学, クオンツ, ITEE, B-JET, Coursera, 専門資格, 研修プログラム"
+      "title": "資格・認定プログラム - SR Sujon | 専門資格・実績",
+      "description": "スジョン エムディ サイドゥル ラーマンの資格・認定プログラム。WorldQuant Universityの金融工学基礎と、ETL・機械学習・時系列予測・A/Bテスト・APIデプロイを扱う8つの実践課題を含むApplied Data Science Lab認定プログラムなどを紹介します。",
+      "keywords": "資格, 認定プログラム, 専門コース, WorldQuant University, 金融工学基礎, クオンツ, Applied Data Science Lab, 応用データサイエンス, 8つの実践プロジェクト, ETL, 機械学習, GARCH予測, A/Bテスト, ITEE, B-JET, Coursera"
     },
     "research": {
       "title": "出版著書 & 研究論文 - SR Sujon | Architecting for Scale & Chaos & AI研究",
@@ -423,10 +430,10 @@
     },
     "certifications": {
       "categories": {
-        "graduate": "大学院認定プログラム (Graduate Credentials)",
+        "programs": "認定プログラム・専門コース",
         "exam": "専門試験資格",
         "training": "研修プログラム",
-        "coursera": "オンラインコース認定"
+        "courses": "オンラインコース認定"
       },
       "badges": {
         "Full-Passer": "全科目合格 (Full-Passer)",
@@ -435,7 +442,9 @@
         "Perfect Attendance (100%)": "皆勤賞 (100%)",
         "Programming Contest Achievement": "プログラミングコンテスト入賞",
         "8 Graduate Credits": "大学院8単位取得 (8 Graduate Credits)",
-        "MSc in Financial Engineering": "金融工学修士課程 (MSc FE)"
+        "MSc in Financial Engineering": "金融工学修士課程 (MSc FE)",
+        "8 End-to-End Projects": "8つの実践プロジェクト (8 Projects)",
+        "Applied Data Science": "応用データサイエンス (Applied Data Science)"
       },
       "links": {
         "April-2024 Govt Issued Certificate": "2024年4月 政府発行合格証書",
@@ -479,8 +488,16 @@
         "9": {
           "title": "金融工学基礎 (Foundations of Financial Engineering)",
           "institution": "WorldQuant University",
+          "date": "2026年8月",
           "shortDescription": "WorldQuant University（米国）金融工学修士課程（MSc in Financial Engineering）の最初の2コース（計8単位）で構成される大学院認定プログラム。金融市場論（MScFE 560: 信用リスク・証券化・デリバティブ・市場構造）および金融データ工学（MScFE 600: SVD/PCA線形代数・イールドカーブ構築・リスク分析・Pythonによるオルタナティブデータ）を修了。",
           "description": "Foundations of Financial Engineering（金融工学基礎）\nWorldQuant University · 大学院8単位取得 · 2026年8月\n\nWorldQuant University（米国）の金融工学修士課程（MSc in Financial Engineering）における最初の2コース（計8単位）で構成されるスタッカブル大学院認定プログラム。金融市場の制度的枠組みと、計量ファイナンス（クオンツ）の基盤となる数学・データエンジニアリング基盤を体系的に確立。\n\n金融市場論（MScFE 560 — 4単位）\nプロフェッショナル金融システムの全体像（市場、金融商品、参加者、規制、トレーディング、ファイナンス、ブローカレッジ、プライシング、ヘッジ、最適化、リスク管理）の探求。\n• 信用リスクとファイナンス — 現在価値・将来価値の数学、キャッシュフロー割引、リターン・ボラティリティ測定、信用リスク要因\n• 証券化と構造化信用 — 担保プール、LTV・DTI統計、住宅ローンからMBSへのパイプライン、モラルハザードと規制対応\n• 金利・株式・デリバティブ — 資産クラス全般の金融商品、株式評価、デリバティブの用語・機能・評価基礎および各商品の固有リスク\n• 市場構造 — バイサイド vs セルサイド、ブローカー、トレーダー、マーケットメイカー、アセットマネージャー、集中度・流動性リスク\n• モデル破綻と危機 — 前提条件が崩れた際に堅牢なモデルがいかに破滅的な結果を生むかの検証\n\n金融データ工学（MScFE 600 — 4単位）\n金融データおよびオルタナティブデータからのシグナル抽出・検証・変換・モデリングを行う計量・データ工学のコア。\n• データアーキテクチャと完全性 — 構造化・半構造化・非構造化データ、証券識別コード（CUSIP、ISIN、SEDOL）、通信プロトコル（FIX、PTP）、データ品質の4本柱、生存者バイアス、コーポレートアクション調整、ロールオーバー系列\n• 確定利付証券とイールドカーブ構築 — 区分3次スプライン補間によるブートストラップとフィッティング（ルンゲ現象の回避）、Nelson-Siegelパラメータ推定と構造変化下でのキャリブレーション限界\n• 金融のための線形代数 — 第一原理からのSVDとPCA：固有値分解、コレスキー分解、フルSVD vs エコノミーSVDの計算コスト比較、条件数と数値安定性、Eckart-Youngの低ランク近似、累積寄与率閾値、Participation Ratioによる実効次元数\n• リターン・リスク分析 — 単純リターン vs 対数リターンと時間加法性、幾何平均 vs 算術平均、シャープレシオ、トレイナー指数、イェンセンのアルファ、下方偏差・セミバリアンス、Expected Shortfall vs VaR（凸最適化曲面）、正規性検定\n• 市場微視的構造 — ティックデータ、VWAP、オーダーブック（板情報）力学、潜在的流動性、マーケットインパクト、スプーフィング検知\n• オルタナティブデータ（テキスト） — ベクトル意味論と分布仮説、TF-IDFとその限界、word2vec埋め込み、コサイン/ミンコフスキー距離、ドメイン特化モデル（FinBERT）、Locality-Sensitive Hashing（LSH）とMinHashによる大規模類似度検索、感情分析パイプライン\n• オルタナティブデータ（ニュース・地理空間・気候） — GDELTトーン/イベントデータ、トピックモデル（NMF）、リモートセンシングとLandsatバンド合成、NDVI、地理的加重回帰（GWR）、ラスタ vs ベクタ地理データ\n• 大規模前処理とモデリング — Robust Scaling vs 標準化、外れ値検知、CSRスパース行列フォーマット、隠れマルコフモデル（HMM）レジーム検出、GARCH・ハイブリッドボラティリティモデリング、マルチファクターリスクモデル\n\n使用技術・ツール: Python (NumPy, Pandas, SciPy, scikit-learn, GeoPandas, Folium), Jupyter\n評価方法: 各モジュール採点クイズおよび共同グループワークプロジェクト"
+        },
+        "10": {
+          "title": "応用データサイエンスラボ (Applied Data Science Lab)",
+          "institution": "WorldQuant University",
+          "date": "2026年12月",
+          "shortDescription": "WorldQuant University（米国）による8つの実践プロジェクトで構成される応用データサイエンスプログラム。SQLite・MongoDB・Web APIを用いたETLパイプライン構築、教師あり・教師なし機械学習（回帰、決定木、アンサンブル学習、K-Means、PCA）、時系列・GARCHボラティリティ予測、A/BテストまでをPythonで一貫実装。",
+          "description": "Applied Data Science Lab（応用データサイエンスラボ）\nWorldQuant University · 8つの実践プロジェクト · 2026年12月\n\nWorldQuant University（米国）が提供する複数月にわたる実践型データサイエンス認定プログラム。経済・環境・金融分野の8つの実データセットを用いた各プロジェクトは、4つの自習型レッスンとプログラム採点式評価で構成され、合格には90%以上が必要です。データ収集・前処理からモデリング、統計検証、APIデプロイまでを実践します。\n\nカリキュラムと8つの実践プロジェクト:\n• プロジェクト1 — メキシコの住宅市場分析: CSVデータの取り込みとクレンジング、地理空間・統計的探索的データ分析（EDA）、不動産価格要因の相関分析\n• プロジェクト2 — ブエノスアイレスのマンション価格予測: 線形回帰・Ridge回帰による価格予測モデルの構築、scikit-learnパイプライン（欠損値補完・カテゴリエンコーディング）、過学習の抑制\n• プロジェクト3 — ナイロビの大気質予測: MongoDB（pymongo）からのNoSQLデータ抽出、時系列データ処理、AR/ARMAモデルとハイパーパラメータ調整によるPM2.5濃度予測\n• プロジェクト4 — ネパールの地震被害予測: SQLiteリレーショナルデータベースへのクエリ実行、ロジスティック回帰および決定木を用いた建物損壊リスクの二値分類\n• プロジェクト5 — ポーランド企業の倒産予測: Linux CLIを用いたデータ処理、リサンプリングによる不均衡データ対策、Random Forest・Gradient Boostingと適合率/再現率による企業財務リスク評価\n• プロジェクト6 — 米国の顧客セグメンテーション: 消費者金融データに対するK-Meansクラスタリング、シルエット分析、主成分分析（PCA）による次元削減と可視化\n• プロジェクト7 — WorldQuant UniversityにおけるA/Bテスト: 実験設計、カイ二乗検定による統計的仮説検証、カスタムPython ETLクラスの実装、インタラクティブWebアプリケーション開発\n• プロジェクト8 — インド市場のボラティリティ予測: Web APIからの金融市場データ取得、SQLite永続化、GARCHモデルによる変動率予測、FastAPIを用いた予測マイクロサービス構築\n\n使用技術・ツール: Python (Pandas, NumPy, scikit-learn, statsmodels, arch, Matplotlib, Plotly, pymongo, SQLite, FastAPI), Jupyter, Linux CLI\n評価方法: 8つのエンドツーエンド実践プロジェクトおよび自動採点ノートブック評価"
         }
       }
     },

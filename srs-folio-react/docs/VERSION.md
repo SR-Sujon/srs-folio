@@ -25,11 +25,17 @@ npm run version:major   # Breaking changes: 3.2.0 → 4.0.0
 
 ## Current Version
 
-**v3.4.2** - Executive Single-Page Resume Integration, Interactive Dropdown, and Showcase Hyperlinks
+**v3.4.3** - WorldQuant University Applied Data Science Lab Program, Certification Sorting, and SEO Updates
 
 The version is displayed in the footer of the website and stored in `package.json`.
 
-### Latest Changes (v3.4.2)
+### Latest Changes (v3.4.3)
+- Added the WorldQuant University Applied Data Science Lab as an eight-project certificate program alongside Foundations of Financial Engineering.
+- Sorted certifications newest-first using available achievement dates.
+- Updated certification page metadata and search keywords in English and Japanese.
+- Added Applied Data Science Lab to the one-page resume under Certifications & Awards.
+
+### Previous Changes (v3.4.2)
 - **Executive Single-Page Resume (`SR_Sujon_Resume.pdf` & `.html`)**:
   - Rebuilt a strict single-page A4 resume balancing engineering leadership, distributed systems (WMS, microservices, Docker/K8s), and published clinical AI research.
   - Implemented crisp inline SVG micro-icons across contact methods (Tokyo, Email, Portfolio, LinkedIn, GitHub, Google Scholar).

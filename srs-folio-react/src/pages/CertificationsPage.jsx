@@ -6,6 +6,14 @@ import { SiCredly } from 'react-icons/si';
 import SEO from '../components/SEO';
 import { useLanguage } from '../contexts/LanguageContext';
 
+const getCertificationTimestamp = (cert) => {
+  const dates = [...(cert.date || '').matchAll(/(January|February|March|April|May|June|July|August|September|October|November|December)\s+(?:\d{1,2},?\s+)?(\d{4})/gi)];
+  return dates.reduce((latest, match) => {
+    const timestamp = Date.parse(`${match[1]} 1 ${match[2]}`);
+    return Number.isNaN(timestamp) ? latest : Math.max(latest, timestamp);
+  }, 0);
+};
+
 const CertificationsPage = () => {
   const { t } = useLanguage();
   const [filter, setFilter] = useState('All');
@@ -26,14 +34,15 @@ const CertificationsPage = () => {
   }, []);
 
   const certData = {
-    graduate: [
+    programs: [
       {
         id: 9,
         title: 'Foundations of Financial Engineering',
         institution: 'WorldQuant University',
         date: 'August 2026',
         logos: ['/images/certifications/WQU/wqu_logo.png'],
-        type: 'Graduate Credential',
+        type: 'Programs & Specializations',
+        programType: 'financialEngineering',
         achievements: [
           { label: '8 Graduate Credits', color: '#0d9488' },
           { label: 'MSc in Financial Engineering', color: '#4f46e5' }
@@ -76,6 +85,48 @@ The engineering and quantitative core: sourcing, validating, transforming, and e
 
 Tooling: Python (NumPy, Pandas, SciPy, scikit-learn, GeoPandas, Folium), Jupyter
 Assessment: graded module quizzes and collaborative group work projects.`
+      },
+      {
+        id: 10,
+        title: 'Applied Data Science Lab',
+        institution: 'WorldQuant University',
+        date: 'December 2026',
+        badge: '/images/certifications/WQU/applied-data-science-lab.2.png',
+        type: 'Programs & Specializations',
+        programType: 'multiProject',
+        achievements: [
+          { label: '8 End-to-End Projects', color: '#0891b2' },
+          { label: 'Applied Data Science', color: '#0d9488' }
+        ],
+        certificates: [
+          {
+            title: 'Certificate of Completion',
+            url: '/images/certifications/WQU/AppliedDataScienceLab20261201-21-oc93qe.pdf',
+            color: '#0891b2'
+          },
+          {
+            title: 'Credly Verification',
+            url: 'https://www.credly.com/badges/dabfcabb-dd08-49ef-8b8a-0fbea3bb9a12/public_url',
+            color: '#FF6B00'
+          }
+        ],
+        description: `Applied Data Science Lab
+WorldQuant University · 8 End-to-End Projects · December 2026
+
+A multi-month, hands-on certificate program by WorldQuant University covering applied machine learning and data engineering across 8 real-world datasets. Each end-to-end project includes four self-paced lessons and a programmatically graded assessment, with a 90% pass threshold.
+
+Core Curriculum & 8 Applied Projects:
+• Project 1 — Housing in Mexico: Tabular data ingestion and cleaning (CSV), geospatial and statistical exploratory data analysis (EDA), and correlation analysis of property pricing drivers.
+• Project 2 — Apartment Sales in Buenos Aires: Predictive real estate valuation using Linear and Ridge Regression, scikit-learn imputation/encoding pipelines, and regularization to control overfitting.
+• Project 3 — Air Quality in Nairobi: NoSQL data extraction from MongoDB (pymongo), time-series wrangling, and PM2.5 particulate forecasting with AR/ARMA models and hyperparameter tuning.
+• Project 4 — Earthquake Damage in Nepal: Querying relational SQLite databases and building binary classification pipelines with Logistic Regression and Decision Trees to predict structural vulnerability.
+• Project 5 — Bankruptcy in Poland: Linux command-line data workflows, handling severe class imbalance via resampling, and corporate distress classification with Random Forest and Gradient Boosting.
+• Project 6 — Customer Segmentation in the US: Unsupervised clustering (K-Means, silhouette analysis) and dimensionality reduction via Principal Component Analysis (PCA) on consumer finance data.
+• Project 7 — A/B Testing at WorldQuant University: Experimental design, chi-square statistical hypothesis testing, custom object-oriented Python ETL modules, and interactive data web applications.
+• Project 8 — Volatility Forecasting in India: Financial market data ingestion via web APIs, SQLite persistence, GARCH volatility modeling, and serving predictions through a FastAPI microservice.
+
+Tooling: Python (Pandas, NumPy, scikit-learn, statsmodels, arch, Matplotlib, Plotly, pymongo, SQLite, FastAPI), Jupyter, Linux CLI
+Assessment: 8 end-to-end applied data science projects and automated notebook evaluations.`
       }
     ],
     exam: [
@@ -136,7 +187,7 @@ Assessment: graded module quizzes and collaborative group work projects.`
         description: 'N5 to N4 level Japanese Language Proficiency, Japanese Culture and Business Manners, IT skills including Project Management techniques, Github collaboration, Developed a Full-Stack Online Learning Management System with Next.js, PostgreSQL and Microservice Architecture. Participated in B-JET Programming Contest.'
       }
     ],
-    coursera: [
+    courses: [
       {
         id: 4,
         title: 'Prompt Engineering for ChatGPT',
@@ -190,14 +241,26 @@ Assessment: graded module quizzes and collaborative group work projects.`
     ]
   };
 
-  const allCertifications = [...certData.graduate, ...certData.exam, ...certData.training, ...certData.coursera];
-  const categories = ['All', 'Graduate Credential', 'Government Certification', 'Professional Training', 'Online Course'];
+  const allCertifications = [...certData.programs, ...certData.exam, ...certData.training, ...certData.courses]
+    .sort((a, b) => getCertificationTimestamp(b) - getCertificationTimestamp(a));
+  const categories = [
+    { value: 'All', label: t('certifications.filters.all') },
+    { value: 'Programs & Specializations', label: t('certifications.categories.programs') },
+    { value: 'Government Certification', label: t('certifications.categories.exam') },
+    { value: 'Professional Training', label: t('certifications.categories.training') },
+    { value: 'Online Course', label: t('certifications.categories.courses') }
+  ];
 
   const filteredCertifications = allCertifications.filter(cert => {
     const matchesCategory = filter === 'All' || cert.type === filter;
-    const matchesSearch = cert.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         cert.institution.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         cert.description.toLowerCase().includes(searchTerm.toLowerCase());
+    const query = searchTerm.toLowerCase();
+    const localizedTitle = t(`items.certifications.items.${cert.id}.title`, cert.title).toLowerCase();
+    const localizedDesc = t(`items.certifications.items.${cert.id}.description`, cert.description).toLowerCase();
+    const matchesSearch = cert.title.toLowerCase().includes(query) ||
+                         localizedTitle.includes(query) ||
+                         cert.institution.toLowerCase().includes(query) ||
+                         cert.description.toLowerCase().includes(query) ||
+                         localizedDesc.includes(query);
     return matchesCategory && matchesSearch;
   });
 
@@ -252,17 +315,17 @@ Assessment: graded module quizzes and collaborative group work projects.`
             <div className="flex flex-wrap gap-3 justify-center">
               {categories.map((category) => (
                 <motion.button
-                  key={category}
-                  onClick={() => setFilter(category)}
+                  key={category.value}
+                  onClick={() => setFilter(category.value)}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
-                    filter === category
+                    filter === category.value
                       ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
                       : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-2 border-gray-200 dark:border-gray-700 hover:border-blue-400'
                   }`}
                 >
-                  {category}
+                  {category.label}
                 </motion.button>
               ))}
             </div>
@@ -292,7 +355,7 @@ Assessment: graded module quizzes and collaborative group work projects.`
                 <div className="p-8">
                   {/* Type Badge */}
                   <span className="inline-block px-4 py-1 bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 rounded-full text-sm font-semibold mb-4 border border-transparent dark:border-blue-800/40">
-                    {cert.type}
+                    {cert.programType ? t(`certifications.programTypes.${cert.programType}`) : cert.type}
                   </span>
 
                   {/* Title & Institution */}
@@ -300,7 +363,9 @@ Assessment: graded module quizzes and collaborative group work projects.`
                     {t(`items.certifications.items.${cert.id}.title`, cert.title)}
                   </h3>
                   <p className="text-lg text-blue-600 dark:text-blue-400 font-semibold mb-2">{cert.institution}</p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">{cert.date}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                    {cert.date ? t(`items.certifications.items.${cert.id}.date`, cert.date) : null}
+                  </p>
 
                   {/* Achievements badges (if exists) */}
                   {cert.achievements && (
