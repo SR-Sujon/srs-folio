@@ -45,7 +45,7 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
 - **Search & Filter**: Real-time filtering on Portfolio, Certifications, Research pages
 - **Category Filters**: Multi-category support with active state indicators
 - **Timeline Layout**: Professional experience with company logos and badges
-- **Certification Gallery**: Grid layout with graduate credential (WorldQuant University Foundations of Financial Engineering), exam, training, and course categorization
+- **Certification Gallery**: Grid layout grouped into Programs & Specializations (including both WorldQuant University credentials), professional exams, training, and online courses; latest-first ordering uses available achievement dates
 - **Publication Cards**: Research papers (MonBarta ICSECS 2025, BSMDD, ELSEVIER) with ResearchGate, IEEE Xplore, Presenter Certificates, Slides, and DOI links
 - **Intersection Observer**: Navbar active state based on visible sections
 - **TypeScript-Ready**: Modern tooling with Vite 8 and ESLint
@@ -79,7 +79,7 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
 ### DevOps & Tools
 - **[ESLint 9.18.0](https://eslint.org/)** - Code linting
 - **[PostCSS](https://postcss.org/)** - CSS processing with Tailwind
-- **Git** - Version control on branch `renovate/srs-folio-2`
+- **Git** - Version control on branch `feature/wqu-certification-seo-v3-4-3`
 
 ## 📦 Installation & Setup
 
@@ -212,13 +212,13 @@ npm run test:report   # View HTML report
 
 ## 📊 Project Stats
 
-- **Version**: 3.2.7
+- **Version**: 3.4.3
 - **Supported Languages**: 2 (English 🇺🇸 & Japanese 🇯🇵 with Navbar switcher)
 - **Total Components**: 15+
 - **Total Pages**: 5 (1 landing + 4 dedicated)
 - **Projects Showcased**: 13
 - **Work Experience**: 4 positions
-- **Certifications**: 8 credentials
+- **Certifications**: 10 credentials
 - **Research Papers**: 3 publications
 - **Test Coverage**: 32 tests (100% passing)
 - **Dependencies**: 221 packages, 0 vulnerabilities
@@ -262,7 +262,7 @@ This project is deployed on **Vercel** with automatic deployments.
 
 - **Live Site**: [sr-sujon.com](https://sr-sujon.com)
 - **Repository**: [SR-Sujon/srs-folio](https://github.com/SR-Sujon/srs-folio)
-- **Branch**: `renovate/srs-folio-2`
+- **Branch**: `feature/wqu-certification-seo-v3-4-3`
 - **React**: [react.dev](https://react.dev/)
 - **Vite**: [vite.dev](https://vite.dev/)
 - **Tailwind CSS**: [tailwindcss.com](https://tailwindcss.com/)
