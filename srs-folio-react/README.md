@@ -45,7 +45,7 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
 - **Visitor Tracking**: Serverless visitor analytics with country detection and top 10 display
 - **Search & Filter**: Real-time filtering on Portfolio, Certifications, Research pages
 - **Category Filters**: Multi-category support with active state indicators
-- **Certification Gallery**: Grid layout with graduate credential (WorldQuant University Foundations of Financial Engineering), exam, training, and course categorization
+- **Certification Gallery**: Grid layout grouped into Programs & Specializations (including both WorldQuant University credentials), professional exams, training, and online courses; latest-first ordering uses available achievement dates
 - **Publication Cards**: Research papers with ResearchGate, IEEE Xplore, Presenter Certificates, Slides, and DOI links
 - **Intersection Observer**: Navbar active state based on visible sections
 - **TypeScript-Ready**: Modern tooling with Vite 8 and ESLint
@@ -79,7 +79,7 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
 ### DevOps & Tools
 - **[ESLint 9.18.0](https://eslint.org/)** - Code linting
 - **[PostCSS](https://postcss.org/)** - CSS processing with Tailwind
-- **Git** - Version control on branch `renovate/srs-folio-2`
+- **Git** - Version control on branch `feature/wqu-certification-seo-v3-4-3`
 
 ## 📦 Installation & Setup
 
@@ -216,7 +216,7 @@ Components support a `featured` prop to display limited items on the homepage:
 // HomePage - Shows featured items
 <Portfolio featured={true} />  // Shows 6 of 13 projects
 <Experience featured={true} /> // Shows 4 positions
-<Certifications featured={true} /> // Shows 6 of 8 certifications
+<Certifications featured={true} /> // Shows 7 of 10 certifications
 <Research featured={true} />   // Shows 2 of 3 publications
 
 // Dedicated Pages - Shows all items
@@ -331,8 +331,8 @@ Uses `useLocation()` to detect current route and `IntersectionObserver` for acti
 - View All button → `/certifications`
 
 #### CertificationsPage (Dedicated)
-- All 8 credentials with category filtering
-- 4 filters: All, Government Certification, Professional Training, Online Course
+- All 10 credentials with newest-first ordering and category filtering
+- 5 filters: All, Programs & Specializations, Government Certification, Professional Training, Online Course
 - Search by certification name
 - Card layout with institution logos (BD-ITEC, North South University, University of Miyazaki, Vanderbilt University, University of Michigan, Google)
 - Details: Issue date, skills learned
@@ -532,12 +532,12 @@ npm run build
 
 ## 📊 Project Stats
 
-- **Version**: 2.1.1
+- **Version**: 3.4.3
 - **Total Components**: 15+
 - **Total Pages**: 5 (1 landing + 4 dedicated)
 - **Projects Showcased**: 12
 - **Work Experience**: 3 positions
-- **Certifications**: 6+ credentials
+- **Certifications**: 10 credentials
 - **Research Papers**: 2 publications
 - **Test Coverage**: 32 tests (100% passing)
 - **Dependencies**: 221 packages, 0 vulnerabilities
@@ -558,7 +558,7 @@ Additional documentation is available in the [`docs/`](./docs/) folder:
 
 - **Live Site**: [sr-sujon.com](https://sr-sujon.com)
 - **Repository**: [SR-Sujon/srs-folio](https://github.com/SR-Sujon/srs-folio)
-- **Branch**: `renovate/srs-folio-2`
+- **Branch**: `feature/wqu-certification-seo-v3-4-3`
 - **React**: [react.dev](https://react.dev/)
 - **Vite**: [vite.dev](https://vite.dev/)
 - **Tailwind CSS**: [tailwindcss.com](https://tailwindcss.com/)
@@ -585,7 +585,7 @@ This project is licensed under the terms specified in [LICENSE-free.txt](../LICE
 
 ## 📌 Version Management
 
-Current Version: **v1.0.0**
+Current Version: **v3.4.3**
 
 This project follows [Semantic Versioning](https://semver.org/). The version is displayed in the website footer and managed through `package.json`.
 
@@ -643,7 +643,7 @@ The project includes:
 ✅ Education section with timeline
 ✅ Portfolio section with project showcase
 ✅ Experience section with company history
-✅ Certifications section (Exam, Training, Coursera)
+✅ Certifications section (Programs & Specializations, Exams, Training, Online Courses)
 ✅ Research publications section
 ✅ Contact form with Formspree integration
 ✅ Footer with social links
