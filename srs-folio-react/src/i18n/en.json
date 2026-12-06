@@ -55,7 +55,8 @@
     "resumeWeb": "Web View",
     "cvTitle": "Curriculum Vitae",
     "cvBadge": "Full CV",
-    "cvDesc": "Comprehensive publications, research & career",
+    "cvDesc": "Current role, research, publications & achievements",
+    "cvWeb": "Web View",
     "cvPdf": "PDF",
     "getInTouch": "Get In Touch"
   },
