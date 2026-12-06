@@ -264,10 +264,21 @@ const Hero = () => {
                               </div>
                             </div>
 
-                            {/* CV Action */}
-                            <div className="mt-2.5 pt-2 border-t border-purple-100/80 dark:border-purple-900/40 flex items-center justify-end">
+                            {/* CV Actions */}
+                            <div className="mt-2.5 pt-2 border-t border-purple-100/80 dark:border-purple-900/40 flex items-center gap-2 justify-end">
                               <a
-                                href="/files/CV/SRS_CVS_Latest.pdf"
+                                href="/files/CV/SR_Sujon_CV.html"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setIsDropdownOpen(false)}
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-lg text-purple-700 dark:text-purple-300 bg-purple-100/70 dark:bg-purple-900/40 hover:bg-purple-200 dark:hover:bg-purple-800/60 transition-colors cursor-pointer"
+                                title="View the full CV in your browser"
+                              >
+                                <FaExternalLinkAlt className="w-2.5 h-2.5" />
+                                {t('hero.cvWeb')}
+                              </a>
+                              <a
+                                href="/files/CV/SR_Sujon_CV.pdf"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 download="SR_Sujon_CV.pdf"

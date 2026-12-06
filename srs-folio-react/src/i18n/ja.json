@@ -55,7 +55,8 @@
     "resumeWeb": "Web版",
     "cvTitle": "職務経歴書 (詳細CV)",
     "cvBadge": "完全版",
-    "cvDesc": "研究論文・出版物・詳細な職歴を網羅した詳細版",
+    "cvDesc": "現在の職歴、研究、出版物、主な実績を掲載",
+    "cvWeb": "Web版",
     "cvPdf": "PDF",
     "getInTouch": "お問い合わせ"
   },
