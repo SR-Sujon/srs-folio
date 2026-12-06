@@ -101,7 +101,7 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
 
   const handleDownloadCv = () => {
     const link = document.createElement('a');
-    link.href = '/files/CV/SRS_CVS_Latest.pdf';
+    link.href = '/files/CV/SR_Sujon_CV.pdf';
     link.download = 'SR_Sujon_CV.pdf';
     document.body.appendChild(link);
     link.click();
