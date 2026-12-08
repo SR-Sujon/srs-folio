@@ -109,6 +109,16 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
     setIsOpen(false);
   };
 
+  const handleDownloadCvMe = () => {
+    const link = document.createElement('a');
+    link.href = '/files/CV/SR_Sujon_CV_ME.pdf';
+    link.download = 'SR_Sujon_CV_ME.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setIsOpen(false);
+  };
+
   // Commands definition
   const navigationItems = [
     { id: 'nav-home', name: t('navbar.home') || 'Home', icon: FiHome, action: () => handleNavigateSection('#home'), category: 'navigation' },
@@ -166,6 +176,13 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
       name: t('cmdPalette.downloadCv') || 'Download Full CV', 
       icon: FiFileText, 
       action: handleDownloadCv, 
+      category: 'actions' 
+    },
+    { 
+      id: 'action-cv-me', 
+      name: t('cmdPalette.downloadCvMe') || 'Download Middle East ATS CV', 
+      icon: FiFileText, 
+      action: handleDownloadCvMe, 
       category: 'actions' 
     },
   ];

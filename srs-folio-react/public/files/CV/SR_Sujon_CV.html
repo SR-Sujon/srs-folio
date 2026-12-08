@@ -3,338 +3,378 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Curriculum Vitae of Saidur Rahman Sujon, Software Engineer focused on warehouse & distributed systems, full-stack development, and applied AI / Bengali NLP research.">
+  <meta name="description" content="ATS-Friendly Curriculum Vitae of Saidur Rahman Sujon, Software Engineer focused on enterprise WMS, distributed systems, full-stack development, and applied AI / NLP research.">
+  <meta name="keywords" content="Saidur Rahman Sujon, Curriculum Vitae, ATS CV, Software Engineer, Java Spring Boot, React.js, PostgreSQL, Docker, Kubernetes, Applied AI, IEEE Xplore, Elsevier, WorldQuant">
+  <meta name="author" content="Saidur Rahman Sujon">
+  <link rel="canonical" href="https://sr-sujon.com/files/CV/SR_Sujon_CV.html">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Curriculum Vitae (ATS-Friendly) — Saidur Rahman Sujon">
+  <meta property="og:description" content="Global ATS-Friendly Curriculum Vitae of Saidur Rahman Sujon — Software Engineer in Tokyo specializing in distributed systems, WMS, and Applied AI.">
+  <meta property="og:url" content="https://sr-sujon.com/files/CV/SR_Sujon_CV.html">
   <meta name="color-scheme" content="light">
-  <title>Curriculum Vitae - Saidur Rahman Sujon</title>
+  <title>Curriculum Vitae (ATS-Friendly) — Saidur Rahman Sujon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
       --ink: #17263b;
+      --text: #243447;
       --muted: #526176;
-      --soft: #eef3f8;
       --line: #d8e1eb;
       --accent: #176b67;
       --accent-dark: #104b4b;
-      --accent-soft: #e5f3f0;
       --gold: #b47724;
-      --white: #fff;
+      --white: #ffffff;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: #e9eef4;
-      color: var(--ink);
-      font: 15px/1.55 Inter, "Segoe UI", Arial, sans-serif;
+      background: #eef2f6;
+      color: var(--text);
+      font-family: 'Inter', "Segoe UI", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.48;
       -webkit-font-smoothing: antialiased;
     }
     a { color: var(--accent-dark); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
+    /* Unified Sticky Top Toolbar */
     .toolbar {
       position: sticky;
       top: 0;
-      z-index: 5;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #dbe3ec;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      padding: 10px 20px;
+    }
+    .toolbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px max(20px, calc((100vw - 1040px) / 2));
-      background: rgba(255, 255, 255, .94);
-      border-bottom: 1px solid #d7e0e9;
-      box-shadow: 0 2px 14px rgba(23, 38, 59, .06);
-      backdrop-filter: blur(14px);
+      flex-wrap: wrap;
     }
-    .toolbar-label { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-    .toolbar-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-    .toolbar a, .toolbar button {
+    .toolbar-brand { display: flex; align-items: center; gap: 10px; }
+    .btn-portfolio {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      min-height: 36px;
-      padding: 7px 12px;
-      border: 1px solid var(--line);
+      gap: 5px;
+      padding: 6px 11px;
       border-radius: 8px;
-      background: var(--white);
-      color: var(--ink);
-      font: inherit;
       font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      font-weight: 600;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      text-decoration: none;
+      transition: all 0.15s ease;
     }
-    .toolbar .primary { border-color: var(--accent); background: var(--accent); color: var(--white); }
+    .btn-portfolio:hover { background: #e2e8f0; color: #0f172a; text-decoration: none; }
+    .doc-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      background: #e5f3f0;
+      border: 1px solid #bfe0da;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .version-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: #f1f5f9;
+      border: 1px solid #dbe3ec;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+    .version-tab {
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .version-tab:hover { color: #0f172a; background: rgba(255, 255, 255, 0.7); text-decoration: none; }
+    .version-tab.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(23, 107, 103, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-dark); text-decoration: none; }
+    .btn-secondary { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .btn-secondary:hover { background: #f8fafc; border-color: #94a3b8; }
 
+    /* Single-Column ATS Container */
     .cv {
-      width: min(100% - 32px, 1000px);
-      margin: 28px auto 52px;
-      padding: 34px 42px 38px;
+      width: min(100% - 28px, 860px);
+      margin: 22px auto 48px;
+      padding: 36px 44px;
       background: var(--white);
       border: 1px solid #e0e6ed;
-      border-radius: 18px;
-      box-shadow: 0 18px 50px rgba(27, 45, 69, .12);
+      border-radius: 10px;
+      box-shadow: 0 12px 36px rgba(27, 45, 69, 0.10);
     }
-    .cv-header {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 300px;
-      gap: 28px;
-      align-items: end;
-      padding: 30px 32px;
-      margin: -34px -42px 26px;
-      border-radius: 18px 18px 0 0;
-      background: linear-gradient(120deg, #123f4c 0%, #176b67 62%, #2f8376 100%);
-      color: var(--white);
-    }
-    .eyebrow { margin: 0 0 9px; color: #b8e1d8; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    h1 { margin: 0; font-size: clamp(29px, 4vw, 43px); line-height: 1.08; letter-spacing: -.035em; }
-    .headline { margin: 12px 0 0; color: #e1f0ed; font-size: 15px; font-weight: 600; }
-    .contacts { display: grid; gap: 7px; color: #eff8f6; font-size: 12px; }
-    .contacts a { color: inherit; overflow-wrap: anywhere; }
-    .contact-label { display: inline-block; width: 62px; color: #b8e1d8; font-weight: 800; }
 
-    .section { margin-top: 24px; }
-    .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 12px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid var(--line);
-      color: var(--accent-dark);
-      font-size: 12px;
-      font-weight: 850;
-      letter-spacing: .13em;
+    /* Header */
+    .cv-header {
+      border-bottom: 2.5px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      margin: 0 0 3px;
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
     }
-    .section-number { color: var(--gold); font-size: 10px; letter-spacing: .08em; }
-    .profile { margin: 0; color: #314258; font-size: 14px; }
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .headline {
+      margin: 4px 0 8px;
+      color: var(--accent-dark);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .meta-line {
+      font-size: 12px;
+      color: var(--text);
+      margin: 2.5px 0;
+      line-height: 1.44;
+    }
+    .meta-line strong { color: var(--ink); font-weight: 700; }
+    .sep { color: #94a3b8; margin: 0 6px; }
 
-    .achievement-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .achievement {
-      min-height: 116px;
-      padding: 13px 14px;
-      background: #f5f8fb;
-      border: 1px solid #e0e7ee;
-      border-top: 3px solid var(--accent);
-      border-radius: 10px;
+    /* Sections */
+    .section { margin-top: 15px; }
+    .section-heading {
+      margin: 0 0 8px;
+      padding-bottom: 3.5px;
+      border-bottom: 1.5px solid var(--line);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      break-after: avoid;
+    }
+    .section-number { color: var(--gold); font-size: 10px; margin-right: 6px; }
+
+    .profile { margin: 0; font-size: 12.5px; color: var(--text); line-height: 1.52; }
+
+    /* Linear Lists & Entries */
+    .entry { margin-bottom: 11px; break-inside: avoid; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .entry-title { margin: 0; font-size: 13px; font-weight: 750; color: var(--ink); }
+    .entry-date { font-size: 11.5px; font-weight: 700; color: var(--accent-dark); white-space: nowrap; }
+    .entry-org { margin: 1.5px 0 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
+
+    ul.bullets { margin: 3px 0 0; padding-left: 18px; }
+    ul.bullets li { margin: 2.5px 0; color: var(--text); font-size: 12px; line-height: 1.45; }
+
+    ul.simple-list { margin: 0; padding-left: 18px; }
+    ul.simple-list li {
+      margin: 0 0 5px;
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.45;
       break-inside: avoid;
     }
-    .achievement-kicker { margin: 0 0 5px; color: var(--gold); font-size: 9px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
-    .achievement strong { display: block; margin-bottom: 4px; font-size: 13px; line-height: 1.3; }
-    .achievement p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    ul.simple-list li:last-child { margin-bottom: 0; }
+    ul.simple-list li strong { color: var(--ink); }
 
-    .experience-item, .publication-item, .education-item { break-inside: avoid; }
-    .experience-item { padding: 0 0 15px 15px; border-left: 2px solid #cfe1df; margin-left: 5px; }
-    .experience-item:last-child { padding-bottom: 0; }
-    .experience-item::before { content: ""; display: block; width: 8px; height: 8px; margin-left: -20px; margin-bottom: -9px; border: 2px solid var(--white); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px #9abfba; }
-    .entry-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-    .entry-title { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.3; }
-    .entry-date { flex: 0 0 auto; color: var(--accent-dark); font-size: 11px; font-weight: 800; }
-    .entry-org { margin: 3px 0 6px; color: var(--muted); font-size: 12px; font-weight: 650; }
-    ul { margin: 5px 0 0; padding-left: 17px; }
-    li { margin: 3px 0; padding-left: 2px; color: #34445a; font-size: 12px; }
-    li::marker { color: var(--accent); }
+    ul.skills-list { margin: 0; padding: 0; list-style: none; }
+    ul.skills-list li { font-size: 12px; color: var(--text); margin-bottom: 3.5px; line-height: 1.44; }
+    ul.skills-list li:last-child { margin-bottom: 0; }
+    ul.skills-list li strong { color: var(--ink); font-weight: 700; }
 
-    .publication-item { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid #edf1f5; }
-    .publication-item:last-child { border-bottom: 0; }
-    .pub-type { color: var(--gold); font-size: 9px; font-weight: 850; letter-spacing: .09em; text-transform: uppercase; }
-    .pub-title { margin: 0; font-size: 12px; font-weight: 800; line-height: 1.4; }
-    .pub-meta { margin: 2px 0 0; color: var(--muted); font-size: 10.5px; }
-    .pub-note { margin: 4px 0 0; color: #405066; font-size: 11px; }
-
-    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .project { padding: 12px 13px; border: 1px solid #e0e7ee; border-radius: 9px; background: #fbfcfd; break-inside: avoid; }
-    .project h3 { margin: 0; font-size: 12px; line-height: 1.35; }
-    .project p { margin: 5px 0 0; color: #43536a; font-size: 11px; line-height: 1.45; }
-    .project-tech { color: var(--accent-dark) !important; font-size: 10px !important; font-weight: 700; }
-
-    .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
-    .education-item { padding-bottom: 11px; }
-    .education-item:last-child { padding-bottom: 0; }
-    .education-item h3 { margin: 0; font-size: 12px; }
-    .education-item p { margin: 3px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
-    .credential-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
-    .credential-list li { margin: 0; padding: 0 0 7px; border-bottom: 1px solid #edf1f5; font-size: 11px; }
-    .credential-list li:last-child { padding-bottom: 0; border: 0; }
-    .credential-list strong { display: block; color: var(--ink); font-size: 11.5px; }
-    .credential-list span { display: block; margin-top: 2px; color: var(--muted); }
-
-    .skills { display: grid; grid-template-columns: 115px 1fr; gap: 7px 12px; }
-    .skill-label { color: var(--accent-dark); font-size: 10px; font-weight: 850; }
-    .skill-values { color: #34445a; font-size: 11px; }
-    .language-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .language-chip { padding: 5px 9px; border: 1px solid #d8e6e3; border-radius: 999px; background: var(--accent-soft); color: #234a4a; font-size: 10px; font-weight: 700; }
-    .profile-links-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; align-items: center; }
-    .profile-links-label { color: var(--accent-dark); font-size: 10px; font-weight: 850; margin-right: 4px; }
-    .profile-pill { padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; background: #f8fafc; color: var(--accent-dark); font-size: 10px; font-weight: 700; }
-    .cv-footer { margin-top: 25px; padding-top: 10px; border-top: 1px solid var(--line); color: #657387; font-size: 9px; text-align: center; }
-
-    @media (max-width: 720px) {
-      .toolbar { position: static; padding: 10px 14px; align-items: flex-start; }
-      .toolbar-label { padding-top: 8px; }
-      .cv { width: 100%; margin: 0; padding: 22px 18px 30px; border: 0; border-radius: 0; box-shadow: none; }
-      .cv-header { grid-template-columns: 1fr; gap: 18px; margin: -22px -18px 22px; padding: 25px 19px; border-radius: 0; }
-      .achievement-grid, .project-grid, .two-column { grid-template-columns: 1fr; }
-      .entry-top { align-items: flex-start; flex-direction: column; gap: 2px; }
-      .publication-item { grid-template-columns: 70px 1fr; }
+    .cv-footer {
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10.5px;
+      text-align: center;
     }
 
     @media print {
-      @page { size: A4 portrait; margin: 10mm 11mm 10mm; }
-      html, body { background: #fff !important; }
-      body { font-size: 8.6pt; line-height: 1.35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      @page { size: A4 portrait; margin: 10mm 13mm 10mm 13mm; }
+      html, body { background: #fff !important; font-size: 9.1pt; line-height: 1.38; }
       .toolbar { display: none !important; }
-      .cv { width: auto; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
-      .cv-header { grid-template-columns: minmax(0, 1fr) 256px; gap: 18px; margin: 0 0 13px; padding: 16px 20px; border-radius: 8px; }
-      .eyebrow { margin-bottom: 5px; font-size: 7.5pt; }
-      h1 { font-size: 23pt; }
-      .headline { margin-top: 7px; font-size: 9.5pt; }
-      .contacts { gap: 3px; font-size: 7.8pt; }
-      .section { margin-top: 9px; }
-      .section-heading { margin-bottom: 5px; padding-bottom: 3px; font-size: 8.6pt; }
-      .profile { font-size: 8.5pt; line-height: 1.36; }
-      .achievement-grid { gap: 7px; }
-      .achievement { min-height: 0; padding: 7px 9px; }
-      .achievement-kicker { font-size: 6.8pt; margin-bottom: 3px; }
-      .achievement strong { font-size: 8.2pt; margin-bottom: 2px; }
-      .achievement p { font-size: 7.3pt; line-height: 1.32; }
-      .experience-item { padding-bottom: 7px; }
-      .entry-title { font-size: 9.5pt; }
-      .entry-date, .entry-org { font-size: 7.8pt; }
-      .entry-org { margin: 2px 0 4px; }
-      ul { margin-top: 3px; }
-      li { margin: 1.5px 0; font-size: 7.8pt; line-height: 1.32; }
-      .publication-item { grid-template-columns: 76px 1fr; gap: 8px; padding: 4.5px 0; }
-      .pub-type { font-size: 6.8pt; }
-      .pub-title { font-size: 8pt; }
-      .pub-meta, .pub-note { font-size: 7.2pt; }
-      .project-grid { gap: 6px; }
-      .project { padding: 6.5px 8.5px; }
-      .project h3 { font-size: 8.1pt; }
-      .project p { margin-top: 3px; font-size: 7.2pt; line-height: 1.32; }
-      .project-tech { font-size: 6.8pt !important; }
-      .two-column { gap: 14px; }
-      .education-item { padding-bottom: 6px; }
-      .education-item h3, .credential-list strong { font-size: 8pt; }
-      .education-item p, .credential-list li { font-size: 7.3pt; line-height: 1.32; }
-      .credential-list { gap: 4px; }
-      .credential-list li { padding-bottom: 4px; }
-      .skills { grid-template-columns: 94px 1fr; gap: 3.5px 8px; }
-      .skill-label, .skill-values { font-size: 7.4pt; }
-      .language-row { gap: 5px; margin-top: 6px; }
-      .language-chip { padding: 2.5px 6.5px; font-size: 6.9pt; }
-      .profile-links-row { gap: 5px; margin-top: 5px; }
-      .profile-links-label { font-size: 7pt; }
-      .profile-pill { padding: 1.5px 6px; font-size: 6.8pt; }
-      .cv-footer { margin-top: 7px; padding-top: 4px; font-size: 6.5pt; }
-      a { color: inherit; }
-      .experience-item, .publication-item, .project, .education-item, .achievement { break-inside: avoid; }
-      h2, h3 { break-after: avoid; }
+      .cv { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+      .cv-header { padding-bottom: 7px; margin-bottom: 8px; }
+      h1 { font-size: 18.5pt; }
+      .headline { font-size: 10pt; margin: 2px 0 5px; }
+      .meta-line { font-size: 8.6pt; margin: 1.5px 0; }
+      .section { margin-top: 9.5px; }
+      .section-heading { font-size: 9.3pt; margin-bottom: 4.5px; padding-bottom: 2px; }
+      .profile { font-size: 8.85pt; line-height: 1.38; }
+      .entry { margin-bottom: 7px; }
+      .entry-title { font-size: 9.35pt; }
+      .entry-date, .entry-org { font-size: 8.4pt; }
+      ul.bullets li, ul.simple-list li, ul.skills-list li { font-size: 8.7pt; line-height: 1.36; margin-bottom: 2px; }
+      .cv-footer { margin-top: 8px; padding-top: 4px; font-size: 7.8pt; }
+      a { color: var(--ink); text-decoration: none; }
     }
   </style>
 </head>
 <body>
-  <nav class="toolbar" aria-label="CV actions">
-    <span class="toolbar-label">Curriculum Vitae</span>
-    <div class="toolbar-actions">
-      <a href="/">Portfolio</a>
-      <a href="/files/CV/SR_Sujon_Resume.html">Resume</a>
-      <a class="primary" href="/files/CV/SR_Sujon_CV.pdf" download="SR_Sujon_CV.pdf">Download PDF</a>
-      <button type="button" onclick="window.print()">Print / Save PDF</button>
+  <nav class="toolbar" aria-label="Document navigation">
+    <div class="toolbar-inner">
+      <div class="toolbar-brand">
+        <a href="/" class="btn-portfolio">&larr; Portfolio</a>
+        <span class="doc-badge">Global ATS CV</span>
+      </div>
+      <div class="version-switcher" role="navigation" aria-label="CV versions">
+        <a href="/files/CV/SR_Sujon_Resume.html" class="version-tab">1-Page Resume</a>
+        <a href="/files/CV/SR_Sujon_CV.html" class="version-tab active">Global CV</a>
+        <a href="/files/CV/SR_Sujon_CV_ME.html" class="version-tab">Middle East CV</a>
+      </div>
+      <div class="toolbar-actions">
+        <a href="/files/CV/SR_Sujon_CV.pdf" download="SR_Sujon_CV.pdf" class="btn-action btn-primary">Download PDF</a>
+        <button type="button" onclick="window.print()" class="btn-action btn-secondary">Print / Save PDF</button>
+      </div>
     </div>
   </nav>
 
   <main class="cv">
     <header class="cv-header">
-      <div>
-        <p class="eyebrow">Curriculum Vitae</p>
-        <h1>Saidur Rahman Sujon</h1>
-        <p class="headline">Software Engineer | Distributed Systems &amp; Applied AI</p>
+      <p class="eyebrow">Curriculum Vitae</p>
+      <h1>Saidur Rahman Sujon</h1>
+      <p class="headline">Software Engineer | Distributed Systems, Full-Stack &amp; Applied AI</p>
+      <div class="meta-line">
+        <strong>Location:</strong> Tokyo, Japan
+        <span class="sep">|</span>
+        <strong>WhatsApp:</strong> <a href="https://wa.me/8801729545654" target="_blank" rel="noopener noreferrer">+880-1729-545654</a>
+        <span class="sep">|</span>
+        <strong>Email:</strong> <a href="mailto:sr.sujon.cyb@gmail.com">sr.sujon.cyb@gmail.com</a>
+        <span class="sep">|</span>
+        <strong>Portfolio:</strong> <a href="https://sr-sujon.com" target="_blank" rel="noopener noreferrer">sr-sujon.com</a>
       </div>
-      <div class="contacts">
-        <div><span class="contact-label">Location</span>Tokyo, Japan</div>
-        <div><span class="contact-label">Email</span><a href="mailto:sr.sujon.cyb@gmail.com">sr.sujon.cyb@gmail.com</a></div>
-        <div><span class="contact-label">Portfolio</span><a href="https://sr-sujon.com" target="_blank" rel="noopener noreferrer">sr-sujon.com</a></div>
-        <div><span class="contact-label">LinkedIn</span><a href="https://linkedin.com/in/sr-sujon" target="_blank" rel="noopener noreferrer">linkedin.com/in/sr-sujon</a></div>
-        <div><span class="contact-label">GitHub</span><a href="https://github.com/SR-Sujon" target="_blank" rel="noopener noreferrer">github.com/SR-Sujon</a></div>
-        <div><span class="contact-label">Scholar</span><a href="https://scholar.google.com/citations?user=6_LoU_kAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></div>
+      <div class="meta-line">
+        <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/sr-sujon" target="_blank" rel="noopener noreferrer">linkedin.com/in/sr-sujon</a>
+        <span class="sep">|</span>
+        <strong>GitHub:</strong> <a href="https://github.com/SR-Sujon" target="_blank" rel="noopener noreferrer">github.com/SR-Sujon</a>
+        <span class="sep">|</span>
+        <strong>Google Scholar:</strong> <a href="https://scholar.google.com/citations?user=6_LoU_kAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Scholar Profile</a>
       </div>
     </header>
 
     <section class="section">
       <h2 class="section-heading"><span class="section-number">01</span> Professional Profile</h2>
-      <p class="profile">Software Engineer based in Tokyo, Japan with 2+ years of experience building end-to-end web applications, enterprise logistics platforms, and applied AI systems. Currently developing and maintaining warehouse management systems (WMS), microservices, and containerized production releases using Java Spring Boot, React.js, Tailwind CSS, PostgreSQL, C#, Docker, and Kubernetes. Published researcher in Bengali NLP and mental health technology (IEEE Xplore, Elsevier) and author of <em>Architecting for Scale &amp; Chaos</em>.</p>
+      <p class="profile">
+        Software Engineer based in Tokyo, Japan with 2+ years of experience building end-to-end web applications, enterprise logistics platforms, and applied AI systems. Currently engineering Warehouse Management Systems (WMS), microservices, and containerized production releases using Java Spring Boot, React.js, Tailwind CSS, PostgreSQL, C#, Docker, and Kubernetes—accelerating order processing speed by 1.5x and thermal label printing throughput by 93%. Published researcher in Bengali NLP and mental health technology (IEEE Xplore, Elsevier) and author of <em>Architecting for Scale &amp; Chaos</em>.
+      </p>
     </section>
 
     <section class="section">
-      <h2 class="section-heading"><span class="section-number">02</span> Highlights</h2>
-      <div class="achievement-grid">
-        <article class="achievement">
-          <p class="achievement-kicker">Author · October 2026</p>
-          <strong>Architecting for Scale &amp; Chaos</strong>
-          <p>Authored a distributed systems and fault-tolerance handbook featuring 16 chapters, 93 custom blueprints, and 56 production incident post-mortems.</p>
-        </article>
-        <article class="achievement">
-          <p class="achievement-kicker">WorldQuant University · 2026</p>
-          <strong>Applied Data Science &amp; Quant Finance</strong>
-          <p>Completed the Applied Data Science Lab (8 end-to-end ML/ETL projects, Dec 2026) and Foundations of Financial Engineering (8 MScFE graduate credits, Aug 2026).</p>
-        </article>
-        <article class="achievement">
-          <p class="achievement-kicker">IEEE Xplore &amp; Elsevier · 2024–2026</p>
-          <strong>Published AI &amp; NLP Research</strong>
-          <p>Co-authored peer-reviewed clinical mental health NLP research (IEEE ICSECS 2025, Elsevier NLP Journal) and released the 21,910-sample BSMDD dataset.</p>
-        </article>
-      </div>
+      <h2 class="section-heading"><span class="section-number">02</span> Technical Skills</h2>
+      <ul class="skills-list">
+        <li><strong>Languages:</strong> Java, Python, JavaScript, TypeScript, C#, C++, SQL, Cypher, PHP, HTML5, CSS3</li>
+        <li><strong>Backend &amp; Architecture:</strong> Java Spring Boot, Microservices, RESTful APIs, Node.js, Express.js, FastAPI, ASP.NET MVC 5</li>
+        <li><strong>Frontend Development:</strong> React.js, Next.js, Tailwind CSS, Vue.js, Three.js, Bootstrap, Single-Page Applications (SPA)</li>
+        <li><strong>AI, ML &amp; Quantitative:</strong> LLMs, NLP, RAG, Fine-Tuning, Prompt Engineering, LangChain, Ollama, OpenAI API, PyTorch, TensorFlow, Keras, Scikit-learn, Pandas, NumPy, SciPy, statsmodels, ARCH/GARCH, Power BI</li>
+        <li><strong>Databases:</strong> PostgreSQL, MongoDB, MySQL, Neo4j, MS SQL Server, SQLite, ChromaDB</li>
+        <li><strong>DevOps &amp; Tools:</strong> Docker, Kubernetes, CI/CD Pipelines, Git/GitHub, Linux CLI, IntelliJ IDEA, Rider, WebStorm, DataGrip, DBeaver, Jupyter</li>
+      </ul>
     </section>
 
     <section class="section">
       <h2 class="section-heading"><span class="section-number">03</span> Professional Experience</h2>
 
-      <article class="experience-item">
+      <article class="entry">
         <div class="entry-top">
           <h3 class="entry-title">Software Engineer</h3>
-          <span class="entry-date">April 2025 – Present</span>
+          <span class="entry-date">April 2025 &ndash; Present</span>
         </div>
-        <p class="entry-org">MASS HOLDINGS CO., LTD · Full-time · Tokyo, Japan</p>
-        <ul>
-          <li>Develop and maintain enterprise warehouse management systems (WMS) supporting daily order processing and fulfillment using Java Spring Boot backend APIs, React.js with Tailwind CSS, and PostgreSQL.</li>
-          <li>Architect dedicated microservices for thermal label printers to automate warehouse delivery slip generation; integrate frontend interfaces with backend services and modernize legacy systems through C# integration.</li>
-          <li>Orchestrate end-to-end software releases and containerized production deployments with Docker and Kubernetes, maintaining release stability and minimizing system downtime.</li>
+        <p class="entry-org">MASS HOLDINGS CO., LTD &middot; Full-time &middot; Tokyo, Japan</p>
+        <ul class="bullets">
+          <li>Develop and maintain enterprise Warehouse Management Systems (WMS) supporting daily order processing and fulfillment using Java Spring Boot backend APIs, React.js with Tailwind CSS, and PostgreSQL, accelerating order processing speed by 1.5x.</li>
+          <li>Architected dedicated microservices for thermal label printers to automate warehouse delivery slip generation, increasing printing speed by 93%, and modernized legacy logistics workflows through C# system integration.</li>
+          <li>Orchestrate end-to-end software releases and containerized production deployments with Docker and Kubernetes, maintaining high availability, release stability, and minimal system downtime.</li>
         </ul>
       </article>
 
-      <article class="experience-item">
+      <article class="entry">
         <div class="entry-top">
           <h3 class="entry-title">Research Assistant (AIRG Grant)</h3>
-          <span class="entry-date">November 2024 – August 2025</span>
+          <span class="entry-date">November 2024 &ndash; August 2025</span>
         </div>
-        <p class="entry-org">Ahsanullah University of Science and Technology (AUST) · Contract · Dhaka, Bangladesh</p>
-        <ul>
-          <li>Engineered PsychAI under the AUST Internal Research Grant (AIRG), a Bengali-supported mental health assistant analyzing text and audio input to detect indicators of depression, anxiety, PTSD, schizophrenia-related disorders, and trauma.</li>
+        <p class="entry-org">Ahsanullah University of Science and Technology (AUST) &middot; Contract &middot; Dhaka, Bangladesh</p>
+        <ul class="bullets">
+          <li>Engineered <em>PsychAI</em> under the AUST Internal Research Grant (AIRG), a Bengali-supported mental health assistant analyzing text and audio input to detect indicators of depression, anxiety, PTSD, schizophrenia-related disorders, and trauma.</li>
           <li>Developed the PsychAI Analyzer Model (PAM) for clinical decision support, achieving 86.84% symptom classification accuracy and an Average Human Evaluation Score (AHES) of 4.34/5.0 from clinical psychologists.</li>
-          <li>Created MonBarta, a clinician-supervised synthetic dataset of 200 validated Bengali mental health conversations via few-shot generation, fine-tuned LLMs using RAG architectures, and co-authored peer-reviewed research for IEEE ICSECS 2025.</li>
+          <li>Created <em>MonBarta</em>, a clinician-supervised synthetic dataset of 200 validated Bengali mental health conversations via few-shot generation, fine-tuned LLMs using RAG architectures, and co-authored peer-reviewed research for IEEE ICSECS 2025.</li>
         </ul>
       </article>
 
-      <article class="experience-item">
+      <article class="entry">
         <div class="entry-top">
           <h3 class="entry-title">Full-Stack Developer &amp; AI Engineer</h3>
-          <span class="entry-date">January 2024 – December 2024</span>
+          <span class="entry-date">January 2024 &ndash; December 2024</span>
         </div>
-        <p class="entry-org">Upwork · Freelance (Part-Time) · Remote</p>
-        <ul>
-          <li>Collaborated directly with international clients to design and deliver full-stack web applications using React.js, Vue.js, Node.js, Python, and RESTful APIs backed by PostgreSQL, MongoDB, and MySQL.</li>
+        <p class="entry-org">Upwork &amp; Direct International Clients &middot; Freelance (Part-Time) &middot; Remote</p>
+        <ul class="bullets">
+          <li>Collaborated directly with international clients to design and deliver production full-stack web applications using React.js, Vue.js, Node.js, Python, and RESTful APIs backed by PostgreSQL, MongoDB, and MySQL, maintaining a 100% client satisfaction rating.</li>
           <li>Built custom Generative AI and LLM solutions—including retrieval-augmented generation (RAG) document Q&amp;A tools, automated text generation pipelines, and prompt-engineering workflows—using LangChain, OpenAI APIs, and vector databases.</li>
         </ul>
       </article>
 
-      <article class="experience-item">
+      <article class="entry">
         <div class="entry-top">
           <h3 class="entry-title">Data Science &amp; Business Analytics Intern (GRIP)</h3>
-          <span class="entry-date">November 2023 – December 2023</span>
+          <span class="entry-date">November 2023 &ndash; December 2023</span>
         </div>
-        <p class="entry-org">The Sparks Foundation · Internship · Singapore (Remote)</p>
-        <ul>
+        <p class="entry-org">The Sparks Foundation &middot; Internship &middot; Singapore (Remote)</p>
+        <ul class="bullets">
           <li>Performed end-to-end data acquisition, cleaning, exploratory data analysis (EDA), and feature engineering using Python (Pandas, NumPy, Scikit-learn) to implement classification and regression models.</li>
           <li>Designed interactive Power BI dashboards with multi-metric slicers, geographical visualizations, and executive reporting on retail datasets to communicate actionable business insights.</li>
         </ul>
@@ -343,128 +383,106 @@
 
     <section class="section">
       <h2 class="section-heading"><span class="section-number">04</span> Publications &amp; Authorship</h2>
-      <article class="publication-item">
-        <div class="pub-type">Book · 2026</div>
-        <div>
-          <h3 class="pub-title"><a href="https://sujoncyb.gumroad.com/l/the-solution-architects-handbook" target="_blank" rel="noopener noreferrer">Architecting for Scale &amp; Chaos: The Solution Architect's Handbook on Distributed Systems, Fault Tolerance, and Real-World Resilience</a></h3>
-          <p class="pub-meta">Independent publication · Tokyo, Japan · First edition, October 2026</p>
-          <p class="pub-note">16 chapters covering trade-off math, caching, high availability, disaster recovery, distributed robotics/logistics, and production AI/RAG, supported by 93 blueprints and 56 incident post-mortems.</p>
-        </div>
-      </article>
-      <article class="publication-item">
-        <div class="pub-type">Conference · 2025</div>
-        <div>
-          <h3 class="pub-title"><a href="https://ieeexplore.ieee.org/document/11278934" target="_blank" rel="noopener noreferrer">MonBarta: Deep Dive into Psychological Diagnosis of Mental Health Conversations Using LLM</a></h3>
-          <p class="pub-meta">2025 IEEE 9th International Conference on Software Engineering &amp; Computer Systems (ICSECS) · IEEE Xplore (Jan 2026)</p>
-          <p class="pub-note">Clinical Bengali mental health assistant (PsychAI), 200-sample clinician-supervised dataset (MonBarta), and fine-tuned PAM symptom classification; presented at ICSECS 2025.</p>
-        </div>
-      </article>
-      <article class="publication-item">
-        <div class="pub-type">Journal · 2024</div>
-        <div>
-          <h3 class="pub-title"><a href="https://www.sciencedirect.com/science/article/pii/S2949719124000232" target="_blank" rel="noopener noreferrer">Harnessing Large Language Models Over Transformer Models for Detecting Bengali Depressive Social Media Text: A Comprehensive Study</a></h3>
-          <p class="pub-meta">Natural Language Processing Journal · Elsevier · Volume 7, June 2024, 100075</p>
-        </div>
-      </article>
-      <article class="publication-item">
-        <div class="pub-type">Dataset · 2024</div>
-        <div>
-          <h3 class="pub-title"><a href="https://data.mendeley.com/datasets/pdtyb7df6z/1" target="_blank" rel="noopener noreferrer">Bengali Social Media Depressive Dataset (BSMDD)</a></h3>
-          <p class="pub-meta">Mendeley Data · Version 1 · October 2024 · DOI: 10.17632/pdtyb7df6z.1</p>
-          <p class="pub-note">Public dataset of 21,910 cleaned samples (10,961 Depressed, 10,949 Non-Depressed), professionally translated and annotated for Bengali depression detection research.</p>
-        </div>
-      </article>
+      <ul class="simple-list">
+        <li><strong>Book (Oct 2026):</strong> <a href="https://sujoncyb.gumroad.com/l/the-solution-architects-handbook" target="_blank" rel="noopener noreferrer"><em>Architecting for Scale &amp; Chaos: The Solution Architect's Handbook on Distributed Systems, Fault Tolerance, and Real-World Resilience</em></a> &mdash; 16 chapters covering trade-off math, caching, high availability, disaster recovery, distributed robotics/logistics, and production AI/RAG, supported by 93 blueprints and 56 incident post-mortems.</li>
+        <li><strong>Conference (2025):</strong> <a href="https://ieeexplore.ieee.org/document/11278934" target="_blank" rel="noopener noreferrer"><em>MonBarta: Deep Dive into Psychological Diagnosis of Mental Health Conversations Using LLM</em></a> &mdash; 2025 IEEE 9th International Conference on Software Engineering &amp; Computer Systems (ICSECS 2025), IEEE Xplore (Jan 2026).</li>
+        <li><strong>Journal (2024):</strong> <a href="https://www.sciencedirect.com/science/article/pii/S2949719124000232" target="_blank" rel="noopener noreferrer"><em>Harnessing Large Language Models Over Transformer Models for Detecting Bengali Depressive Social Media Text: A Comprehensive Study</em></a> &mdash; Natural Language Processing Journal, Elsevier, Vol. 7, June 2024, 100075.</li>
+        <li><strong>Dataset (2024):</strong> <a href="https://data.mendeley.com/datasets/pdtyb7df6z/1" target="_blank" rel="noopener noreferrer"><em>Bengali Social Media Depressive Dataset (BSMDD)</em></a> &mdash; Public dataset of 21,910 cleaned, annotated samples (10,961 Depressed, 10,949 Non-Depressed) on Mendeley Data (DOI: 10.17632/pdtyb7df6z.1).</li>
+      </ul>
     </section>
 
     <section class="section">
       <h2 class="section-heading"><span class="section-number">05</span> Highlighted Projects</h2>
-      <div class="project-grid">
-        <article class="project">
-          <h3><a href="https://www.jbadvisory.org/" target="_blank" rel="noopener noreferrer">Japan Bangladesh Advisory · Corporate Portal</a></h3>
-          <p>Built a responsive React SPA corporate portal featuring tailored service layouts, FAQ accordions, Google Maps API branch integration, and WhatsApp inquiry routing.</p>
-          <p class="project-tech">React.js · Tailwind CSS · Google Maps API · SPA</p>
-        </article>
-        <article class="project">
-          <h3><a href="https://takaramichi.vercel.app/" target="_blank" rel="noopener noreferrer">Takaramichi · Inbound Tourism Platform</a></h3>
-          <p>Developed a web platform streamlining accommodation bookings and ski-rental management for inbound resorts in Nozawa Onsen and Hakuba Village, Japan.</p>
-          <p class="project-tech">React.js · Tailwind CSS · Node.js · MongoDB</p>
-        </article>
-        <article class="project">
-          <h3><a href="https://github.com/SR-Sujon/llamachirp" target="_blank" rel="noopener noreferrer">LlamaChirp · Local LLM PDF Intelligence</a></h3>
-          <p>Built a privacy-focused RAG application for interactive PDF question answering using locally hosted Ollama models, vector retrieval, and Chainlit UI.</p>
-          <p class="project-tech">Python · LangChain · Ollama · ChromaDB · Chainlit · RAG</p>
-        </article>
-        <article class="project">
-          <h3><a href="https://www.kaggle.com/code/srsujon/stock-market-price-prediction-based-on-news" target="_blank" rel="noopener noreferrer">Stock Price Prediction · News Sentiment &amp; LSTM</a></h3>
-          <p>Combined historical equity market data of Apple Inc. (AAPL) with NLTK VADER news sentiment and multi-layer LSTM neural networks for trend forecasting.</p>
-          <p class="project-tech">Python · TensorFlow · Keras · NLTK · Scikit-learn · Pandas</p>
-        </article>
-      </div>
-    </section>
 
-    <section class="section two-column">
-      <div>
-        <h2 class="section-heading"><span class="section-number">06</span> Education</h2>
-        <article class="education-item">
-          <h3>B.Sc. in Computer Science and Engineering (CSE)</h3>
-          <p>Ahsanullah University of Science and Technology (AUST) · 2019 – 2023</p>
-          <p>CGPA: 3.578 / 4.00 · Foundation in Software Development and Machine Learning; participated in technical workshops and projects.</p>
-        </article>
-        <article class="education-item">
-          <h3>Foundations of Financial Engineering (Graduate Coursework)</h3>
-          <p>WorldQuant University · August 2026 · 8 Graduate Credits</p>
-          <p>First two courses of the MSc in Financial Engineering: Financial Markets (MScFE 560) and Financial Data (MScFE 600 — SVD/PCA, yield curves, risk analytics, and alternative data in Python).</p>
-        </article>
-        <article class="education-item">
-          <h3>Higher Secondary School Certificate (H.S.C.)</h3>
-          <p>Dhaka Imperial College · 2016 – 2018</p>
-          <p>GPA: 5.00 / 5.00 · Science background focused on mathematics and physics.</p>
-        </article>
-        <article class="education-item" style="margin-top: 6px;">
-          <h3>Problem Solving &amp; Extracurricular</h3>
-          <p>200+ algorithmic problems solved on LeetCode, Codeforces, CodeChef &amp; HackerRank (Python, C/C++, Java, JS). Participant: Mindsparks'20 &amp; Codeware19 (Intra-AUST). Finisher: Smart Bangladesh Run 2024 &amp; Dhaka Half Marathon 2020.</p>
-        </article>
-      </div>
-      <div>
-        <h2 class="section-heading"><span class="section-number">07</span> Certifications &amp; Credentials</h2>
-        <ul class="credential-list">
-          <li><strong><a href="https://www.credly.com/badges/dabfcabb-dd08-49ef-8b8a-0fbea3bb9a12/public_url" target="_blank" rel="noopener noreferrer">Applied Data Science Lab</a></strong><span>WorldQuant University · Dec 2026 · 8 end-to-end projects (ETL, SQLite/MongoDB, ML, time-series/GARCH, A/B testing, FastAPI)</span></li>
-          <li><strong><a href="https://www.credly.com/badges/61fc280a-47d8-40d9-b28f-84ac51fe849b/public_url" target="_blank" rel="noopener noreferrer">Foundations of Financial Engineering</a></strong><span>WorldQuant University · Aug 2026 · 8 graduate credits (Credly verified)</span></li>
-          <li><strong>ITEE Level-II: Fundamental IT Engineer Exam (FE)</strong><span>BD-ITEC (Japan IPA Standard) · Full-Passer (FE01-0172), Apr 2024; Half-Passer (FE01-0160), Oct 2023</span></li>
-          <li><strong>B-JET ICT Engineers Training (Basic &amp; Basic Plus)</strong><span>North South Univ. &amp; Univ. of Miyazaki · Jun–Dec 2024 · High Performance Award, 100% Attendance, Programming Contest Achievement</span></li>
-          <li><strong>Certificate of Presenter — IEEE ICSECS 2025</strong><span>Delivered oral research presentation for <em>MonBarta</em> · Oct 2025, Pekan, Malaysia</span></li>
-          <li><strong>Coursera Verified Credentials</strong><span><em>Prompt Engineering for ChatGPT</em> (Vanderbilt Univ.) · <em>Python for Everybody Specialization</em> (Univ. of Michigan) · <em>IT Security</em>, <em>Computer Networking</em> &amp; <em>Technical Support</em> (Google)</span></li>
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title"><a href="https://takaramichi.vercel.app/" target="_blank" rel="noopener noreferrer">Takaramichi &mdash; Inbound Tourism &amp; Ski Rental Platform</a></h3>
+          <span class="entry-date">React.js &middot; Tailwind CSS &middot; Node.js &middot; MongoDB</span>
+        </div>
+        <ul class="bullets">
+          <li>Developed a full-stack web platform streamlining accommodation bookings and ski-rental inventory management for inbound resorts in Nozawa Onsen and Hakuba Village, Japan.</li>
         </ul>
-      </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title"><a href="https://www.jbadvisory.org/" target="_blank" rel="noopener noreferrer">Japan Bangladesh Advisory &mdash; Corporate Portal</a></h3>
+          <span class="entry-date">React.js &middot; Tailwind CSS &middot; Google Maps API &middot; SPA</span>
+        </div>
+        <ul class="bullets">
+          <li>Built a responsive React SPA corporate portal featuring tailored service layouts, FAQ accordions, Google Maps API branch integration, and automated WhatsApp inquiry routing.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title"><a href="https://github.com/SR-Sujon/llamachirp" target="_blank" rel="noopener noreferrer">LlamaChirp &mdash; Local LLM PDF Intelligence (RAG)</a></h3>
+          <span class="entry-date">Python &middot; LangChain &middot; Ollama &middot; ChromaDB &middot; Chainlit</span>
+        </div>
+        <ul class="bullets">
+          <li>Built a privacy-focused RAG application for interactive PDF question answering using locally hosted Ollama models, vector retrieval, and Chainlit UI.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title"><a href="https://www.kaggle.com/code/srsujon/stock-market-price-prediction-based-on-news" target="_blank" rel="noopener noreferrer">Stock Price Prediction &mdash; News Sentiment &amp; LSTM</a></h3>
+          <span class="entry-date">Python &middot; TensorFlow &middot; Keras &middot; NLTK &middot; Scikit-learn &middot; Pandas</span>
+        </div>
+        <ul class="bullets">
+          <li>Combined historical equity market data of Apple Inc. (AAPL) with NLTK VADER news sentiment and multi-layer LSTM neural networks for trend forecasting.</li>
+        </ul>
+      </article>
     </section>
 
     <section class="section">
-      <h2 class="section-heading"><span class="section-number">08</span> Technical Skills &amp; Profiles</h2>
-      <div class="skills">
-        <div class="skill-label">Languages</div><div class="skill-values">Java, Python, JavaScript, TypeScript, C#, C++, SQL, PHP, HTML5, CSS3</div>
-        <div class="skill-label">Backend</div><div class="skill-values">Java Spring Boot, Node.js, Express.js, FastAPI, ASP.NET MVC 5, REST APIs, microservices</div>
-        <div class="skill-label">Frontend</div><div class="skill-values">React.js, Next.js, Tailwind CSS, Vue.js, Three.js, Bootstrap</div>
-        <div class="skill-label">AI &amp; Data</div><div class="skill-values">LLMs, NLP, RAG, fine-tuning, prompt engineering, LangChain, Ollama, OpenAI API, PyTorch, TensorFlow, Keras, scikit-learn, Pandas, NumPy, SciPy, statsmodels, ARCH/GARCH, Power BI</div>
-        <div class="skill-label">Databases</div><div class="skill-values">PostgreSQL, MongoDB, MySQL, MS SQL Server, SQLite, ChromaDB</div>
-        <div class="skill-label">DevOps &amp; Tools</div><div class="skill-values">Docker, Kubernetes, Git/GitHub, Linux CLI, IntelliJ IDEA, Rider, WebStorm, DataGrip, DBeaver, Jupyter</div>
-      </div>
-      <div class="language-row" aria-label="Languages">
-        <span class="language-chip">Bengali · Native</span>
-        <span class="language-chip">English · Professional working</span>
-        <span class="language-chip">Japanese · N4–N3 level (B-JET training), business &amp; daily use</span>
-      </div>
-      <div class="profile-links-row" aria-label="Verified online profiles">
-        <span class="profile-links-label">Profiles:</span>
-        <a class="profile-pill" href="https://www.researchgate.net/profile/Md-Saidur-Rahman-Sujon" target="_blank" rel="noopener noreferrer">ResearchGate</a>
-        <a class="profile-pill" href="https://www.kaggle.com/srsujon" target="_blank" rel="noopener noreferrer">Kaggle</a>
-        <a class="profile-pill" href="https://leetcode.com/srsuj0n/" target="_blank" rel="noopener noreferrer">LeetCode</a>
-        <a class="profile-pill" href="https://www.hackerrank.com/profile/sr_sujon_cyb" target="_blank" rel="noopener noreferrer">HackerRank</a>
-        <a class="profile-pill" href="https://sujoncyb.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad</a>
-        <a class="profile-pill" href="https://medium.com/@sr.sujon.cyb" target="_blank" rel="noopener noreferrer">Medium</a>
-      </div>
+      <h2 class="section-heading"><span class="section-number">06</span> Education</h2>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title">M.Sc. in Financial Engineering (Graduate Coursework &mdash; Foundations Credential)</h3>
+          <span class="entry-date">2026 &ndash; Present</span>
+        </div>
+        <p class="entry-org">WorldQuant University &middot; 8 Graduate Credits Completed (August 2026)</p>
+        <ul class="bullets">
+          <li>Completed Financial Markets (MScFE 560) and Financial Data (MScFE 600): SVD/PCA, yield curves, risk analytics, and alternative data in Python.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title">B.Sc. in Computer Science and Engineering (CSE)</h3>
+          <span class="entry-date">2019 &ndash; 2023</span>
+        </div>
+        <p class="entry-org">Ahsanullah University of Science and Technology (AUST) &middot; Dhaka, Bangladesh</p>
+        <ul class="bullets">
+          <li><strong>CGPA: 3.58 / 4.00</strong> (Graduated with Honors); strong foundation in algorithms, software engineering, and machine learning.</li>
+          <li>Solved 200+ algorithmic problems on LeetCode, Codeforces, CodeChef &amp; HackerRank (Python, C/C++, Java, JS); participated in Mindsparks'20 &amp; Codeware19.</li>
+        </ul>
+      </article>
     </section>
 
-    <footer class="cv-footer">Saidur Rahman Sujon · Curriculum Vitae · <a href="https://sr-sujon.com">sr-sujon.com</a></footer>
+    <section class="section">
+      <h2 class="section-heading"><span class="section-number">07</span> Certifications &amp; Credentials</h2>
+      <ul class="simple-list">
+        <li><strong><a href="https://www.credly.com/badges/dabfcabb-dd08-49ef-8b8a-0fbea3bb9a12/public_url" target="_blank" rel="noopener noreferrer">Applied Data Science Lab</a></strong> &mdash; WorldQuant University (Dec 2026): 8 end-to-end projects (ETL, SQLite/MongoDB, ML, time-series/GARCH, A/B testing, FastAPI).</li>
+        <li><strong><a href="https://www.credly.com/badges/61fc280a-47d8-40d9-b28f-84ac51fe849b/public_url" target="_blank" rel="noopener noreferrer">Foundations of Financial Engineering</a></strong> &mdash; WorldQuant University (Aug 2026): 8 graduate credits (Credly verified).</li>
+        <li><strong>ITEE Level-II: Fundamental IT Engineer Exam (FE)</strong> &mdash; BD-ITEC (Japan IPA Standard): Full-Passer (FE01-0172), Apr 2024; Half-Passer (FE01-0160), Oct 2023.</li>
+        <li><strong>B-JET ICT Engineers Training (Basic &amp; Basic Plus)</strong> &mdash; North South Univ. &amp; Univ. of Miyazaki (Jun&ndash;Dec 2024): High Performance Award, 100% Attendance &amp; Programming Contest Achievement.</li>
+        <li><strong>Certificate of Presenter &mdash; IEEE ICSECS 2025</strong> &mdash; Delivered oral research presentation for <em>MonBarta</em> (Oct 2025, Pekan, Malaysia).</li>
+        <li><strong>Coursera Verified Credentials</strong> &mdash; <em>Prompt Engineering for ChatGPT</em> (Vanderbilt Univ.), <em>Python for Everybody Specialization</em> (Univ. of Michigan), and <em>IT Security, Computer Networking &amp; Technical Support</em> (Google).</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading"><span class="section-number">08</span> Languages &amp; Online Profiles</h2>
+      <ul class="skills-list">
+        <li><strong>Languages:</strong> English (Professional Working), Bengali (Native), Japanese (JLPT N4&ndash;N3, Business &amp; Daily)</li>
+        <li><strong>Profiles:</strong> <a href="https://www.researchgate.net/profile/Md-Saidur-Rahman-Sujon" target="_blank" rel="noopener noreferrer">ResearchGate</a> &middot; <a href="https://www.kaggle.com/srsujon" target="_blank" rel="noopener noreferrer">Kaggle</a> &middot; <a href="https://leetcode.com/srsuj0n/" target="_blank" rel="noopener noreferrer">LeetCode</a> &middot; <a href="https://www.hackerrank.com/profile/sr_sujon_cyb" target="_blank" rel="noopener noreferrer">HackerRank</a> &middot; <a href="https://sujoncyb.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad</a> &middot; <a href="https://medium.com/@sr.sujon.cyb" target="_blank" rel="noopener noreferrer">Medium</a></li>
+      </ul>
+    </section>
+
+    <footer class="cv-footer">Saidur Rahman Sujon &middot; Curriculum Vitae &middot; <a href="https://sr-sujon.com">sr-sujon.com</a></footer>
   </main>
 </body>
 </html>
