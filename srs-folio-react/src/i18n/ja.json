@@ -55,7 +55,11 @@
     "resumeWeb": "Web版",
     "cvTitle": "職務経歴書 (詳細CV)",
     "cvBadge": "完全版",
+    "cvBadgeMe": "中東ATS版",
+    "cvVersionGlobal": "グローバル",
+    "cvVersionMe": "中東向け (ATS)",
     "cvDesc": "現在の職歴、研究、出版物、主な実績を掲載",
+    "cvDescMe": "中東地域向けのATS対応CV",
     "cvWeb": "Web版",
     "cvPdf": "PDF",
     "getInTouch": "お問い合わせ"
