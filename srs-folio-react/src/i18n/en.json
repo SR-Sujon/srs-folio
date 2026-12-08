@@ -55,7 +55,11 @@
     "resumeWeb": "Web View",
     "cvTitle": "Curriculum Vitae",
     "cvBadge": "Full CV",
+    "cvBadgeMe": "ATS · ME",
+    "cvVersionGlobal": "Global",
+    "cvVersionMe": "Middle East (ATS)",
     "cvDesc": "Current role, research, publications & achievements",
+    "cvDescMe": "ATS-friendly CV tailored for Middle East roles",
     "cvWeb": "Web View",
     "cvPdf": "PDF",
     "getInTouch": "Get In Touch"
