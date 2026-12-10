@@ -28,6 +28,8 @@
     "emailCopied": "メールアドレスをクリップボードにコピーしました！",
     "downloadResume": "履歴書 (1ページ) をダウンロード",
     "downloadCv": "詳細CV (職務経歴書) をダウンロード",
+    "downloadCvJp": "日本語 職務経歴書 (PDF) をダウンロード",
+    "downloadCvMe": "中東向け ATS CV をダウンロード",
     "bookAction": "著書: Architecting for Scale & Chaos (Gumroadで購入)",
     "toggleTheme": "ダーク/ライトテーマ切り替え",
     "switchLang": "言語切り替え",
@@ -44,7 +46,8 @@
       "role3": "AI研究者です",
       "role4": "フルスタック開発者です"
     },
-    "subtitle": "ソフトウェアエンジニア | 分散システム & 応用AI",
+    "subtitle": "ソフトウェアエンジニア | フルスタック開発・分散システム",
+    "subtitleLine2": "物流WMS・マイクロサービス・応用AI",
     "downloadCv": "履歴書ダウンロード",
     "resumeCv": "履歴書 / CV",
     "dropdownHeader": "書類を選択",
@@ -55,10 +58,13 @@
     "resumeWeb": "Web版",
     "cvTitle": "職務経歴書 (詳細CV)",
     "cvBadge": "完全版",
+    "cvBadgeJp": "日本語版",
     "cvBadgeMe": "中東ATS版",
     "cvVersionGlobal": "グローバル",
+    "cvVersionJp": "日本語 (職務経歴書)",
     "cvVersionMe": "中東向け (ATS)",
     "cvDesc": "現在の職歴、研究、出版物、主な実績を掲載",
+    "cvDescJp": "日本国内のIT・物流企業向けATS対応 職務経歴書",
     "cvDescMe": "中東地域向けのATS対応CV",
     "cvWeb": "Web版",
     "cvPdf": "PDF",
@@ -66,13 +72,13 @@
   },
   "about": {
     "title": "自己紹介",
-    "paragraph1": "2年以上のフルスタックWeb開発経験を持つソフトウェアエンジニアです。フロントエンドからバックエンドまで、React、Node.js、Java、PostgreSQLを中心に開発を行っています。",
-    "paragraph2": "現在は東京を拠点に、物流企業向けのフルスタックソリューションの開発・保守に携わっています。信頼性、拡張性、保守性を重視した開発を行っています。",
-    "paragraph3": "本業以外にも、NLPと生成AIを中心としたAI研究に積極的に取り組んでいます。国際学会やジャーナルに複数の論文を発表し、デモを超えた実用的なAIアプリケーションを開発しています。テクノロジーが人類の生活、仕事、つながりを変革する力を持つと信じており、その未来の構築に貢献したいと考えています。",
+    "paragraph1": "ソフトウェア開発および応用AI分野で約3年の実務経験を持つミドルレベル・ソフトウェアエンジニアです。Java Spring Boot、React.js、TypeScript、PostgreSQL、C#、Docker、Kubernetesを中心に、フロントエンドからバックエンド・インフラまで一貫した本番システム開発を行っています。",
+    "paragraph2": "現在は東京を拠点に、物流企業のエンタープライズ倉庫管理システム（WMS）の開発・運用を担当しています。サーマルラベル印刷専用マイクロサービスの設計、C#連携によるレガシー業務の刷新、Docker/Kubernetesを用いた本番リリース運用など、高可用性と保守性を重視したシステム改善を推進しています。",
+    "paragraph3": "本業に加え、分散システム・耐障害性に関する技術書『Architecting for Scale & Chaos』の執筆や、IEEE Xplore・Elsevierでの査読付きAI/NLP論文発表、WorldQuant Universityでの金融工学・応用データサイエンス修了など、設計力と実用AI（LLM/RAG）の両面から継続的に研鑽を積んでいます。",
     "photoCaption": "高尾山、東京",
     "whatIDo": {
       "title": "業務内容",
-      "subtitle": "MERNスタック、Java Spring Boot、リレーショナルデータベースを活用した堅牢なフルスタックWebアプリケーションの開発を得意としています。AI研究のバックグラウンドを活かし、機械学習パイプラインやNLPソリューションの設計・実装も行い、複雑なデータと実用性の橋渡しをしています。",
+      "subtitle": "Java Spring Boot、React.js、TypeScript、PostgreSQL、C#、Docker/Kubernetesを用いた堅牢なフルスタックWebアプリケーションおよびマイクロサービスの設計・構築を得意としています。さらにAI研究の知見を活かし、実務課題を解決するLLM/RAGパイプラインやデータ分析システムの開発にも対応します。",
       "fullStack": "フルスタック開発",
       "research": "研究と自動化"
     },
@@ -162,7 +168,7 @@
   },
   "contact": {
     "title": "お問い合わせ",
-    "subtitle": "プロジェクトのご相談やお気軽なご挨拶など、お気にどうぞ！",
+    "subtitle": "プロジェクトのご相談やキャリア機会のご連絡など、お気軽にどうぞ！",
     "formTitle": "メッセージを送る",
     "formSubtitle": "以下のフォームにご記入ください。できるだけ早くご返信いたします。",
     "name": "お名前 *",
@@ -178,7 +184,7 @@
     "talkTitle": "キャリア機会・PhD研究コラボレーションのご案内",
     "talkSubtitle": "エンジニアリング採用のご相談から最先端AI研究プロジェクトまで、お気軽にご連絡ください。",
     "industryTitle": "採用担当者・IT企業様へ:",
-    "industryDesc": "東京拠点。Java Spring Boot、React、PostgreSQL、Docker/Kubernetesを用いた大規模Webシステム開発及びAI/MLエンジニアのフルタイム機会を希望しています。",
+    "industryDesc": "東京拠点（日本就労資格保有）。日本国内および海外の物流・IT企業におけるミドルレベル・ソフトウェアエンジニア、フルスタックエンジニア、応用AIエンジニア職を希望しています。Java Spring Boot、React.js、TypeScript、PostgreSQL、C#、Docker/Kubernetesを用いた基幹WMS・マイクロサービス開発が専門です。",
     "industryBadge": "履歴書/CVをダウンロード",
     "academicTitle": "PhD指導教員・研究機関の皆様へ:",
     "academicDesc": "IEEE XploreおよびElsevier掲載のAI/NLP研究者。LLM、RAG、自然言語処理、医療AI分野でのPhD研究員機会や共同研究プロジェクトを積極的に探しています。",
@@ -192,7 +198,7 @@
   },
   "footer": {
     "name": "スジョン エムディ サイドゥル ラーマン",
-    "subtitle": "ソフトウェアエンジニア | 分散システム & 応用AI",
+    "subtitle": "ソフトウェアエンジニア | フルスタック開発・物流WMS・分散システム・応用AI",
     "visitors": "世界中からの訪問者",
     "totalVisitors": "総訪問者数:",
     "copyright": "Copyright © {year}, SR Sujon. All rights reserved.",
@@ -203,8 +209,8 @@
   "seo": {
     "home": {
       "title": "SR Sujon - ソフトウェアエンジニア | 分散システム & 応用AI",
-      "description": "スジョン エムディ サイドゥル ラーマン（Saidur Rahman Sujon） - 東京を拠点とするソフトウェアエンジニア兼システムアーキテクト。『Architecting for Scale & Chaos』著者。分散システム、フルスタックWeb開発、応用AI研究（NLP・生成AI）を専門としています。",
-      "keywords": "スジョン エムディ サイドゥル ラーマン, スジョン・エムディ・サイドゥル・ラーマン, Saidur Rahman Sujon, SR Sujon, ソフトウェアエンジニア, システムアーキテクト, 分散システム, 応用AI, フルスタック開発者, Architecting for Scale & Chaos, 耐障害性, カオスエンジニアリング, AI研究者, NLP, 東京, ポートフォリオ, Gumroad"
+      "description": "スジョン エムディ サイドゥル ラーマン（Saidur Rahman Sujon） - 東京を拠点に約3年の実務経験を持つミドルレベル・ソフトウェアエンジニア。企業向けWMS・物流システム、マイクロサービス、フルスタック開発（Java Spring Boot, React.js, TypeScript, PostgreSQL, Docker/Kubernetes）、応用AI・RAG研究を専門としています。",
+      "keywords": "スジョン エムディ サイドゥル ラーマン, スジョン・エムディ・サイドゥル・ラーマン, Saidur Rahman Sujon, SR Sujon, ソフトウェアエンジニア, ミドルレベル, システムアーキテクト, 分散システム, 物流WMS, 応用AI, フルスタック開発者, Architecting for Scale & Chaos, 耐障害性, カオスエンジニアリング, AI研究者, NLP, 東京, 職務経歴書, ポートフォリオ, Gumroad"
     },
     "portfolio": {
       "title": "ポートフォリオ - SR Sujon | 全プロジェクト",
@@ -213,8 +219,8 @@
     },
     "experience": {
       "title": "職歴 - SR Sujon | キャリア",
-      "description": "スジョン エムディ サイドゥル ラーマンの職歴。ソフトウェアエンジニア、システムアーキテクト、AI研究者、フルスタック開発者としてのキャリアの軌跡。物流システム開発とAI研究の実績。",
-      "keywords": "職歴, ソフトウェアエンジニア, システムアーキテクト, 分散システム, フルスタック開発者, AI研究者, キャリア, 東京"
+      "description": "スジョン エムディ サイドゥル ラーマンの職務経歴。東京の物流企業におけるWMS・マイクロサービス開発からフルスタック開発、応用AI/NLP研究まで約3年のキャリア実績。",
+      "keywords": "職歴, 職務経歴書, ソフトウェアエンジニア, システムアーキテクト, 分散システム, フルスタック開発者, 物流WMS, AI研究者, キャリア, 東京"
     },
     "certifications": {
       "title": "資格・認定プログラム - SR Sujon | 専門資格・実績",
@@ -243,9 +249,9 @@
         "degree": "コンピュータサイエンス＆エンジニアリング (CSE) 学士",
         "institution": "アーサヌッラー科学技術大学 (AUST)",
         "achievements": [
-          "コンピュータサイエンスとエンジニアリングの学士号を取得",
-          "ソフトウェア開発と機械学習の強固な基礎を習得",
-          "多様な技術ワークショップやプロジェクトに参加"
+          "コンピュータサイエンス＆エンジニアリング学士を優等卒業（CGPA 3.58 / 4.00）。アルゴリズム・分散システム・機械学習を専攻",
+          "LeetCode・Codeforces・CodeChef・HackerRank等で競技プログラミング200問以上を解決（Mindsparks'20・Codeware19出場）",
+          "IEEE Xplore・Elsevier査読付きAI/NLP論文発表およびWorldQuant University大学院課程修了に繋がる学術基盤を確立"
         ]
       },
       "2": {
@@ -262,17 +268,17 @@
       "1": {
         "position": "ソフトウェアエンジニア",
         "location": "東京、日本",
-        "duration": "2025.4 - 現在 (1年以上)",
+        "duration": "2025.4 - 現在 (約2年)",
         "jobType": "正社員",
         "description": "MASS HOLDINGS株式会社の本社ITソリューション開発部にてソフトウェアエンジニアとして勤務。自社倉庫管理システム（WMS）の開発および保守を担当。日々の出荷・注文処理システム、フロントエンドとバックエンドの連携、自動ラベル印刷機能などの統合開発に従事。",
         "responsibilities": [
           {
             "title": "フルスタック開発",
-            "details": "Java Spring BootによるバックエンドAPI、React JS + Tailwind CSSによるユーザーインターフェース、PostgreSQLデータベースを使用した倉庫管理アプリケーションの開発・保守。DockerおよびKubernetesを用いたコンテナ化デプロイ環境での運用管理。"
+            "details": "Java Spring BootによるRESTful API、React.js + Tailwind CSSによるUI、PostgreSQLデータベースを用いた基幹倉庫管理アプリケーション（WMS）の開発・保守を担当し、日々の受発注・出荷ワークフローの処理効率と安定性を大幅に向上。"
           },
           {
             "title": "システム統合 & 開発",
-            "details": "倉庫出荷伝票用のサーマルプリンターと連携する専用ラベル印刷マイクロサービスを開発し、注文履行ワークフローの自動化を実現。フロントエンドとバックエンドのシステム統合、C#連携による既存レガシーシステムのアップデート、およびWebStorm、Rider、DataGrip、DBeaver、IntelliJ IDEA等の開発ツールを活用。"
+            "details": "倉庫出荷伝票の発行を自動化するサーマルラベル印刷専用マイクロサービスの設計・開発により現場のボトルネックを解消。さらにC#連携によるレガシー物流システムの刷新およびフロントエンド・バックエンドAPI統合を推進。"
           },
           {
             "title": "ソフトウェアリリース & デプロイ管理",
@@ -283,9 +289,9 @@
       },
       "2": {
         "position": "リサーチアシスタント（AIRG Grant）",
-        "location": "ダッカ、バングラデシュ",
+        "location": "リモート / ダッカ、バングラデシュ",
         "duration": "2024.11 - 2025.8 (10ヶ月)",
-        "jobType": "契約社員",
+        "jobType": "研究契約（パートタイム）",
         "description": "AUST学内研究助成金（AIRG）プロジェクトの研究員として、大規模言語モデルを活用したベンガル語対応メンタルヘルスアシスタント「PsychAI」の開発に従事。ベンガル語圏コミュニティにおけるメンタルヘルスアクセシビリティ向上を目指し、自然言語処理（NLP）と文化的背景を考慮したAI研究を推進。",
         "responsibilities": [
           {

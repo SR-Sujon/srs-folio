@@ -19,18 +19,18 @@ const ExperiencePage = () => {
       position: 'Software Engineer',
       company: 'MASS HOLDINGS CO., LTD',
       location: 'Tokyo, Japan',
-      duration: '2025.4 - Present (1 year+)',
+      duration: '2025.4 - Present (~2 years)',
       jobType: 'Full-time',
       image: '/images/experience/exp_mass_holdings.png',
       description: 'Working as a Software Engineer in the IT Solution and Development Department at the MASS HOLDINGS CO., LTD head office, developing and maintaining company\'s warehouse management systems. Contributing to solutions that handle daily order processing, integrating frontend interfaces with backend systems and automated label printing functionality.',
       responsibilities: [
         {
           title: 'Full Stack Development',
-          details: 'Developing and maintaining warehouse management applications using Java Spring Boot for backend APIs, React JS with Tailwind CSS for user interfaces, and PostgreSQL for data storage. Working with containerized deployments using Docker and Kubernetes for application deployment and management.',
+          details: 'Developing and maintaining core enterprise warehouse management applications supporting daily order fulfillment using Java Spring Boot RESTful APIs, React.js with Tailwind CSS, and PostgreSQL, significantly improving workflow efficiency and fulfillment reliability.',
         },
         {
           title: 'System Integration & Development',
-          details: 'Architecting dedicated microservices for thermal label printers to automate warehouse delivery slip generation and streamline order fulfillment workflows. Integrating frontend interfaces with backend services, modernizing legacy systems through C# integration, and utilizing WebStorm, Rider, DataGrip, DBeaver, and IntelliJ IDEA for daily development tasks.',
+          details: 'Architecting dedicated microservices for thermal label printers to automate warehouse delivery slip generation and eliminate manual floor bottlenecks, while modernizing legacy logistics workflows through C# system integration and unified frontend-backend API orchestration.',
         },
         {
           title: 'Software Release & Deployment Management',
@@ -48,9 +48,9 @@ const ExperiencePage = () => {
       isPresent: false,
       position: 'Research Assistant (AIRG Grant)',
       company: 'Ahsanullah University of Science and Technology (AUST)',
-      location: 'Dhaka, Bangladesh',
+      location: 'Remote / Dhaka, Bangladesh',
       duration: '2024.11 - 2025.8 (10 months)',
-      jobType: 'Contract',
+      jobType: 'Part-Time Research Contract',
       image: '/images/experience/aust_logo.png',
       description: 'Worked as a Research Assistant under the AUST Internal Research Grant (AIRG) project developing PsychAI, a Bengali-supported mental health assistant powered by large language models. Contributed to advancing NLP and culturally-grounded AI research addressing mental health accessibility in underserved Bengali-speaking communities.',
       responsibilities: [

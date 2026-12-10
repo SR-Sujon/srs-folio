@@ -71,7 +71,7 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
   };
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('sujon.sr88@gmail.com');
+    navigator.clipboard.writeText('sr.sujon.cyb@gmail.com');
     setCopied(true);
     setTimeout(() => {
       setCopied(false);
@@ -103,6 +103,16 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
     const link = document.createElement('a');
     link.href = '/files/CV/SR_Sujon_CV.pdf';
     link.download = 'SR_Sujon_CV.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setIsOpen(false);
+  };
+
+  const handleDownloadCvJp = () => {
+    const link = document.createElement('a');
+    link.href = '/files/CV/SR_Sujon_CV_JP.pdf';
+    link.download = 'SR_Sujon_CV_JP.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -176,6 +186,13 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
       name: t('cmdPalette.downloadCv') || 'Download Full CV', 
       icon: FiFileText, 
       action: handleDownloadCv, 
+      category: 'actions' 
+    },
+    { 
+      id: 'action-cv-jp', 
+      name: t('cmdPalette.downloadCvJp') || 'Download Japanese CV (職務経歴書)', 
+      icon: FiFileText, 
+      action: handleDownloadCvJp, 
       category: 'actions' 
     },
     { 

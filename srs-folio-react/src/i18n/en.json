@@ -28,6 +28,8 @@
     "emailCopied": "Email address copied to clipboard!",
     "downloadResume": "Download Resume (1-Page)",
     "downloadCv": "Download Full CV",
+    "downloadCvJp": "Download Japanese CV (職務経歴書)",
+    "downloadCvMe": "Download Middle East ATS CV",
     "bookAction": "Architecting for Scale & Chaos (Buy Book on Gumroad)",
     "toggleTheme": "Toggle Dark / Light Theme",
     "switchLang": "Switch Language",
@@ -44,7 +46,8 @@
       "role3": "I'm an AI Researcher",
       "role4": "I'm a Full-Stack Developer"
     },
-    "subtitle": "Software Engineer | Distributed Systems & Applied AI",
+    "subtitle": "Software Engineer | Full-Stack & Distributed Systems",
+    "subtitleLine2": "Enterprise Logistics (WMS) & Applied AI",
     "downloadCv": "Download CV",
     "resumeCv": "Resume / CV",
     "dropdownHeader": "Documents & Credentials",
@@ -55,10 +58,13 @@
     "resumeWeb": "Web View",
     "cvTitle": "Curriculum Vitae",
     "cvBadge": "Full CV",
+    "cvBadgeJp": "JP · 職務経歴書",
     "cvBadgeMe": "ATS · ME",
     "cvVersionGlobal": "Global",
+    "cvVersionJp": "Japanese (職務経歴書)",
     "cvVersionMe": "Middle East (ATS)",
     "cvDesc": "Current role, research, publications & achievements",
+    "cvDescJp": "ATS-friendly Japanese Shokumu Keirekisho for Japan roles",
     "cvDescMe": "ATS-friendly CV tailored for Middle East roles",
     "cvWeb": "Web View",
     "cvPdf": "PDF",
@@ -66,13 +72,13 @@
   },
   "about": {
     "title": "About Me",
-    "paragraph1": "I'm a software engineer with 2+ years of experience building web applications end-to-end — from polished frontends to robust backend systems. I work primarily with React, Node.js, Java, and PostgreSQL, and I'm equally at home on both sides of the stack.",
-    "paragraph2": "Currently, I'm based in Tokyo, building and maintaining full-stack solutions for a logistics company — where reliability, scalability, and maintainability aren't afterthoughts, they're the baseline.",
-    "paragraph3": "Beyond my day job, I actively research AI — with a focus on NLP and generative AI. I've several publications in reputed journals & conferences and build AI-powered apps that go beyond demos into things that are actually useful. Ultimately, I believe technology has the power to reshape how humanity lives, works, and connects — and I want to be part of building that future.",
+    "paragraph1": "I'm a Mid-Level Software Engineer with 3 years of hands-on experience in software engineering and applied AI—building end-to-end production web applications and distributed systems. My core stack spans Java Spring Boot, React.js, TypeScript, PostgreSQL, C#, Docker, and Kubernetes.",
+    "paragraph2": "Currently based in Tokyo, Japan, I engineer and operate enterprise Warehouse Management Systems (WMS) for a logistics company—architecting dedicated microservices for automated thermal label printing, modernizing legacy workflows via C# integration, and orchestrating containerized Kubernetes releases where reliability and scalability are the baseline.",
+    "paragraph3": "Beyond day-to-day enterprise engineering, I author practical architecture resources—including my distributed systems handbook, Architecting for Scale & Chaos—and conduct applied AI/NLP research with peer-reviewed publications in IEEE Xplore and Elsevier, alongside graduate quantitative coursework at WorldQuant University.",
     "photoCaption": "Mount Takao, Tokyo",
     "whatIDo": {
       "title": "What I Do",
-      "subtitle": "I build robust, full-stack web applications from end-to-end—specializing in the MERN stack, Java Spring Boot, and relational databases. Leveraging a strong background in AI research, I also design and implement intelligent machine learning pipelines and NLP solutions that bridge the gap between complex data and real-world utility.",
+      "subtitle": "I design and deliver production full-stack applications and fault-tolerant microservices using Java Spring Boot, React.js, TypeScript, PostgreSQL, C#, Docker, and Kubernetes. Combining enterprise logistics engineering with applied AI research, I also build practical LLM/RAG pipelines and data-driven systems that solve real operational bottlenecks.",
       "fullStack": "Full Stack Development",
       "research": "Research and Automation"
     },
@@ -178,7 +184,7 @@
     "talkTitle": "Open for Strategic Roles & PhD Research Opportunities",
     "talkSubtitle": "Whether you are seeking a high-impact Software Engineer in Tokyo or looking for a published AI researcher for academic collaboration, let's connect!",
     "industryTitle": "For Recruiters & Engineering Leaders:",
-    "industryDesc": "Based in Tokyo, Japan. Open to full-time Software Engineer, Full-Stack Developer, and AI/ML Engineer positions. Specialized in building mission-critical enterprise platforms using Java Spring Boot, React, PostgreSQL, Docker, and Kubernetes.",
+    "industryDesc": "Based in Tokyo, Japan (work authorized). Open to Mid-Level Software Engineer, Full-Stack Engineer, and Applied AI Engineer roles in logistics or IT companies in Japan and globally. Specialized in enterprise WMS, microservices, Java Spring Boot, React.js, TypeScript, PostgreSQL, C#, Docker, and Kubernetes.",
     "industryBadge": "Download CV / Resume",
     "academicTitle": "For PhD Supervisors & AI Researchers:",
     "academicDesc": "Published AI Researcher (IEEE Xplore, Elsevier) with proven background in NLP, Large Language Models (LLMs), RAG architectures, and clinical text diagnosis. Open to PhD research assistantships, lab collaborations, and joint publications.",
@@ -192,7 +198,7 @@
   },
   "footer": {
     "name": "Saidur Rahman Sujon",
-    "subtitle": "Software Engineer | Distributed Systems & Applied AI",
+    "subtitle": "Software Engineer | Full-Stack, Distributed Systems, Logistics (WMS) & Applied AI",
     "visitors": "Visitors from Around the World",
     "totalVisitors": "Total Visitors:",
     "copyright": "Copyright © {year}, SR Sujon. All rights reserved.",
@@ -203,8 +209,8 @@
   "seo": {
     "home": {
       "title": "SR Sujon - Software Engineer | Distributed Systems & Applied AI",
-      "description": "Saidur Rahman Sujon - Software Engineer & Systems Architect based in Tokyo. Author of 'Architecting for Scale & Chaos'. Specializing in distributed systems, full-stack web applications, and applied AI research.",
-      "keywords": "Saidur Rahman Sujon, SR Sujon, Software Engineer, Systems Architect, Distributed Systems, Architecting for Scale & Chaos, Fault Tolerance, Chaos Engineering, Full Stack Developer, AI Researcher, Applied AI, NLP, React, Node.js, Java, Tokyo, Gumroad, Portfolio"
+      "description": "Saidur Rahman Sujon - Mid-Level Software Engineer in Tokyo, Japan with 3 years of experience in enterprise WMS/logistics platforms, distributed microservices, full-stack development (Java Spring Boot, React.js, TypeScript, PostgreSQL, Docker, Kubernetes), and Applied AI/RAG research.",
+      "keywords": "Saidur Rahman Sujon, SR Sujon, Software Engineer, Mid-Level Software Engineer, Systems Architect, Distributed Systems, Architecting for Scale & Chaos, Fault Tolerance, Chaos Engineering, Full Stack Developer, WMS, Logistics, AI Researcher, Applied AI, NLP, React, Spring Boot, Java, Docker, Kubernetes, Tokyo, Gumroad, Portfolio"
     },
     "portfolio": {
       "title": "Portfolio - SR Sujon | All Projects & Work",
@@ -213,8 +219,8 @@
     },
     "experience": {
       "title": "Experience - SR Sujon | Professional Journey",
-      "description": "Professional journey of Saidur Rahman Sujon as a Software Engineer, Systems Architect, and AI Researcher. Career spanning full-stack web platforms and enterprise logistics systems in Tokyo, Japan.",
-      "keywords": "experience, software engineer, systems architect, distributed systems, full stack developer, AI researcher, Tokyo, career, professional journey"
+      "description": "Professional journey of Saidur Rahman Sujon — Mid-Level Software Engineer with 3 years of experience across enterprise WMS logistics systems in Tokyo, Japan, full-stack engineering, and Applied AI/NLP research.",
+      "keywords": "experience, software engineer, mid-level software engineer, systems architect, distributed systems, full stack developer, WMS, logistics, AI researcher, Tokyo, career, professional journey"
     },
     "certifications": {
       "title": "Certifications & Programs - SR Sujon | Professional Achievements",
@@ -243,9 +249,9 @@
         "degree": "B.Sc. in Computer Science and Engineering (CSE)",
         "institution": "Ahsanullah University of Science and Technology",
         "achievements": [
-          "Completed Bachelor's degree in Computer Science and Engineering",
-          "Strong foundation in Software Development and Machine Learning",
-          "Participated in various technical workshops and projects"
+          "Graduated with Honors (CGPA: 3.58 / 4.00) with core focus on algorithms, distributed systems, software engineering, and machine learning",
+          "Solved 200+ algorithmic problems on LeetCode, Codeforces, CodeChef & HackerRank; participated in Mindsparks'20 & Codeware19",
+          "Built foundation for peer-reviewed AI/NLP publications (IEEE Xplore, Elsevier) and graduate quantitative coursework at WorldQuant University"
         ]
       },
       "2": {
@@ -262,17 +268,17 @@
       "1": {
         "position": "Software Engineer",
         "location": "Tokyo, Japan",
-        "duration": "2025.4 - Present (1 year+)",
+        "duration": "2025.4 - Present (~2 years)",
         "jobType": "Full-time",
         "description": "Working as a Software Engineer in the IT Solution and Development Department at the MASS HOLDINGS CO., LTD head office, developing and maintaining company's warehouse management systems. Contributing to solutions that handle daily order processing, integrating frontend interfaces with backend systems and automated label printing functionality.",
         "responsibilities": [
           {
             "title": "Full Stack Development",
-            "details": "Developing and maintaining warehouse management applications using Java Spring Boot for backend APIs, React JS with Tailwind CSS for user interfaces, and PostgreSQL for data storage. Working with containerized deployments using Docker and Kubernetes for application deployment and management."
+            "details": "Developing and maintaining core enterprise warehouse management applications supporting daily order fulfillment using Java Spring Boot RESTful APIs, React.js with Tailwind CSS, and PostgreSQL, significantly improving workflow efficiency and fulfillment reliability."
           },
           {
             "title": "System Integration & Development",
-            "details": "Architecting dedicated microservices for thermal label printers to automate warehouse delivery slip generation and streamline order fulfillment workflows. Integrating frontend interfaces with backend services, modernizing legacy systems through C# integration, and utilizing WebStorm, Rider, DataGrip, DBeaver, and IntelliJ IDEA for daily development tasks."
+            "details": "Architecting dedicated microservices for thermal label printers to automate warehouse delivery slip generation and eliminate manual floor bottlenecks, while modernizing legacy logistics workflows through C# system integration and unified frontend-backend API orchestration."
           },
           {
             "title": "Software Release & Deployment Management",
@@ -283,9 +289,9 @@
       },
       "2": {
         "position": "Research Assistant (AIRG Grant)",
-        "location": "Dhaka, Bangladesh",
+        "location": "Remote / Dhaka, Bangladesh",
         "duration": "2024.11 - 2025.8 (10 months)",
-        "jobType": "Contract",
+        "jobType": "Part-Time Research Contract",
         "description": "Worked as a Research Assistant under the AUST Internal Research Grant (AIRG) project developing PsychAI, a Bengali-supported mental health assistant powered by large language models. Contributed to advancing NLP and culturally-grounded AI research addressing mental health accessibility in underserved Bengali-speaking communities.",
         "responsibilities": [
           {
