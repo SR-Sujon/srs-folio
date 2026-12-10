@@ -14,7 +14,7 @@ import {
 import { useLanguage } from '../contexts/LanguageContext';
 
 const Contact = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -261,7 +261,8 @@ const Contact = () => {
                       {t('contact.industryDesc')}
                     </p>
                     <a
-                      href="/documents/SR_Sujon_CV.pdf"
+                      href={language === 'ja' ? '/files/CV/SR_Sujon_CV_JP.pdf' : '/files/CV/SR_Sujon_CV.pdf'}
+                      download={language === 'ja' ? 'SR_Sujon_CV_JP.pdf' : 'SR_Sujon_CV.pdf'}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition-all duration-200 font-sans"

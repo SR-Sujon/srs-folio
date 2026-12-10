@@ -25,7 +25,11 @@ import {
   SiPandas,
   SiNumpy,
   SiJupyter,
-  SiKeras
+  SiKeras,
+  SiKubernetes,
+  SiDotnet,
+  SiNextdotjs,
+  SiLangchain
 } from 'react-icons/si';
 
 const Skills = () => {
@@ -51,7 +55,10 @@ const Skills = () => {
     { name: 'MongoDB', icon: SiMongodb, level: 'Advanced', color: '#47A248' },
     { name: 'Express.js', icon: SiExpress, level: 'Advanced', color: '#000000' },
     { name: 'Tailwind CSS', icon: SiTailwindcss, level: 'Advanced', color: '#06B6D4' },
-    { name: 'Docker', icon: FaDocker, level: 'Intermediate', color: '#2496ED' },
+    { name: 'Next.js', icon: SiNextdotjs, level: 'Advanced', color: '#111827' },
+    { name: 'C# / .NET', icon: SiDotnet, level: 'Advanced', color: '#512BD4' },
+    { name: 'Docker', icon: FaDocker, level: 'Advanced', color: '#2496ED' },
+    { name: 'Kubernetes', icon: SiKubernetes, level: 'Advanced', color: '#326CE5' },
     { name: 'Git', icon: FaGitAlt, level: 'Expert', color: '#F05032' }
   ];
 
@@ -64,6 +71,7 @@ const Skills = () => {
     { name: 'Pandas', icon: SiPandas, level: 'Expert', color: '#150458' },
     { name: 'NumPy', icon: SiNumpy, level: 'Expert', color: '#013243' },
     { name: 'Generative AI', icon: FaRobot, level: 'Advanced', color: '#10B981' },
+    { name: 'LangChain & RAG', icon: SiLangchain, level: 'Advanced', color: '#0D9488' },
     { name: 'Keras', icon: SiKeras, level: 'Advanced', color: '#D00000' },
     { name: 'Jupyter', icon: SiJupyter, level: 'Expert', color: '#F37626' },
     { name: 'Data Analytics', icon: FaChartLine, level: 'Advanced', color: '#3B82F6' }
