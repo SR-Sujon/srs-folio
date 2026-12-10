@@ -15,8 +15,12 @@ import { useLanguage } from '../contexts/LanguageContext';
 const Hero = () => {
   const { t, language } = useLanguage();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [cvVersion, setCvVersion] = useState('global');
+  const [cvVersion, setCvVersion] = useState(language === 'ja' ? 'jp' : 'global');
   const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    setCvVersion(language === 'ja' ? 'jp' : 'global');
+  }, [language]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -130,14 +134,19 @@ const Hero = () => {
                 </motion.h1>
 
                 {/* Subtitle */}
-                <motion.p
-                  className="text-base md:text-lg font-normal mt-3 mb-3 text-gray-700 dark:text-gray-300 transform-gpu"
+                <motion.div
+                  className="mt-3 mb-3 space-y-0.5 text-base md:text-lg leading-snug text-gray-700 dark:text-gray-300 transform-gpu"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <strong>{t('hero.subtitle')}</strong>
-                </motion.p>
+                  <p className="font-bold text-gray-800 dark:text-gray-100">{t('hero.subtitle')}</p>
+                  {t('hero.subtitleLine2') && (
+                    <p className="text-sm md:text-base font-medium text-blue-600 dark:text-blue-400">
+                      {t('hero.subtitleLine2')}
+                    </p>
+                  )}
+                </motion.div>
 
                 {/* Social Links */}
                 <motion.div
@@ -256,17 +265,25 @@ const Hero = () => {
                                     {t('hero.cvTitle')}
                                   </h4>
                                   <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/60 dark:text-purple-300 border border-purple-200/80 dark:border-purple-700/60 shadow-xs">
-                                    {cvVersion === 'me' ? t('hero.cvBadgeMe') : t('hero.cvBadge')}
+                                    {cvVersion === 'me'
+                                      ? t('hero.cvBadgeMe')
+                                      : cvVersion === 'jp'
+                                        ? t('hero.cvBadgeJp')
+                                        : t('hero.cvBadge')}
                                   </span>
                                 </div>
                                 <p className="text-xs text-gray-600 dark:text-gray-300 mt-0.5 leading-relaxed">
-                                  {cvVersion === 'me' ? t('hero.cvDescMe') : t('hero.cvDesc')}
+                                  {cvVersion === 'me'
+                                    ? t('hero.cvDescMe')
+                                    : cvVersion === 'jp'
+                                      ? t('hero.cvDescJp')
+                                      : t('hero.cvDesc')}
                                 </p>
                               </div>
                             </div>
 
                             {/* CV Version Selector */}
-                            <div className="mt-2 flex items-center gap-1.5" role="group" aria-label="CV version selection">
+                            <div className="mt-2 flex flex-wrap items-center gap-1.5" role="group" aria-label="CV version selection">
                               <button
                                 type="button"
                                 onClick={() => setCvVersion('global')}
@@ -277,6 +294,17 @@ const Hero = () => {
                                 }`}
                               >
                                 {t('hero.cvVersionGlobal')}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setCvVersion('jp')}
+                                className={`px-2.5 py-1 text-[11px] font-semibold rounded-md border transition-colors cursor-pointer ${
+                                  cvVersion === 'jp'
+                                    ? 'bg-purple-600 text-white border-purple-600'
+                                    : 'bg-white/80 dark:bg-gray-800/70 text-gray-700 dark:text-gray-300 border-purple-200/80 dark:border-purple-800/60 hover:bg-purple-50 dark:hover:bg-purple-900/30'
+                                }`}
+                              >
+                                {t('hero.cvVersionJp')}
                               </button>
                               <button
                                 type="button"
@@ -294,7 +322,13 @@ const Hero = () => {
                             {/* CV Actions */}
                             <div className="mt-2.5 pt-2 border-t border-purple-100/80 dark:border-purple-900/40 flex items-center gap-2 justify-end">
                               <a
-                                href={cvVersion === 'me' ? '/files/CV/SR_Sujon_CV_ME.html' : '/files/CV/SR_Sujon_CV.html'}
+                                href={
+                                  cvVersion === 'me'
+                                    ? '/files/CV/SR_Sujon_CV_ME.html'
+                                    : cvVersion === 'jp'
+                                      ? '/files/CV/SR_Sujon_CV_JP.html'
+                                      : '/files/CV/SR_Sujon_CV.html'
+                                }
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => setIsDropdownOpen(false)}
@@ -305,10 +339,22 @@ const Hero = () => {
                                 {t('hero.cvWeb')}
                               </a>
                               <a
-                                href={cvVersion === 'me' ? '/files/CV/SR_Sujon_CV_ME.pdf' : '/files/CV/SR_Sujon_CV.pdf'}
+                                href={
+                                  cvVersion === 'me'
+                                    ? '/files/CV/SR_Sujon_CV_ME.pdf'
+                                    : cvVersion === 'jp'
+                                      ? '/files/CV/SR_Sujon_CV_JP.pdf'
+                                      : '/files/CV/SR_Sujon_CV.pdf'
+                                }
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                download={cvVersion === 'me' ? 'SR_Sujon_CV_ME.pdf' : 'SR_Sujon_CV.pdf'}
+                                download={
+                                  cvVersion === 'me'
+                                    ? 'SR_Sujon_CV_ME.pdf'
+                                    : cvVersion === 'jp'
+                                      ? 'SR_Sujon_CV_JP.pdf'
+                                      : 'SR_Sujon_CV.pdf'
+                                }
                                 onClick={() => setIsDropdownOpen(false)}
                                 className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-lg text-white bg-purple-600 hover:bg-purple-700 shadow-xs shadow-purple-500/20 transition-all cursor-pointer hover:scale-[1.02]"
                                 title="Download full academic & industry CV"

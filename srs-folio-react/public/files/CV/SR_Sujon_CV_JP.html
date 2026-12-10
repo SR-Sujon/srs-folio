@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="スジョン エムディ サイドゥル ラーマン（Saidur Rahman Sujon）の職務経歴書。フルスタック開発、物流WMS、分散システム、Java Spring Boot、React.js、PostgreSQL、Docker、Kubernetes、応用AIを専門とするミドルレベルソフトウェアエンジニア。">
+  <meta name="keywords" content="職務経歴書, スジョン エムディ サイドゥル ラーマン, Saidur Rahman Sujon, ソフトウェアエンジニア, 物流WMS, 倉庫管理システム, フルスタック開発, 分散システム, Java Spring Boot, React.js, TypeScript, PostgreSQL, C#, Docker, Kubernetes, マイクロサービス, 応用AI, RAG, ITEE, B-JET">
+  <meta name="author" content="Saidur Rahman Sujon">
+  <link rel="canonical" href="https://sr-sujon.com/files/CV/SR_Sujon_CV_JP.html">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="職務経歴書 — スジョン エムディ サイドゥル ラーマン（Saidur Rahman Sujon）">
+  <meta property="og:description" content="日本国内のIT・物流企業向けATS対応 職務経歴書。エンタープライズWMS、マイクロサービス、Java Spring Boot、React.js、PostgreSQL、Docker/Kubernetes、応用AI開発実績。">
+  <meta property="og:url" content="https://sr-sujon.com/files/CV/SR_Sujon_CV_JP.html">
+  <meta name="color-scheme" content="light">
+  <title>職務経歴書 — スジョン エムディ サイドゥル ラーマン（Saidur Rahman Sujon）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #0f172a;
+      --text: #1e293b;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+      --accent: #1e3a8a;
+      --accent-dark: #172554;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #eef2f6;
+      color: var(--text);
+      font-family: 'Noto Sans JP', 'Inter', "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 13.5px;
+      line-height: 1.54;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Unified Sticky Top Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #dbe3ec;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      padding: 10px 20px;
+    }
+    .toolbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar-brand { display: flex; align-items: center; gap: 10px; }
+    .btn-portfolio {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-portfolio:hover { background: #e2e8f0; color: #0f172a; text-decoration: none; }
+    .doc-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .version-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: #f1f5f9;
+      border: 1px solid #dbe3ec;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .version-tab {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .version-tab:hover { color: #0f172a; background: rgba(255, 255, 255, 0.7); text-decoration: none; }
+    .version-tab.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(30, 58, 138, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-dark); text-decoration: none; }
+    .btn-secondary { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .btn-secondary:hover { background: #f8fafc; border-color: #94a3b8; }
+
+    /* Single-Column ATS Container */
+    .cv {
+      width: min(100% - 28px, 860px);
+      margin: 22px auto 48px;
+      padding: 34px 42px;
+      background: var(--white);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Header */
+    .cv-header {
+      border-bottom: 2.5px solid var(--accent);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .doc-top-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 3px;
+    }
+    .eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+    .as-of-date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .name-en {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+    .headline {
+      margin: 4px 0 6px;
+      color: var(--accent-dark);
+      font-size: 12.8px;
+      font-weight: 700;
+    }
+    .meta-line {
+      font-size: 11.4px;
+      color: var(--text);
+      margin: 2px 0;
+      line-height: 1.46;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+    .meta-item { white-space: nowrap; }
+    .meta-line strong { color: var(--ink); font-weight: 700; }
+    .sep { color: #94a3b8; margin: 0 7px; }
+
+    /* Sections */
+    .section { margin-top: 13px; }
+    .section-heading {
+      margin: 0 0 6.5px;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid var(--line);
+      color: var(--accent-dark);
+      font-size: 12.2px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      break-after: avoid;
+    }
+
+    .profile { margin: 0; font-size: 11.8px; color: var(--text); line-height: 1.52; }
+
+    /* Entries & Lists */
+    .entry { margin-bottom: 9.5px; break-inside: avoid; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .entry-title { margin: 0; font-size: 12.6px; font-weight: 700; color: var(--ink); }
+    .entry-date { font-size: 11.2px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+    .entry-org { margin: 1.5px 0 3.5px; color: var(--muted); font-size: 11.4px; font-weight: 600; }
+    .entry-subnote { margin: 0 0 3px; font-size: 11.3px; color: var(--text); line-height: 1.44; }
+    .entry-subnote strong { color: var(--ink); }
+
+    ul.bullets { margin: 2.5px 0 0; padding-left: 18px; }
+    ul.bullets li { margin: 2px 0; color: var(--text); font-size: 11.5px; line-height: 1.46; }
+    ul.bullets li strong { color: var(--ink); font-weight: 700; }
+
+    ul.simple-list { margin: 0; padding-left: 18px; }
+    ul.simple-list li {
+      margin: 0 0 4px;
+      color: var(--text);
+      font-size: 11.5px;
+      line-height: 1.46;
+      break-inside: avoid;
+    }
+    ul.simple-list li:last-child { margin-bottom: 0; }
+    ul.simple-list li strong { color: var(--ink); font-weight: 700; }
+
+    ul.skills-list { margin: 0; padding: 0; list-style: none; }
+    ul.skills-list li { font-size: 11.5px; color: var(--text); margin-bottom: 2.8px; line-height: 1.45; }
+    ul.skills-list li:last-child { margin-bottom: 0; }
+    ul.skills-list li strong { color: var(--ink); font-weight: 700; }
+
+    .pr-para { margin: 0 0 5px; font-size: 11.5px; color: var(--text); line-height: 1.48; }
+    .pr-para:last-child { margin-bottom: 0; }
+
+    .cv-footer {
+      margin-top: 12px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-size: 10px;
+      text-align: center;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm 13mm 10mm 13mm; }
+      html, body { background: #fff !important; font-size: 8.9pt; line-height: 1.44; }
+      .toolbar { display: none !important; }
+      .cv { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+      .cv-header { padding-bottom: 6.5px; margin-bottom: 8.5px; }
+      .eyebrow { font-size: 8.3pt; }
+      .as-of-date { font-size: 8pt; }
+      h1 { font-size: 15pt; }
+      .name-en { font-size: 9.8pt; }
+      .headline { font-size: 9.4pt; margin: 2.5px 0 4.5px; }
+      .meta-line { font-size: 8.0pt; margin: 1.2px 0; line-height: 1.38; }
+      .section { margin-top: 9.5px; }
+      .section-heading { font-size: 9.2pt; margin-bottom: 4.5px; padding-bottom: 2.5px; }
+      .profile, .pr-para { font-size: 8.6pt; line-height: 1.45; }
+      .entry { margin-bottom: 7px; }
+      .entry-title { font-size: 9.1pt; }
+      .entry-date, .entry-org { font-size: 8.1pt; }
+      .entry-org { margin: 1.2px 0 2.5px; }
+      .entry-subnote { font-size: 8.3pt; margin-bottom: 2.5px; line-height: 1.4; }
+      ul.bullets { margin-top: 2px; }
+      ul.bullets li, ul.simple-list li, ul.skills-list li { font-size: 8.45pt; line-height: 1.43; margin-bottom: 2.2px; }
+      .cv-footer { margin-top: 9px; padding-top: 4.5px; font-size: 7.5pt; }
+      a { color: var(--ink); text-decoration: none; }
+      .cv-header a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="toolbar" aria-label="Document navigation">
+    <div class="toolbar-inner">
+      <div class="toolbar-brand">
+        <a href="/" class="btn-portfolio">&larr; ポートフォリオ</a>
+        <span class="doc-badge">日本語 職務経歴書</span>
+      </div>
+      <div class="version-switcher" role="navigation" aria-label="CV versions">
+        <a href="/files/CV/SR_Sujon_Resume.html" class="version-tab">1-Page Resume</a>
+        <a href="/files/CV/SR_Sujon_CV.html" class="version-tab">Global CV</a>
+        <a href="/files/CV/SR_Sujon_CV_JP.html" class="version-tab active">日本語 CV</a>
+        <a href="/files/CV/SR_Sujon_CV_ME.html" class="version-tab">Middle East CV</a>
+      </div>
+      <div class="toolbar-actions">
+        <a href="/files/CV/SR_Sujon_CV_JP.pdf" download="SR_Sujon_CV_JP.pdf" class="btn-action btn-primary">PDFダウンロード</a>
+        <button type="button" onclick="window.print()" class="btn-action btn-secondary">印刷 / PDF保存</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="cv">
+    <header class="cv-header">
+      <div class="doc-top-row">
+        <p class="eyebrow">職務経歴書</p>
+        <span class="as-of-date">2026年12月現在</span>
+      </div>
+      <h1>スジョン エムディ サイドゥル ラーマン <span class="name-en">(Saidur Rahman Sujon)</span></h1>
+      <p class="headline">ソフトウェアエンジニア ｜ フルスタック開発・物流WMS・分散システム・応用AI</p>
+      <div class="meta-line">
+        <span class="meta-item"><strong>所在地・就労資格：</strong>東京都（日本在住・就労資格保有）</span>
+        <span class="sep">|</span>
+        <span class="meta-item"><strong>Email：</strong><a href="mailto:sr.sujon.cyb@gmail.com">sr.sujon.cyb@gmail.com</a></span>
+        <span class="sep">|</span>
+        <span class="meta-item"><strong>WhatsApp：</strong><a href="https://wa.me/8801729545654" target="_blank" rel="noopener noreferrer">+880-1729-545654</a></span>
+      </div>
+      <div class="meta-line">
+        <span class="meta-item"><strong>リンク：</strong><a href="https://sr-sujon.com" target="_blank" rel="noopener noreferrer">ポートフォリオ</a></span>
+        <span class="sep">|</span>
+        <span class="meta-item"><a href="https://github.com/SR-Sujon" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+        <span class="sep">|</span>
+        <span class="meta-item"><a href="https://linkedin.com/in/sr-sujon" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+        <span class="sep">|</span>
+        <span class="meta-item"><a href="https://scholar.google.com/citations?user=6_LoU_kAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></span>
+        <span class="sep">|</span>
+        <span class="meta-item"><a href="https://leetcode.com/srsuj0n/" target="_blank" rel="noopener noreferrer">LeetCode</a></span>
+        <span class="sep">|</span>
+        <span class="meta-item"><a href="https://www.kaggle.com/srsujon" target="_blank" rel="noopener noreferrer">Kaggle</a></span>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-heading">職務要約</h2>
+      <p class="profile">
+        東京でのエンタープライズ物流プラットフォーム（WMS）正社員開発（約2年）を含め、約3年のソフトウェアエンジニアリングおよび応用AI開発の実務経験を有するミドルレベル・ソフトウェアエンジニアです。Java Spring Boot、React.js、TypeScript、PostgreSQL、C#、Docker、Kubernetesを用いたフルスタックWebシステムおよびマイクロサービスの設計・開発・本番運用を一貫して担当し、日々の注文処理ワークフローの大幅な効率化や、専用マイクロサービス化によるサーマルラベル印刷工程の自動化・高速化を実現しました。また、分散システム設計書の執筆およびIEEE Xplore・Elsevierでの査読付きAI/NLP論文発表実績を持ちます。
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">活かせる経験・知識・技術</h2>
+      <ul class="simple-list">
+        <li><strong>物流・エンタープライズWMSのフルスタック開発力：</strong>日々の受注・出荷・倉庫業務を支える基幹WMSの要件定義〜設計・実装・運用を通じた業務ボトルネックの解消と受発注・出荷処理の大幅な効率化・自動化。</li>
+        <li><strong>マイクロサービス設計・レガシー連携・コンテナ運用：</strong>Java Spring Bootによる専用マイクロサービス構築、C#を用いた既存物流システムとの連携・モダナイゼーション、Docker / Kubernetes環境での安定リリース管理。</li>
+        <li><strong>応用AI・LLM/RAG実装力とアーキテクチャ設計力：</strong>LangChain・Ollama・OpenAI API・PostgreSQL / ChromaDBを活用した実用AIシステム構築経験、および分散システム・耐障害性設計の体系的知見。</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">技術スキル</h2>
+      <ul class="skills-list">
+        <li><strong>開発言語：</strong>Java, Python, TypeScript, JavaScript, C#, SQL, C++, Cypher</li>
+        <li><strong>バックエンド・アーキテクチャ：</strong>Java Spring Boot, マイクロサービス設計, RESTful API, 分散システム・耐障害性設計, システム統合・レガシー刷新, Node.js, Express.js, FastAPI, ASP.NET MVC 5</li>
+        <li><strong>フロントエンド：</strong>React.js, Next.js, Tailwind CSS, Vue.js, SPA設計, HTML5, CSS3</li>
+        <li><strong>データベース：</strong>PostgreSQL, MongoDB, MySQL, MS SQL Server, Neo4j, SQLite, ChromaDB</li>
+        <li><strong>インフラ・DevOps：</strong>Docker, Kubernetes, CI/CDパイプライン, リリース管理, Linux CLI, Git/GitHub</li>
+        <li><strong>AI・機械学習・データ分析：</strong>LLM, RAG, ファインチューニング, LangChain, Ollama, OpenAI API, PyTorch, TensorFlow, Scikit-learn, Pandas, NumPy, SciPy, 時系列予測 (ARIMA/GARCH), Power BI</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">職務経歴</h2>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title">MASS HOLDINGS株式会社（ITソリューション開発部）</h3>
+          <span class="entry-date">2025年4月 ～ 現在</span>
+        </div>
+        <p class="entry-org">雇用形態：正社員 ｜ 勤務地：東京都 ｜ 職種：ソフトウェアエンジニア</p>
+        <p class="entry-subnote"><strong>事業・担当概要：</strong>自社物流・倉庫管理システム（WMS）の設計・開発・保守・本番リリース運用を一貫して担当（Java Spring Boot / React.js / Tailwind CSS / PostgreSQL / C# / Docker / Kubernetes）。</p>
+        <ul class="bullets">
+          <li><strong>基幹WMSのフルスタック開発・処理効率化：</strong>日々の注文処理・出荷業務を支えるWMSにおいてJava Spring Boot RESTful APIおよびReact.js + Tailwind CSS UI、PostgreSQLを設計・実装し、日々の受発注・出荷ワークフローの処理効率と安定性を大幅に向上。</li>
+          <li><strong>サーマルラベル印刷専用マイクロサービスの設計・構築：</strong>倉庫出荷伝票の発行工程を自動化する専用マイクロサービスを設計・開発し、ラベル印刷処理の大幅な高速化と現場の手作業ボトルネック解消を実現。</li>
+          <li><strong>C#連携によるレガシー物流システム刷新：</strong>既存システムとのC#連携およびフロントエンド・バックエンド間のAPI統合を推進し、保守性とデータ整合性を向上。</li>
+          <li><strong>Docker / Kubernetes本番リリース・安定運用：</strong>バージョン管理からコンテナ化デプロイ、本番リリースまでを統括し、高可用性とダウンタイム最小化を実現。</li>
+          <li><strong>部門横断での現場要件のシステム化：</strong>ITソリューション開発部にて物流現場の運用課題を技術仕様へ落とし込み、拡張性の高い機能改善を継続的に提供。</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title">アーサヌッラー科学技術大学（AUST・AIRG研究助成プロジェクト）</h3>
+          <span class="entry-date">2024年11月 ～ 2025年8月</span>
+        </div>
+        <p class="entry-org">雇用形態：研究契約（パートタイム・リモート） ｜ 職種：リサーチアシスタント</p>
+        <ul class="bullets">
+          <li>テキスト・音声入力から抑うつ・不安・PTSD等の兆候を解析するLLM・RAG搭載アシスタント<em>PsychAI</em>および臨床支援モデル<em>PAM</em>を開発し、<strong>症状分類精度86.84%</strong>、臨床心理士による人間評価スコア<strong>4.34 / 5.0</strong>を達成。</li>
+          <li>臨床心理士監修のもと検証済み対話データセット<em>MonBarta</em>（200会話）を構築し、<strong>IEEE ICSECS 2025</strong>にて査読付き論文を発表（IEEE Xplore掲載）。</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title">フリーランス（Upwork・海外直接契約クライアント）</h3>
+          <span class="entry-date">2024年1月 ～ 2024年12月</span>
+        </div>
+        <p class="entry-org">雇用形態：業務委託（パートタイム・リモート） ｜ 職種：フルスタックエンジニア &amp; AIエンジニア</p>
+        <ul class="bullets">
+          <li>海外クライアント向けにReact.js / Vue.js / Node.js / PythonおよびPostgreSQL / MongoDB / MySQLを用いた本番WebアプリケーションとLangChain・OpenAI API活用のRAG/LLMツールを開発・納品し、<strong>顧客満足度100%</strong>を維持。</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title">The Sparks Foundation（GRIPプログラム）</h3>
+          <span class="entry-date">2023年11月 ～ 2023年12月</span>
+        </div>
+        <p class="entry-org">雇用形態：インターンシップ（リモート） ｜ 職種：データサイエンス・ビジネスアナリティクス</p>
+        <ul class="bullets">
+          <li>Python（Pandas, NumPy, Scikit-learn）を用いた前処理・探索的データ分析（EDA）・予測モデリングおよび小売データ向けPower BIダッシュボードを構築。</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">主な開発プロジェクト</h2>
+      <ul class="simple-list">
+        <li><strong><a href="https://takaramichi.vercel.app/" target="_blank" rel="noopener noreferrer">宝道（Takaramichi）</a>（React.js / Tailwind CSS / Node.js / MongoDB）：</strong>日本国内のインバウンド向けリゾート施設における宿泊予約およびスキー用品レンタル在庫管理を効率化するフルスタックWebプラットフォーム。</li>
+        <li><strong><a href="https://www.jbadvisory.org/" target="_blank" rel="noopener noreferrer">Japan Bangladesh Advisory</a>（React.js / Tailwind CSS / Google Maps API / SPA）：</strong>レスポンシブなSPA構成のコーポレートポータル。サービス案内、FAQ、地図API連携、WhatsApp自動問い合わせ導線を実装。</li>
+        <li><strong><a href="https://github.com/SR-Sujon/llamachirp" target="_blank" rel="noopener noreferrer">LlamaChirp</a>（Python / LangChain / Ollama / ChromaDB / Chainlit）：</strong>ローカルLLMとRAG技術を用い、機密PDFを外部送信せずに自然言語で検索・質疑応答できるプライバシー重視AIツール。</li>
+        <li><strong><a href="https://github.com/SR-Sujon/Job-Lagbe" target="_blank" rel="noopener noreferrer">Job-Lagbe</a>（MongoDB / Express.js / React.js / Node.js）：</strong>求職者・採用担当者双方のワークフローと応募管理を備えたMERNスタック求人ポータル。</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">著書・研究論文</h2>
+      <ul class="simple-list">
+        <li><strong>著書（2026年10月）：</strong><a href="https://sujoncyb.gumroad.com/l/the-solution-architects-handbook" target="_blank" rel="noopener noreferrer"><em>Architecting for Scale &amp; Chaos: The Solution Architect's Handbook</em></a> &mdash; 分散システム、耐障害性、高可用性、物流ロボティクス、本番RAGを体系化した全16章・設計図93点・障害事例56件収録のアーキテクチャハンドブック。</li>
+        <li><strong>国際学会・学術論文・データセット：</strong><a href="https://ieeexplore.ieee.org/document/11278934" target="_blank" rel="noopener noreferrer"><em>MonBarta</em>（IEEE ICSECS 2025 / IEEE Xplore）</a>、<a href="https://www.sciencedirect.com/science/article/pii/S2949719124000232" target="_blank" rel="noopener noreferrer"><em>LLMによるSNS抑うつテキスト検出研究</em>（Elsevier NLP Journal Vol.7, 2024）</a>、<a href="https://data.mendeley.com/datasets/pdtyb7df6z/1" target="_blank" rel="noopener noreferrer"><em>BSMDD公開データセット</em>（21,910件, Mendeley Data）</a>。</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">学歴</h2>
+      <ul class="simple-list">
+        <li><strong>アーサヌッラー科学技術大学（AUST）</strong>（2019年〜2023年）：コンピュータサイエンス＆エンジニアリング（CSE）学士、<strong>CGPA 3.58 / 4.00（優等卒業）</strong>。アルゴリズム・分散システム・機械学習を専攻し、競技プログラミング（LeetCode / Codeforces / HackerRank等）200問以上を解決。</li>
+        <li><strong>WorldQuant University</strong>（2026年8月修了）：「金融工学基礎（Foundations of Financial Engineering）」大学院課程8単位修了（Credly認証取得）。金融市場・計量データ分析（SVD/PCA・リスク分析・Python）を修得。</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">資格・研修・語学</h2>
+      <ul class="simple-list">
+        <li><strong>ITEE Level-II 合格（基本情報技術者試験 FE 相当・IPA日本基準）</strong>：2024年4月 全科目合格（FE01-0172）／ 2023年10月 一部合格（FE01-0160）。</li>
+        <li><strong>B-JET 日本ITエンジニア育成プログラム修了（Basic / Basic Plus）</strong>：宮崎大学・NSU共同（2024年6月〜12月）。優秀成績賞・皆勤賞・プログラミングコンテスト入賞、日本の商習慣およびマイクロサービスLMS開発を修得。</li>
+        <li><strong>Applied Data Science Lab（WorldQuant University）</strong>：2026年12月修了（Credly認証取得）。ETL・SQL/MongoDB・機械学習・GARCHボラティリティ予測・A/Bテスト・FastAPIデプロイまでの8つの実践プロジェクトを完遂。</li>
+        <li><strong>Coursera各種認定</strong>：<em>Prompt Engineering for ChatGPT</em>（Vanderbilt大）、<em>Python for Everybody</em>（Michigan大）、<em>IT Security &amp; Computer Networking</em>（Google）。</li>
+        <li><strong>語学力</strong>：英語（ビジネス・実務レベル） ／ 日本語（日常会話・業務コミュニケーションレベル：JLPT N4〜N3相当・B-JETビジネスマナー研修修了） ／ ベンガル語（母語）。</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">自己PR</h2>
+      <p class="pr-para">
+        <strong>① 現場の運用課題を解決へ導くエンジニアリング力：</strong>現職の物流企業にて、基幹WMSのAPI・フロントエンド・DB最適化による注文処理ワークフローの効率化や、サーマルラベル印刷のマイクロサービス分離による出力工程の自動化・高速化など、現場の業務ボトルネックを技術で解決してきました。設計・実装だけでなくDocker/Kubernetesでの本番安定運用まで責任を持って完遂します。
+      </p>
+      <p class="pr-para">
+        <strong>② 分散システム設計力と日本チームでの協働・継続学習姿勢：</strong>B-JETプログラムおよびITEE（IPA日本基準FE）を通じて日本の開発現場の商習慣と基礎技術を習得し、現在は日本の開発チームで日常的に協働しています。また、実務と並行して分散システム書籍の執筆やWorldQuant Universityでのデータサイエンス・計量工学の修了など、最新技術への継続的投資を実践しています。
+      </p>
+    </section>
+
+    <footer class="cv-footer">スジョン エムディ サイドゥル ラーマン（Saidur Rahman Sujon） &middot; 職務経歴書 &middot; <a href="https://sr-sujon.com">sr-sujon.com</a></footer>
+  </main>
+</body>
+</html>
