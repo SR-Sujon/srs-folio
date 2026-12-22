@@ -31,6 +31,7 @@
     "downloadCvJp": "日本語 職務経歴書 (PDF) をダウンロード",
     "downloadCvMe": "中東向け ATS CV をダウンロード",
     "bookAction": "著書: Architecting for Scale & Chaos (Gumroadで購入)",
+    "oscorpAction": "Oscorp Logistics（倉庫オペレーションシミュレーターを起動）",
     "toggleTheme": "ダーク/ライトテーマ切り替え",
     "switchLang": "言語切り替え",
     "shortcut": "Ctrl+K または ⌘K でいつでも開く"
@@ -210,12 +211,12 @@
     "home": {
       "title": "SR Sujon - ソフトウェアエンジニア | 分散システム & 応用AI",
       "description": "スジョン エムディ サイドゥル ラーマン（Saidur Rahman Sujon） - 東京を拠点に約3年の実務経験を持つミドルレベル・ソフトウェアエンジニア。企業向けWMS・物流システム、マイクロサービス、フルスタック開発（Java Spring Boot, React.js, TypeScript, PostgreSQL, Docker/Kubernetes）、応用AI・RAG研究を専門としています。",
-      "keywords": "スジョン エムディ サイドゥル ラーマン, スジョン・エムディ・サイドゥル・ラーマン, Saidur Rahman Sujon, SR Sujon, ソフトウェアエンジニア, ミドルレベル, システムアーキテクト, 分散システム, 物流WMS, 応用AI, フルスタック開発者, Architecting for Scale & Chaos, 耐障害性, カオスエンジニアリング, AI研究者, NLP, 東京, 職務経歴書, ポートフォリオ, Gumroad"
+      "keywords": "スジョン エムディ サイドゥル ラーマン, スジョン・エムディ・サイドゥル・ラーマン, Saidur Rahman Sujon, SR Sujon, ソフトウェアエンジニア, ミドルレベル, システムアーキテクト, 分散システム, Oscorp Logistics, 倉庫オペレーションシミュレーター, デジタルツイン, 物流WMS, 応用AI, フルスタック開発者, Architecting for Scale & Chaos, 耐障害性, カオスエンジニアリング, AI研究者, NLP, 東京, 職務経歴書, ポートフォリオ, Gumroad"
     },
     "portfolio": {
       "title": "ポートフォリオ - SR Sujon | 全プロジェクト",
-      "description": "スジョン エムディ サイドゥル ラーマンの全プロジェクト。Webアプリケーション、分散システム、AI/ML、データ分析、フルスタック開発など。ライブデモとソースコード付き。",
-      "keywords": "ポートフォリオ, プロジェクト, Web開発, 分散システム, AI, 機械学習, MERN Stack, React, データ分析"
+      "description": "スジョン エムディ サイドゥル ラーマンの全プロジェクト。Oscorp Logistics（倉庫オペレーションシミュレーター＆デジタルツイン）、Webアプリケーション、分散システム、AI/ML、データ分析、フルスタック開発など。ライブデモとソースコード付き。",
+      "keywords": "ポートフォリオ, プロジェクト, Oscorp Logistics, 倉庫オペレーションシミュレーター, デジタルツイン, 物流WMS, カオスエンジニアリング, Web開発, 分散システム, AI, 機械学習, MERN Stack, React, データ分析"
     },
     "experience": {
       "title": "職歴 - SR Sujon | キャリア",
@@ -354,6 +355,7 @@
     "portfolio": {
       "categories": {
         "All": "全て",
+        "Logistics & Systems": "物流・システム設計",
         "Web Development": "Web開発",
         "AI & Machine Learning": "AI & 機械学習",
         "Data Analytics": "データ分析",
@@ -372,6 +374,11 @@
         "Lets Play the Game!": "ゲームをプレイ！"
       },
       "items": {
+        "14": {
+          "title": "Oscorp Logistics：倉庫オペレーションシミュレーター＆デジタルツイン",
+          "duration": "2026年12月",
+          "description": "純粋TypeScript製30Hz物理シミュレーションコアによりクライアントサイド完結・60fpsで動作するリアルタイム倉庫オペレーションシミュレーター＆フルフィルメント・デジタルツイン。48×28グリッドの5種レイアウト（120〜192ビン）、10ミッションの段階的キャンペーン＋10ステップ操作ガイド＋フリーサンドボックスを搭載。Single/Batch/Wave/Zoneピッキング、FIFO/FEFO/Nearest引当、A*/混雑回避A*/S-Shape経路探索、ABC自動スロッティング、電動パレットジャッキ/フォークリフト/ドックローダー＆電動コンベア搬送、5種のカオス障害と3種の自己修復ガードレール（動的迂回・冪等リトライ＋DLQ・バックプレッシャー）を実装し、Vitest 39件の自動テストに全件合格。"
+        },
         "13": {
           "title": "ジャパン・バングラデシュ・アドバイザリー",
           "duration": "2025年5月 - 2025年7月",

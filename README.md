@@ -14,7 +14,7 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
 
 - **Landing Page** (`/`) - Showcases best/featured items from each section
 - **Dedicated Pages** - Full content with filtering, search, and pagination
-  - `/portfolio` - All 12 projects with category filtering
+  - `/portfolio` - All 14 projects with category filtering (including Logistics & Systems)
   - `/experience` - Complete work history timeline
   - `/certifications` - All credentials with category filtering
   - `/research` - Publications with type filtering
@@ -40,6 +40,9 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
 - **Scroll-to-Top**: Animated rocket button for easy navigation
 
 ### Advanced Features
+- **Multi-Region ATS CV & Resume Suite**: 1-Page ATS Resume, Global ATS CV, Japanese 職務経歴書 (`SR_Sujon_CV_JP`), and Middle East ATS CV with unified webview toolbar and print-ready PDFs
+- **Spotlight Command Palette (`Ctrl+K` / `Cmd+K`)**: Keyboard-driven navigation, CV downloads, theme/language toggle, and quick launch to *Oscorp Logistics* and *Architecting for Scale & Chaos*
+- **Flagship Showcase — *Oscorp Logistics***: Featured #1 interactive Warehouse Operations Simulator & Fulfillment Digital Twin (`Logistics & Systems` category) with live demo and GitHub links
 - **Internationalization (i18n)**: `LanguageContext` provider with `localStorage` persistence, fallback string resolution, and localized inner content across all 11 sections
 - **Visitor Tracking**: Serverless analytics with country detection and top 10 display in footer
 - **Search & Filter**: Real-time filtering on Portfolio, Certifications, Research pages
@@ -79,19 +82,12 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
 ### DevOps & Tools
 - **[ESLint 9.18.0](https://eslint.org/)** - Code linting
 - **[PostCSS](https://postcss.org/)** - CSS processing with Tailwind
-- **Git** - Version control on branch `feature/wqu-certification-seo-v3-4-3`
+- **Git** - Version control on branch `develop`
 
 ## 📦 Installation & Setup
 
 ### Prerequisites
 - Node.js 18+ and npm
-
-### Quick Start
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/SR-Sujon/srs-folio.git
-   cd srs-folio
 
 ### Quick Start
 
@@ -212,14 +208,14 @@ npm run test:report   # View HTML report
 
 ## 📊 Project Stats
 
-- **Version**: 3.4.3
+- **Version**: 3.4.7
 - **Supported Languages**: 2 (English 🇺🇸 & Japanese 🇯🇵 with Navbar switcher)
 - **Total Components**: 15+
 - **Total Pages**: 5 (1 landing + 4 dedicated)
-- **Projects Showcased**: 13
+- **Projects Showcased**: 14 (featuring *Oscorp Logistics* Warehouse Digital Twin)
 - **Work Experience**: 4 positions
 - **Certifications**: 10 credentials
-- **Research Papers**: 3 publications
+- **Publications & Authorship**: 4 (Book, IEEE Xplore, Elsevier, Mendeley Dataset)
 - **Test Coverage**: 32 tests (100% passing)
 - **Dependencies**: 221 packages, 0 vulnerabilities
 
@@ -262,7 +258,7 @@ This project is deployed on **Vercel** with automatic deployments.
 
 - **Live Site**: [sr-sujon.com](https://sr-sujon.com)
 - **Repository**: [SR-Sujon/srs-folio](https://github.com/SR-Sujon/srs-folio)
-- **Branch**: `feature/wqu-certification-seo-v3-4-3`
+- **Branch**: `develop`
 - **React**: [react.dev](https://react.dev/)
 - **Vite**: [vite.dev](https://vite.dev/)
 - **Tailwind CSS**: [tailwindcss.com](https://tailwindcss.com/)

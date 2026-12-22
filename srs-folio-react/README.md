@@ -8,7 +8,7 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
 
 - **Landing Page** (`/`) - Showcases best/featured items from each section
 - **Dedicated Pages** - Full content with filtering, search, and pagination
-  - `/portfolio` - All 12 projects with category filtering
+  - `/portfolio` - All 14 projects with category filtering (including Logistics & Systems)
   - `/experience` - Complete work history timeline
   - `/certifications` - All credentials with category filtering
   - `/research` - Publications with type filtering
@@ -24,7 +24,9 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
 ### Core Features
 - **Featured Mode Pattern**: Components accept `featured={true}` prop to limit displayed items
 - **Dark & Light Mode System**: Full theme toggling with `ThemeContext`, persistent `localStorage` preference, and high-contrast dark styles across all sections and subpages (`<html class="dark">`)
-- **Spotlight Command Palette (`Ctrl+K` / `Cmd+K`)**: Fast keyboard-driven command palette for instant site search, section jumping, language switching, and dark mode toggling
+- **Multi-Region ATS CV & Resume Suite**: 1-Page ATS Resume, Global ATS CV, Japanese 職務経歴書 (`SR_Sujon_CV_JP`), and Middle East ATS CV with unified webview toolbar and synced PDFs
+- **Flagship Showcase — *Oscorp Logistics***: Featured #1 interactive Warehouse Operations Simulator & Fulfillment Digital Twin (`Logistics & Systems` category) with live demo and GitHub links
+- **Spotlight Command Palette (`Ctrl+K` / `Cmd+K`)**: Fast keyboard-driven command palette for instant site search, section jumping, CV downloads, quick launch to *Oscorp Logistics* and *Architecting for Scale & Chaos*, language switching, and dark mode toggling
 - **Dual-Pillar Opportunity Hub**: Redesigned Contact section targeting both Engineering Recruiters (CV download) and PhD Supervisors (IEEE publications)
 - **Multi-Language Support (i18n)**: Full English 🇺🇸 and Japanese 🇯🇵 localization with Navbar flag switcher
 - **Client-Side Routing**: Seamless navigation with React Router DOM 7.16
@@ -79,7 +81,7 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
 ### DevOps & Tools
 - **[ESLint 9.18.0](https://eslint.org/)** - Code linting
 - **[PostCSS](https://postcss.org/)** - CSS processing with Tailwind
-- **Git** - Version control on branch `feature/wqu-certification-seo-v3-4-3`
+- **Git** - Version control on branch `develop`
 
 ## 📦 Installation & Setup
 
@@ -532,13 +534,13 @@ npm run build
 
 ## 📊 Project Stats
 
-- **Version**: 3.4.3
+- **Version**: 3.4.7
 - **Total Components**: 15+
 - **Total Pages**: 5 (1 landing + 4 dedicated)
-- **Projects Showcased**: 12
-- **Work Experience**: 3 positions
+- **Projects Showcased**: 14 (featuring *Oscorp Logistics* Warehouse Digital Twin)
+- **Work Experience**: 4 positions
 - **Certifications**: 10 credentials
-- **Research Papers**: 2 publications
+- **Publications & Authorship**: 4 (Book, IEEE Xplore, Elsevier, Mendeley Dataset)
 - **Test Coverage**: 32 tests (100% passing)
 - **Dependencies**: 221 packages, 0 vulnerabilities
 
@@ -558,7 +560,7 @@ Additional documentation is available in the [`docs/`](./docs/) folder:
 
 - **Live Site**: [sr-sujon.com](https://sr-sujon.com)
 - **Repository**: [SR-Sujon/srs-folio](https://github.com/SR-Sujon/srs-folio)
-- **Branch**: `feature/wqu-certification-seo-v3-4-3`
+- **Branch**: `develop`
 - **React**: [react.dev](https://react.dev/)
 - **Vite**: [vite.dev](https://vite.dev/)
 - **Tailwind CSS**: [tailwindcss.com](https://tailwindcss.com/)
@@ -585,7 +587,7 @@ This project is licensed under the terms specified in [LICENSE-free.txt](../LICE
 
 ## 📌 Version Management
 
-Current Version: **v3.4.3**
+Current Version: **v3.4.7**
 
 This project follows [Semantic Versioning](https://semver.org/). The version is displayed in the website footer and managed through `package.json`.
 
