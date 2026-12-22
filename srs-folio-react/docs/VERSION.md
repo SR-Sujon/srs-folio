@@ -3,7 +3,7 @@
 ## 🚀 Quick Reference
 
 ### Version Display
-- **Footer**: Shows "v3.2.0" at the bottom of your site
+- **Footer**: Shows "v3.4.8" at the bottom of your site
 - **Auto-updated**: Pulls from package.json automatically
 
 ### Quick Commands
@@ -25,11 +25,34 @@ npm run version:major   # Breaking changes: 3.2.0 → 4.0.0
 
 ## Current Version
 
-**v3.4.3** - WorldQuant University Applied Data Science Lab Program, Certification Sorting, and SEO Updates
+**v3.4.8** - Version Synchronization, Documentation Alignment & Release History Catch-up
 
 The version is displayed in the footer of the website and stored in `package.json`.
 
-### Latest Changes (v3.4.3)
+### Latest Changes (v3.4.8)
+- Bumped patch version to `3.4.8` across `package.json` and `package-lock.json`.
+- Synchronized `docs/VERSION.md`, `docs/CHANGELOG.md`, root `README.md`, and `srs-folio-react/README.md` with the full `v3.4.4`–`v3.4.8` release history.
+
+### Previous Changes (v3.4.7)
+- Added **Oscorp Logistics: Warehouse Operations Simulator & Digital Twin** (`v1.3.0`) as flagship Project #1 (`id: 14`) across the homepage grid, `/portfolio` page (with new `Logistics & Systems` / `物流・システム設計` filter), bilingual i18n, Command Palette quick launch, and SEO/JSON-LD metadata.
+- Captured 2× HiDPI Control Tower showcase screenshot (`public/images/portfolio/logistics/oscorp_logistics.png`).
+- Featured Oscorp Logistics #1 under Selected Engineering Projects across all four ATS CVs/Resumes, regenerated all four PDFs, and synced legacy copies.
+- Updated root `README.md` and `srs-folio-react/README.md` stats, feature descriptions, and branch references.
+
+### Previous Changes (v3.4.6)
+- Overhauled Global ATS CV (`SR_Sujon_CV.html/pdf`) and 1-page ATS Resume (`SR_Sujon_Resume.html/pdf`) for Mid-Level Software Engineer roles in Logistics (WMS) & IT.
+- Added native-quality Japanese ATS CV / 職務経歴書 (`SR_Sujon_CV_JP.html/pdf`) with Noto Sans JP typography and unified 4-tab switcher across all CV pages.
+- Integrated Japanese CV selector into `Hero.jsx`, `CommandPalette.jsx`, `Contact.jsx`, and `sitemap.xml`; fixed `CommandPalette.jsx` email copy and stale `Contact.jsx` CV download link.
+- Updated `About Me`, 2-line `Hero` subtitle, `Skills` grid (added Kubernetes, C# / .NET, Next.js, LangChain & RAG; upgraded Docker), `Experience`, `Education`, `Contact`, and `index.html` SEO/JSON-LD across EN/JA.
+
+### Previous Changes (v3.4.5)
+- Added dedicated Middle East ATS-friendly CV (`SR_Sujon_CV_ME.html/pdf`) and converted `SR_Sujon_CV` and `SR_Sujon_Resume` to single-column ATS-friendly layouts.
+- Added Global / Middle East CV version selector in Hero CV menu and Command Palette, plus unified sticky toolbar across CV HTML pages.
+
+### Previous Changes (v3.4.4)
+- Polished CV sections and aligned Hero actions.
+
+### Previous Changes (v3.4.3)
 - Added the WorldQuant University Applied Data Science Lab as an eight-project certificate program alongside Foundations of Financial Engineering.
 - Sorted certifications newest-first using available achievement dates.
 - Updated certification page metadata and search keywords in English and Japanese.

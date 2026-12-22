@@ -5,6 +5,52 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.4.8] - 2026-12-23
+
+### Changed
+- Bumped the patch version from `3.4.7` to `3.4.8` in `package.json` and `package-lock.json`.
+- Synchronized `docs/VERSION.md`, `docs/CHANGELOG.md`, root `README.md`, and `srs-folio-react/README.md` with the complete `v3.4.4`–`v3.4.8` release history and current version references.
+
+## [3.4.7] - 2026-12-23
+
+### Added
+- Added **Oscorp Logistics: Warehouse Operations Simulator & Digital Twin** (`v1.3.0`) as flagship Project #1 (`id: 14`) across `Portfolio.jsx`, `PortfolioPage.jsx`, `en.json`, `ja.json`, `CommandPalette.jsx`, and `index.html`.
+- Added the `Logistics & Systems` (`物流・システム設計`) portfolio category filter and bilingual project copy.
+- Added a 2× HiDPI live Control Tower screenshot at `public/images/portfolio/logistics/oscorp_logistics.png`.
+- Added a Command Palette quick-launch action opening `https://oscorp-logistics.vercel.app`.
+
+### Changed
+- Featured Oscorp Logistics #1 under Selected Engineering Projects across all four ATS CVs/Resumes (`SR_Sujon_CV`, `SR_Sujon_Resume`, `SR_Sujon_CV_JP`, `SR_Sujon_CV_ME`), regenerated all four A4 PDFs, and synced legacy HTML/PDF copies.
+- Updated root `README.md` and `srs-folio-react/README.md` with updated project stats, Multi-Region ATS CV suite, Oscorp Logistics showcase, duplicate Quick Start fix, and `develop` branch alignment.
+
+## [3.4.6] - 2026-12-10
+
+### Added
+- Added ATS-friendly Japanese CV / 職務経歴書 (`SR_Sujon_CV_JP.html/pdf`) with Noto Sans JP typography and unified 4-tab switcher across all CV HTML pages.
+- Integrated Japanese CV selection into `Hero.jsx` (auto-selected on Japanese locale), `CommandPalette.jsx`, `Contact.jsx`, `en.json`, `ja.json`, and `sitemap.xml`.
+
+### Changed
+- Overhauled Global ATS CV (`SR_Sujon_CV.html/pdf`) and 1-page ATS Resume (`SR_Sujon_Resume.html/pdf`) for Mid-Level Software Engineer roles in Logistics (WMS) & IT, with clean short-name bio hyperlinks, single-line header alignment, separated certification bullets, Tokyo work-authorized location, and qualitative interview-ready impact phrasing across all four CVs.
+- Updated `About Me`, 2-line `Hero` subtitle, `Skills` grid (added Kubernetes, C# / .NET, Next.js, LangChain & RAG; upgraded Docker), `Experience`, `Education`, `Contact`, and `index.html` SEO/JSON-LD metadata across EN/JA.
+
+### Fixed
+- Fixed `CommandPalette.jsx` email copy (`sr.sujon.cyb@gmail.com`) and stale `Contact.jsx` CV download link.
+
+## [3.4.5] - 2026-12-08
+
+### Added
+- Added dedicated Middle East ATS-friendly CV (`SR_Sujon_CV_ME.html/pdf`).
+- Added Global / Middle East CV version selector in Hero CV menu and `CommandPalette.jsx`.
+
+### Changed
+- Converted `SR_Sujon_Resume` and `SR_Sujon_CV` to single-column ATS-friendly layouts with a unified sticky webview toolbar.
+- Updated `index.html`, `sitemap.xml`, and CV/Resume HTML SEO metadata.
+
+## [3.4.4] - 2026-12-06
+
+### Changed
+- Polished CV presentation sections and aligned Hero action buttons.
+
 ## [3.4.3] - 2026-12-02
 
 ### Added
