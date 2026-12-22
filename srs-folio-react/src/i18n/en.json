@@ -31,6 +31,7 @@
     "downloadCvJp": "Download Japanese CV (職務経歴書)",
     "downloadCvMe": "Download Middle East ATS CV",
     "bookAction": "Architecting for Scale & Chaos (Buy Book on Gumroad)",
+    "oscorpAction": "Oscorp Logistics (Launch Warehouse Operations Simulator)",
     "toggleTheme": "Toggle Dark / Light Theme",
     "switchLang": "Switch Language",
     "shortcut": "Press Ctrl+K or ⌘K anytime to open"
@@ -210,12 +211,12 @@
     "home": {
       "title": "SR Sujon - Software Engineer | Distributed Systems & Applied AI",
       "description": "Saidur Rahman Sujon - Mid-Level Software Engineer in Tokyo, Japan with 3 years of experience in enterprise WMS/logistics platforms, distributed microservices, full-stack development (Java Spring Boot, React.js, TypeScript, PostgreSQL, Docker, Kubernetes), and Applied AI/RAG research.",
-      "keywords": "Saidur Rahman Sujon, SR Sujon, Software Engineer, Mid-Level Software Engineer, Systems Architect, Distributed Systems, Architecting for Scale & Chaos, Fault Tolerance, Chaos Engineering, Full Stack Developer, WMS, Logistics, AI Researcher, Applied AI, NLP, React, Spring Boot, Java, Docker, Kubernetes, Tokyo, Gumroad, Portfolio"
+      "keywords": "Saidur Rahman Sujon, SR Sujon, Software Engineer, Mid-Level Software Engineer, Systems Architect, Distributed Systems, Oscorp Logistics, Warehouse Operations Simulator, Digital Twin, Architecting for Scale & Chaos, Fault Tolerance, Chaos Engineering, Full Stack Developer, WMS, Logistics, AI Researcher, Applied AI, NLP, React, Spring Boot, Java, Docker, Kubernetes, Tokyo, Gumroad, Portfolio"
     },
     "portfolio": {
       "title": "Portfolio - SR Sujon | All Projects & Work",
-      "description": "Explore all projects by Saidur Rahman Sujon including web applications, distributed systems, AI/ML models, data analytics, and full-stack solutions. Live demos and source code.",
-      "keywords": "portfolio, projects, web development, distributed systems, AI projects, machine learning, MERN stack, React projects, data analytics"
+      "description": "Explore all projects by Saidur Rahman Sujon including Oscorp Logistics (Warehouse Operations Simulator & Digital Twin), web applications, distributed systems, AI/ML models, data analytics, and full-stack solutions. Live demos and source code.",
+      "keywords": "portfolio, projects, Oscorp Logistics, Warehouse Operations Simulator, Digital Twin, WMS, Chaos Engineering, web development, distributed systems, AI projects, machine learning, MERN stack, React projects, data analytics"
     },
     "experience": {
       "title": "Experience - SR Sujon | Professional Journey",
@@ -354,6 +355,7 @@
     "portfolio": {
       "categories": {
         "All": "All",
+        "Logistics & Systems": "Logistics & Systems",
         "Web Development": "Web Development",
         "AI & Machine Learning": "AI & Machine Learning",
         "Data Analytics": "Data Analytics",
@@ -372,6 +374,11 @@
         "Lets Play the Game!": "Lets Play the Game!"
       },
       "items": {
+        "14": {
+          "title": "Oscorp Logistics: Warehouse Operations Simulator & Digital Twin",
+          "duration": "2026.12",
+          "description": "An interactive 60fps Warehouse Operations Simulator & Real-Time Fulfillment Digital Twin running 100% client-side with a pure TypeScript 30Hz simulation engine. Features 5 warehouse topologies (48×28 grid, 120–192 lot-tracked bins), a 10-mission progressive campaign plus 10-step Guided Practice and Free Sandbox, Single/Batch/Wave/Zone picking, FIFO/FEFO/Nearest allocation, A*/Congestion A*/S-Shape routing, ABC Auto-Reslot, physical EPJ/Forklift/Dock Loader MHE fleet, motorized sortation conveyor belts, 5 live Chaos faults with 3 self-healing guardrails (Dynamic Re-routing, Idempotent Retry + DLQ, Wave Backpressure), and 39 passing Vitest unit/integration tests."
+        },
         "13": {
           "title": "Japan Bangladesh Advisory",
           "duration": "2025.5 - 2025.7",

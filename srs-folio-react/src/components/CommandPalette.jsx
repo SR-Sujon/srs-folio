@@ -175,6 +175,16 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
       category: 'actions' 
     },
     { 
+      id: 'action-oscorp', 
+      name: t('cmdPalette.oscorpAction') || 'Oscorp Logistics (Launch Warehouse Operations Simulator)', 
+      icon: FiGlobe, 
+      action: () => {
+        window.open('https://oscorp-logistics.vercel.app', '_blank');
+        setIsOpen(false);
+      }, 
+      category: 'actions' 
+    },
+    { 
       id: 'action-resume', 
       name: t('cmdPalette.downloadResume') || 'Download Resume (1-Page)', 
       icon: FiDownload, 
