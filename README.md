@@ -208,7 +208,7 @@ npm run test:report   # View HTML report
 
 ## 📊 Project Stats
 
-- **Version**: 3.4.7
+- **Version**: 3.4.8
 - **Supported Languages**: 2 (English 🇺🇸 & Japanese 🇯🇵 with Navbar switcher)
 - **Total Components**: 15+
 - **Total Pages**: 5 (1 landing + 4 dedicated)
