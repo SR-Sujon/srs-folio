@@ -12,6 +12,7 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
   - `/experience` - Complete work history timeline
   - `/certifications` - All credentials with category filtering
   - `/research` - Publications with type filtering
+  - `*` - Custom localized 404 fallback page (`NotFoundPage`) with Back to Home navigation
 
 ### Key Architecture Benefits
 ✅ **Scalable**: Easy to add new items without cluttering the homepage  
@@ -23,7 +24,7 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
 
 ### Core Features
 - **Featured Mode Pattern**: Components accept `featured={true}` prop to limit displayed items
-- **Dark & Light Mode System**: Full theme toggling with `ThemeContext`, persistent `localStorage` preference, and high-contrast dark styles across all sections and subpages (`<html class="dark">`)
+- **Dark & Light Mode System (No-FOUC)**: Full theme toggling with `ThemeContext`, pre-paint inline theme script in `index.html`, safe `localStorage` fallback, and high-contrast dark styles across all sections and subpages (`<html class="dark">`), including `LanguageSwitcher`, `SocialLinks`, and live-updating `Skills` bars
 - **Multi-Region ATS CV & Resume Suite**: 1-Page ATS Resume, Global ATS CV, Japanese 職務経歴書 (`SR_Sujon_CV_JP`), and Middle East ATS CV with unified webview toolbar and synced PDFs
 - **Flagship Showcase — *Oscorp Logistics***: Featured #1 interactive Warehouse Operations Simulator & Fulfillment Digital Twin (`Logistics & Systems` category) with live demo and GitHub links
 - **Spotlight Command Palette (`Ctrl+K` / `Cmd+K`)**: Fast keyboard-driven command palette for instant site search, section jumping, CV downloads, quick launch to *Oscorp Logistics* and *Architecting for Scale & Chaos*, language switching, and dark mode toggling
@@ -45,7 +46,8 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
 - **Timeline & Company Logos**: Professional experience cards featuring official institute & company logos (MASS Holdings, AUST, Devskill, Upwork, Sparks Foundation)
 - **Internationalization (i18n)**: Custom `LanguageContext` provider with `localStorage` persistence, fallback resolution, and full inner content translations across all 11 sections
 - **Visitor Tracking**: Serverless visitor analytics with country detection and top 10 display
-- **Search & Filter**: Real-time filtering on Portfolio, Certifications, Research pages
+- **Polished Mobile & Modal UX**: Always-sticky navbar (zero scroll jump) with `scroll-mt-20` anchor offsets, Escape/route-change menu close, viewport-safe Resume/CV dropdown, visible mobile labels on certificate/publication links, portal-rendered `BookCard` lightbox (`createPortal`) with body scroll lock & backdrop close, and keyboard-hardened `CommandPalette` (safe arrow navigation, `scrollIntoView`, case-insensitive `Ctrl+K`/`Cmd+K`)
+- **Localized Search & Routing Reliability**: English & Japanese search across Portfolio, Certifications, and Research pages; instant direct hash-link scrolling (`/#section`); localized 404 fallback route; and valid default `og:image` across all routes
 - **Category Filters**: Multi-category support with active state indicators
 - **Certification Gallery**: Grid layout grouped into Programs & Specializations (including both WorldQuant University credentials), professional exams, training, and online courses; latest-first ordering uses available achievement dates
 - **Publication Cards**: Research papers with ResearchGate, IEEE Xplore, Presenter Certificates, Slides, and DOI links
@@ -70,16 +72,17 @@ This portfolio implements a **Featured + Archive Pattern** with dedicated pages 
 - **[ipapi.co](https://ipapi.co/)** - IP geolocation service (free tier: 1K req/day)
 
 ### Testing & Quality
-- **[Playwright 1.50.3](https://playwright.dev/)** - End-to-end testing framework
-- **32 Tests**: 100% passing rate covering routing, SEO, filtering, and navigation
+- **[Playwright 1.60.0](https://playwright.dev/)** - End-to-end testing framework
+- **43 Tests**: 100% passing rate covering routing, SEO, filtering, UI/UX, dark mode, mobile layout, and regressions
 - **Test Suites**:
   - Homepage Tests (4 tests)
   - Routing & Navigation (8 tests)
   - Dedicated Pages (15 tests)
   - SEO Meta Tags (5 tests)
+  - UI/UX, Dark Mode, Mobile & Regressions (11 tests)
 
 ### DevOps & Tools
-- **[ESLint 9.18.0](https://eslint.org/)** - Code linting
+- **[ESLint 10.3.0](https://eslint.org/)** - Code linting (0 errors, 0 warnings; includes Node globals override for `api/` & `playwright.config.js`)
 - **[PostCSS](https://postcss.org/)** - CSS processing with Tailwind
 - **Git** - Version control on branch `develop`
 
@@ -150,29 +153,35 @@ srs-folio-react/
 │       └── CV/              # Resume/CV files
 ├── src/
 │   ├── components/          # Reusable components
-│   │   ├── Navbar.jsx       # Navigation with hybrid routing & language selector
-│   │   ├── Hero.jsx         # Hero section with typing animation
+│   │   ├── Navbar.jsx       # Sticky navigation with hybrid routing, Escape close & language selector
+│   │   ├── Hero.jsx         # Hero section with typing animation & mobile-safe CV dropdown
 │   │   ├── About.jsx        # About section
-│   │   ├── Skills.jsx       # Skills section
+│   │   ├── Skills.jsx       # Skills section with theme-reactive bars & dark-safe accents
 │   │   ├── Education.jsx    # Education timeline
 │   │   ├── Portfolio.jsx    # Portfolio with featured mode
 │   │   ├── Experience.jsx   # Work experience with featured mode
-│   │   ├── Certifications.jsx # Certifications with featured mode
+│   │   ├── Certifications.jsx # Certifications with featured mode & mobile labels
 │   │   ├── Research.jsx     # Research with featured mode & MonBarta details
+│   │   ├── BookCard.jsx     # Interactive book showcase & portal-rendered lightbox reader
+│   │   ├── CommandPalette.jsx # Keyboard-driven spotlight command palette (Ctrl+K / Cmd+K)
+│   │   ├── LanguageSwitcher.jsx # Dark-mode-ready EN/JP flag dropdown
+│   │   ├── ThemeToggle.jsx  # Light/Dark mode toggle button
 │   │   ├── Contact.jsx      # Contact form
 │   │   ├── Footer.jsx       # Footer with visitor stats
-│   │   └── SEO.jsx          # Dynamic SEO meta tags
+│   │   └── SEO.jsx          # Dynamic SEO meta tags & valid default og:image
 │   ├── contexts/            # React contexts
-│   │   └── LanguageContext.jsx # i18n state & translation provider
+│   │   ├── LanguageContext.jsx # i18n state & translation provider
+│   │   └── ThemeContext.jsx    # Dark/light mode provider with safe localStorage
 │   ├── i18n/                # Internationalization dictionaries
 │   │   ├── en.json          # English translations
 │   │   └── ja.json          # Japanese translations
 │   ├── pages/               # Route-based pages
-│   │   ├── HomePage.jsx     # Landing page (/)
-│   │   ├── PortfolioPage.jsx # Full portfolio (/portfolio)
+│   │   ├── HomePage.jsx     # Landing page (/) with direct hash-scroll support
+│   │   ├── PortfolioPage.jsx # Full portfolio (/portfolio) with EN/JP search
 │   │   ├── ExperiencePage.jsx # Full experience (/experience)
-│   │   ├── CertificationsPage.jsx # Full certifications (/certifications)
-│   │   └── ResearchPage.jsx # Full research (/research)
+│   │   ├── CertificationsPage.jsx # Full certifications (/certifications) with hash scroll
+│   │   ├── ResearchPage.jsx # Full research (/research) with EN/JP search
+│   │   └── NotFoundPage.jsx # Localized 404 fallback page (*)
 │   ├── hooks/               # Custom React hooks
 │   │   └── useVisitorStats.js # Visitor tracking hook
 │   ├── utils/               # Utility functions
@@ -181,11 +190,12 @@ srs-folio-react/
 │   ├── App.css              # App-specific styles
 │   ├── index.css            # Global styles with Tailwind
 │   └── main.jsx             # Entry point
-├── tests/                   # Playwright E2E tests
+├── tests/                   # Playwright E2E & regression tests
 │   ├── homepage.spec.js     # Homepage tests
 │   ├── routing.spec.js      # Routing & navigation tests
 │   ├── dedicated-pages.spec.js # Page functionality tests
-│   └── seo.spec.js          # SEO meta tag tests
+│   ├── seo.spec.js          # SEO meta tag tests
+│   └── ui-ux-regressions.spec.js # UI/UX, dark mode, mobile & regression tests
 ├── docs/                    # Documentation files
 │   ├── VISITOR_TRACKING_SETUP.md # Visitor tracking setup guide
 │   ├── ENV_VARIABLES_GUIDE.md # Environment variables reference
@@ -205,7 +215,7 @@ srs-folio-react/
 ├── vite.config.js           # Vite configuration
 ├── eslint.config.js         # ESLint configuration
 ├── vercel.json              # Vercel deployment config
-├── package.json             # Dependencies (v3.4.8)
+├── package.json             # Dependencies (v3.4.9)
 └── README.md                # This file
 ```
 
@@ -234,12 +244,13 @@ Components support a `featured` prop to display limited items on the homepage:
 - **Full Coverage**: 100% inner content localization across all 11 components & pages.
 
 ### Routing System
-**App.jsx** - Main router with 5 routes:
-- `/` - HomePage (landing with featured items)
-- `/portfolio` - PortfolioPage (all projects)
+**App.jsx** - Main router with 5 named routes + 404 fallback:
+- `/` - HomePage (landing with featured items & direct hash-link scrolling)
+- `/portfolio` - PortfolioPage (all projects with EN/JP search)
 - `/experience` - ExperiencePage (work history)
 - `/certifications` - CertificationsPage (credentials)
-- `/research` - ResearchPage (publications)
+- `/research` - ResearchPage (publications with EN/JP search)
+- `*` - NotFoundPage (localized 404 fallback with Back to Home link)
 
 ### Hybrid Navigation
 **Navbar.jsx** handles two navigation types:
@@ -369,7 +380,7 @@ Uses `useLocation()` to detect current route and `IntersectionObserver` for acti
 ## 🧪 Testing
 
 ### Test Suite Overview
-**32 tests** using **Playwright** with **100% pass rate**:
+**43 tests** using **Playwright** with **100% pass rate** and zero console/React DOM errors:
 
 ```bash
 npm test              # Run all tests
@@ -427,6 +438,19 @@ npm run test:report   # View HTML report
 - ✅ Research page has unique title/description
 - ✅ All pages have Open Graph images
 
+#### 5. UI/UX, Dark Mode, Mobile & Regression Tests (11 tests)
+- ✅ All routes render with zero React DOM / console errors
+- ✅ Sticky navbar has no layout jump & Escape closes mobile menu
+- ✅ Dark mode toggles, persists across reload without FOUC, updates Skills bars live, and has no duplicate IDs
+- ✅ Mobile viewport (`360x740`): Resume/CV dropdown fits inside screen, Skills reveals reliably, and certificate/research link labels remain visible
+- ✅ `BookCard` lightbox renders in a portal above the navbar, locks body scroll, and closes on backdrop click
+- ✅ `CommandPalette` handles arrow keys safely with 0 results, opens with `Ctrl+K`, and closes on Escape
+- ✅ Unknown routes render the localized 404 page with a working Back to Home link
+- ✅ Direct hash link (`/#contact`) scrolls straight to the Contact section
+- ✅ Japanese localized search works on Portfolio and Research pages
+- ✅ All routes serve an existing HTTP 200 `og:image` asset
+- ✅ Contact `mailto:` link does not use `target="_blank"`
+
 ### Test Configuration
 - **Browser**: Chromium (Chrome for Testing 148.0.7778.96)
 - **Base URL**: http://localhost:5173
@@ -441,7 +465,7 @@ npm run test:report   # View HTML report
 | `npm run dev` | Start development server at http://localhost:5173 |
 | `npm run build` | Build for production (outputs to `dist/`) |
 | `npm run preview` | Preview production build at http://localhost:4173 |
-| `npm test` | Run Playwright tests (32 tests) |
+| `npm test` | Run Playwright tests (43 tests) |
 | `npm run test:ui` | Open Playwright UI for interactive testing |
 | `npm run test:headed` | Run tests with visible browser |
 | `npm run test:report` | Open HTML test report |
@@ -524,24 +548,26 @@ npm run build
 
 ### ✅ Testing & Quality
 - [x] Playwright E2E testing setup
-- [x] 32 comprehensive tests (100% passing)
+- [x] 43 comprehensive tests (100% passing)
+- [x] UI/UX, dark mode (no-FOUC), mobile & accessibility regression suite
+- [x] Zero ESLint errors/warnings and zero React DOM console warnings
 - [x] Homepage functionality tests
-- [x] Routing and navigation tests
-- [x] Dedicated page functionality tests
-- [x] SEO meta tag validation tests
+- [x] Routing, 404 fallback, and hash-scroll tests
+- [x] Dedicated page functionality & localized EN/JP search tests
+- [x] SEO meta tag & HTTP 200 `og:image` validation tests
 - [x] ESLint configuration
 - [x] HTML test reports with screenshots
 
 ## 📊 Project Stats
 
-- **Version**: 3.4.8
+- **Version**: 3.4.9
 - **Total Components**: 15+
-- **Total Pages**: 5 (1 landing + 4 dedicated)
+- **Total Pages**: 6 (1 landing + 4 dedicated + 404 fallback)
 - **Projects Showcased**: 14 (featuring *Oscorp Logistics* Warehouse Digital Twin)
 - **Work Experience**: 4 positions
 - **Certifications**: 10 credentials
 - **Publications & Authorship**: 4 (Book, IEEE Xplore, Elsevier, Mendeley Dataset)
-- **Test Coverage**: 32 tests (100% passing)
+- **Test Coverage**: 43 tests (100% passing)
 - **Dependencies**: 221 packages, 0 vulnerabilities
 
 ## � Documentation
@@ -587,7 +613,7 @@ This project is licensed under the terms specified in [LICENSE-free.txt](../LICE
 
 ## 📌 Version Management
 
-Current Version: **v3.4.8**
+Current Version: **v3.4.9**
 
 This project follows [Semantic Versioning](https://semver.org/). The version is displayed in the website footer and managed through `package.json`.
 

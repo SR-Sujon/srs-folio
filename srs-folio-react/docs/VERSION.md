@@ -3,7 +3,7 @@
 ## 🚀 Quick Reference
 
 ### Version Display
-- **Footer**: Shows "v3.4.8" at the bottom of your site
+- **Footer**: Shows "v3.4.9" at the bottom of your site
 - **Auto-updated**: Pulls from package.json automatically
 
 ### Quick Commands
@@ -25,11 +25,18 @@ npm run version:major   # Breaking changes: 3.2.0 → 4.0.0
 
 ## Current Version
 
-**v3.4.8** - Version Synchronization, Documentation Alignment & Release History Catch-up
+**v3.4.9** - UI/UX Polish, Dark Mode & Mobile Fixes, 404 Fallback & Regression Test Suite
 
 The version is displayed in the footer of the website and stored in `package.json`.
 
-### Latest Changes (v3.4.8)
+### Latest Changes (v3.4.9)
+- Bumped patch version to `3.4.9` across `package.json` and `package-lock.json`.
+- Fixed navbar scroll jump (always-on `sticky top-0 z-40` + `scroll-mt-20`), pre-paint no-FOUC dark mode, safe `ThemeContext` `localStorage`, and dark-mode contrast across `LanguageSwitcher`, `SocialLinks`, `Skills`, `Research`, `Contact`, `Footer`, and dedicated pages.
+- Fixed mobile CV dropdown width, `Skills` reveal threshold, visible mobile link labels, `BookCard` lightbox portal (`createPortal` + scroll lock + backdrop close), and `CommandPalette` keyboard/clipboard/ARIA handling.
+- Added localized 404 fallback (`NotFoundPage`), instant direct hash scrolling, EN/JP search on Portfolio/Research pages, aligned `Research.jsx` publication IDs, fixed EDA typo/URL & duplicate links, removed `target="_blank"` on `mailto:`, and fixed default `og:image` (HTTP 200).
+- Removed all 5 `<style jsx>` blocks, achieved 0 ESLint errors/warnings, updated both READMEs, and added 11 Playwright regression tests (`43/43` passing).
+
+### Previous Changes (v3.4.8)
 - Bumped patch version to `3.4.8` across `package.json` and `package-lock.json`.
 - Synchronized `docs/VERSION.md`, `docs/CHANGELOG.md`, root `README.md`, and `srs-folio-react/README.md` with the full `v3.4.4`–`v3.4.8` release history.
 

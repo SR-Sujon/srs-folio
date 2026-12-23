@@ -162,9 +162,10 @@ const Footer = () => {
                     }}
                     whileHover={{ scale: 1.15, y: -3 }}
                     whileTap={{ scale: 0.95 }}
-                    className="w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl shadow-lg hover:shadow-2xl transition-shadow duration-150 group relative"
+                    className="w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl shadow-lg hover:shadow-2xl transition-shadow duration-150 group relative border border-white/10"
                     style={{ backgroundColor: social.color }}
                     title={social.name}
+                    aria-label={social.name}
                   >
                     <Icon className="relative z-10" />
                     <motion.div
@@ -219,7 +220,7 @@ const Footer = () => {
                     </motion.p>
                   )}
 
-                  {countries.length > 0 && (
+                  {Array.isArray(countries) && countries.length > 0 && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
                       {countries.map((item, index) => {
                         const countryCode = getCountryCode(item.country);
@@ -306,6 +307,7 @@ const Footer = () => {
         whileTap={{ scale: 0.9 }}
         className="absolute bottom-6 right-6 w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-xl shadow-lg hover:shadow-2xl transition-all duration-300 group cursor-pointer z-20"
         title={t('footer.backToTop')}
+        aria-label={t('footer.backToTop')}
       >
         <FaRocket className="transform group-hover:-translate-y-1 transition-transform duration-300" />
         <motion.div
@@ -314,12 +316,6 @@ const Footer = () => {
           transition={{ duration: 0.3 }}
         />
       </motion.button>
-
-      <style jsx>{`
-        .animation-delay-2000 {
-          animation-delay: 2s;
-        }
-      `}</style>
     </footer>
   );
 };

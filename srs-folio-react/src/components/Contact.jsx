@@ -74,7 +74,7 @@ const Contact = () => {
       } else {
         setSubmitStatus('error');
       }
-    } catch (error) {
+    } catch {
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -82,7 +82,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section px-4 lg:px-8 pt-20 pb-20 bg-gradient-to-b from-gray-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 transition-colors duration-300 relative overflow-hidden">
+    <section id="contact" className="section scroll-mt-20 px-4 lg:px-8 pt-20 pb-20 bg-gradient-to-b from-gray-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 transition-colors duration-300 relative overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute top-20 right-10 w-72 h-72 bg-blue-200 dark:bg-blue-950/30 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-20 animate-pulse"></div>
       <div className="absolute bottom-20 left-10 w-72 h-72 bg-purple-200 dark:bg-purple-950/30 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-20 animate-pulse animation-delay-2000"></div>
@@ -212,7 +212,7 @@ const Contact = () => {
                     <motion.div
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="p-3.5 rounded-xl bg-green-100 border border-green-500 text-green-700 text-xs font-medium font-sans"
+                      className="p-3.5 rounded-xl bg-green-100 dark:bg-green-950/60 border border-green-500 dark:border-green-600 text-green-700 dark:text-green-300 text-xs font-medium font-sans"
                     >
                       {t('contact.success')}
                     </motion.div>
@@ -221,7 +221,7 @@ const Contact = () => {
                     <motion.div
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="p-3.5 rounded-xl bg-red-100 border border-red-500 text-red-700 text-xs font-medium font-sans"
+                      className="p-3.5 rounded-xl bg-red-100 dark:bg-red-950/60 border border-red-500 dark:border-red-600 text-red-700 dark:text-red-300 text-xs font-medium font-sans"
                     >
                       {t('contact.error')}
                     </motion.div>
@@ -313,12 +313,12 @@ const Contact = () => {
         >
           {contactInfo.map((info, index) => {
             const Icon = info.icon;
+            const isExternal = !info.link.startsWith('mailto:');
             return (
               <motion.a
                 key={index}
                 href={info.link}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 whileHover={{ scale: 1.02, y: -3 }}
                 whileTap={{ scale: 0.98 }}
                 className="flex items-center gap-4 bg-white dark:bg-gray-900 rounded-2xl p-4 sm:p-5 shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-gray-100 dark:border-gray-800 group"
@@ -342,12 +342,6 @@ const Contact = () => {
           })}
         </motion.div>
       </div>
-
-      <style jsx>{`
-        .animation-delay-2000 {
-          animation-delay: 2s;
-        }
-      `}</style>
     </section>
   );
 };

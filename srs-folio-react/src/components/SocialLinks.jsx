@@ -81,7 +81,7 @@ const SocialLinks = () => {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="social-icon flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 hover:bg-gradient-to-r hover:from-blue-500 hover:to-blue-400 hover:text-white text-gray-700 transition-all"
+              className="social-icon flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 border border-transparent dark:border-gray-700 hover:bg-gradient-to-r hover:from-blue-500 hover:to-blue-400 hover:text-white text-gray-700 dark:text-gray-200 transition-all"
               title={link.name}
               aria-label={link.name}
             >

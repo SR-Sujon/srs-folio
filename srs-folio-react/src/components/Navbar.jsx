@@ -14,6 +14,14 @@ const Navbar = ({ onOpenCmdPalette }) => {
   const navigate = useNavigate();
   const isHomePage = location.pathname === '/';
   const { t } = useLanguage();
+  const [prevPathname, setPrevPathname] = useState(location.pathname);
+
+  if (prevPathname !== location.pathname) {
+    setPrevPathname(location.pathname);
+    if (isMenuOpen) {
+      setIsMenuOpen(false);
+    }
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,6 +31,20 @@ const Navbar = ({ onOpenCmdPalette }) => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+      }
+    };
+
+    if (isMenuOpen) {
+      document.addEventListener('keydown', handleKeyDown);
+    }
+
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen]);
 
   useEffect(() => {
     // Only set up intersection observer on homepage
@@ -95,8 +117,8 @@ const Navbar = ({ onOpenCmdPalette }) => {
 
   return (
     <motion.header
-      className={`bg-gray-50 dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 transition-colors duration-300 ${
-        isScrolled ? 'fixed top-0 left-0 right-0 z-40 shadow-md dark:shadow-gray-950/50' : ''
+      className={`sticky top-0 z-40 bg-gray-50 dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 transition-colors duration-300 ${
+        isScrolled ? 'shadow-md dark:shadow-gray-950/50' : ''
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -105,7 +127,7 @@ const Navbar = ({ onOpenCmdPalette }) => {
       <nav className="container mx-auto px-4" role="navigation">
         <div className="flex items-center justify-between py-4">
           {/* Logo */}
-          <Link to="/" className="text-gray-800 dark:text-gray-100 text-xl font-bold hover:text-gray-600 dark:hover:text-gray-300 transition-colors flex-shrink-0 lg:border-r-2 lg:border-gray-300 dark:lg:border-gray-700 lg:pr-6 lg:mr-2">
+          <Link to="/" onClick={() => setIsMenuOpen(false)} className="text-gray-800 dark:text-gray-100 text-xl font-bold hover:text-gray-600 dark:hover:text-gray-300 transition-colors flex-shrink-0 lg:border-r-2 lg:border-gray-300 dark:lg:border-gray-700 lg:pr-6 lg:mr-2">
             SR Sujon
           </Link>
 
@@ -171,6 +193,8 @@ const Navbar = ({ onOpenCmdPalette }) => {
               className="lg:hidden p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Toggle navigation"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-nav-menu"
             >
               <div className="w-6 h-5 flex flex-col justify-between">
                 <span className={`h-0.5 w-full bg-gray-800 dark:bg-gray-200 transition-all ${isMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
@@ -183,6 +207,7 @@ const Navbar = ({ onOpenCmdPalette }) => {
 
         {/* Mobile Navigation */}
         <div
+          id="mobile-nav-menu"
           className={`lg:hidden overflow-hidden transition-all duration-300 ${
             isMenuOpen ? 'max-h-[500px] pb-4 border-t border-gray-200 dark:border-gray-800 pt-3' : 'max-h-0'
           }`}

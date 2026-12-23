@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Hero from '../components/Hero';
 import About from '../components/About';
 import Skills from '../components/Skills';
@@ -13,10 +14,22 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 const HomePage = () => {
   const { t } = useLanguage();
+  const location = useLocation();
 
   useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.slice(1);
+      const timer = setTimeout(() => {
+        const element = document.getElementById(targetId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
+      }, 150);
+      return () => clearTimeout(timer);
+    }
+
     window.scrollTo(0, 0);
-  }, []);
+  }, [location.hash]);
 
   const homeSchema = {
     '@context': 'https://schema.org',

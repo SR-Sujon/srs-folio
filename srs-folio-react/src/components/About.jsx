@@ -51,7 +51,7 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="section pt-16 px-4 lg:px-8 bg-white dark:bg-gray-950 transition-colors duration-300">
+    <section id="about" className="section scroll-mt-20 pt-16 px-4 lg:px-8 bg-white dark:bg-gray-950 transition-colors duration-300">
       <div className="container-narrow max-w-6xl mx-auto">
         {/* About Me Section */}
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center mb-32">

@@ -14,6 +14,7 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copied, setCopied] = useState(false);
   const inputRef = useRef(null);
+  const itemRefs = useRef([]);
   const navigate = useNavigate();
   const location = useLocation();
   const { t, language, setLanguage } = useLanguage();
@@ -21,10 +22,10 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
 
   const isHomePage = location.pathname === '/';
 
-  // Toggle Command Palette with Ctrl+K / Cmd+K / Slash key
+  // Toggle Command Palette with Ctrl+K / Cmd+K (case-insensitive for Caps Lock)
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key?.toLowerCase() === 'k') {
         e.preventDefault();
         setIsOpen((prev) => !prev);
       } else if (e.key === 'Escape' && isOpen) {
@@ -32,8 +33,8 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, setIsOpen]);
 
   // Focus input when opened
@@ -47,6 +48,23 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
       return () => clearTimeout(timer);
     }
   }, [isOpen]);
+
+  // Keep selected item visible when navigating with arrow keys
+  useEffect(() => {
+    if (isOpen && selectedIndex >= 0) {
+      itemRefs.current[selectedIndex]?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [isOpen, selectedIndex]);
+
+  // Auto-reset copied state and close palette after copying email
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => {
+      setCopied(false);
+      setIsOpen(false);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [copied, setIsOpen]);
 
   const handleNavigateSection = (href) => {
     setIsOpen(false);
@@ -70,13 +88,25 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
     }
   };
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('sr.sujon.cyb@gmail.com');
-    setCopied(true);
-    setTimeout(() => {
-      setCopied(false);
+  const handleCopyEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText('sr.sujon.cyb@gmail.com');
+      } else {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = 'sr.sujon.cyb@gmail.com';
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+      setCopied(true);
+    } catch {
       setIsOpen(false);
-    }, 1200);
+    }
   };
 
   const handleToggleLanguage = () => {
@@ -169,7 +199,7 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
       name: t('cmdPalette.bookAction') || 'Architecting for Scale & Chaos (Buy Book on Gumroad)', 
       icon: FiBookOpen, 
       action: () => {
-        window.open('https://sujoncyb.gumroad.com/l/the-solution-architects-handbook', '_blank');
+        window.open('https://sujoncyb.gumroad.com/l/the-solution-architects-handbook', '_blank', 'noopener,noreferrer');
         setIsOpen(false);
       }, 
       category: 'actions' 
@@ -179,7 +209,7 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
       name: t('cmdPalette.oscorpAction') || 'Oscorp Logistics (Launch Warehouse Operations Simulator)', 
       icon: FiGlobe, 
       action: () => {
-        window.open('https://oscorp-logistics.vercel.app', '_blank');
+        window.open('https://oscorp-logistics.vercel.app', '_blank', 'noopener,noreferrer');
         setIsOpen(false);
       }, 
       category: 'actions' 
@@ -224,10 +254,12 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
   const handleKeyDownList = (e) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setSelectedIndex((prev) => (prev + 1) % Math.max(1, filteredItems.length));
+      if (filteredItems.length === 0) return;
+      setSelectedIndex((prev) => (prev + 1) % filteredItems.length);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % Math.max(1, filteredItems.length));
+      if (filteredItems.length === 0) return;
+      setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length);
     } else if (e.key === 'Enter') {
       e.preventDefault();
       if (filteredItems[selectedIndex]) {
@@ -251,6 +283,9 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
 
           {/* Palette Modal */}
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('cmdPalette.title') || 'Command Palette'}
             initial={{ opacity: 0, scale: 0.95, y: -20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
@@ -299,6 +334,7 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
                   return (
                     <button
                       key={item.id}
+                      ref={(el) => { itemRefs.current[index] = el; }}
                       onClick={item.action}
                       onMouseEnter={() => setSelectedIndex(index)}
                       className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition-colors text-sm font-medium ${

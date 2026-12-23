@@ -5,12 +5,21 @@ const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setThemeState] = useState(() => {
-    return localStorage.getItem('theme') || 'system';
+    try {
+      return localStorage.getItem('theme') || 'system';
+    } catch {
+      return 'system';
+    }
   });
 
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window === 'undefined') return false;
-    const savedTheme = localStorage.getItem('theme') || 'system';
+    let savedTheme;
+    try {
+      savedTheme = localStorage.getItem('theme') || 'system';
+    } catch {
+      savedTheme = 'system';
+    }
     if (savedTheme === 'dark') return true;
     if (savedTheme === 'light') return false;
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -35,7 +44,11 @@ export const ThemeProvider = ({ children }) => {
     };
 
     applyTheme();
-    localStorage.setItem('theme', theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // localStorage not available
+    }
 
     if (theme === 'system') {
       const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
