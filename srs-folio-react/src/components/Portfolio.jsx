@@ -112,11 +112,11 @@ const Portfolio = ({ featured = false }) => {
       title: 'EDA: US-based Retail Store',
       image: '/images/portfolio/data-analytics/EDA.PNG',
       duration: '2023.11-2023.12 (1 month)',
-      description: 'Exploratory Data Analysis of a US-based reatil store highlights the sales report with interactive data visualization graphs and charts in PowerBI. This project was an internship task of The Sparks Foundation. Slicers, geographical analysis, matrix, hierarchy, tree map, bar, gauge and pie charts etc. were used to finding valuable insights from the data.',
+      description: 'Exploratory Data Analysis of a US-based retail store highlights the sales report with interactive data visualization graphs and charts in PowerBI. This project was an internship task of The Sparks Foundation. Slicers, geographical analysis, matrix, hierarchy, tree map, bar, gauge and pie charts etc. were used to finding valuable insights from the data.',
       technologies: ['Data Analytics', 'PowerBI', 'Excel', 'Data Visualization'],
       links: [
         { type: 'youtube', url: 'https://youtu.be/UzLW6n-iJvE', icon: FaYoutube, title: 'Watch on YouTube' },
-        { type: 'github', url: 'https://github.com/SR-Sujon/thesparksfoundation/tree/main/Data Science %26 Business Analytics', icon: FaGithub, title: 'See GitHub Repo' },
+        { type: 'github', url: 'https://github.com/SR-Sujon/thesparksfoundation/tree/main/Data%20Science%20%26%20Business%20Analytics', icon: FaGithub, title: 'See GitHub Repo' },
       ],
       delay: 500,
     },
@@ -142,7 +142,6 @@ const Portfolio = ({ featured = false }) => {
       technologies: ['ASP.NET MVC 5', 'HTML5', 'CSS3', 'SCSS', 'JavaScript'],
       links: [
         { type: 'github', url: 'https://github.com/SR-Sujon/BharaDibo-1/tree/master', icon: FaGithub, title: 'See GitHub Repo' },
-        { type: 'live', url: 'https://github.com/SR-Sujon/BharaDibo-1/tree/master', icon: FaGlobe, title: 'Watch on YouTube' },
       ],
       delay: 700,
     },
@@ -180,7 +179,6 @@ const Portfolio = ({ featured = false }) => {
       technologies: ['C#', 'C++', 'iGraphics', 'OpenGL', 'MS Visual Studio'],
       links: [
         { type: 'github', url: 'https://github.com/SR-Sujon/Fullmetal-Alchemist-Redemption', icon: FaGithub, title: 'See GitHub Repo' },
-        { type: 'youtube', url: 'https://github.com/SR-Sujon/Fullmetal-Alchemist-Redemption', icon: FaYoutube, title: 'Watch on Youtube' },
       ],
       delay: 700,
     },
@@ -202,7 +200,7 @@ const Portfolio = ({ featured = false }) => {
   const displayedProjects = featured ? projects.slice(0, 6) : projects;
 
   return (
-    <section id="portfolio" className="section pt-16 px-4 lg:px-8 bg-white dark:bg-gray-950 transition-colors duration-300">
+    <section id="portfolio" className="section scroll-mt-20 pt-16 px-4 lg:px-8 bg-white dark:bg-gray-950 transition-colors duration-300">
       <div className="container-narrow max-w-6xl mx-auto">
         {/* Section Title */}
         <motion.div
@@ -264,6 +262,7 @@ const Portfolio = ({ featured = false }) => {
                             rel="noopener noreferrer"
                             className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
                             title={link.title}
+                            aria-label={link.title}
                           >
                             <Icon className="w-5 h-5" />
                           </a>

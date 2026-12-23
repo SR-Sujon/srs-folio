@@ -96,26 +96,6 @@ const Research = ({ featured = false }) => {
     },
     {
       id: 2,
-      type: 'journal',
-      title: 'Harnessing Large Language Models Over Transformer Models for Detecting Bengali Depressive Social Media Text: A Comprehensive Study',
-      venue: 'Natural Language Processing Journal | ELSEVIER',
-      date: 'Volume 7, June 2024, 100075',
-      image: '/images/publications/ELSEVIER_NLP.png',
-      description: 'This study focuses on early detection of depression, particularly in extroverted social media users, using LLMs such as GPT 3.5, GPT 4 and our proposed GPT 3.5 fine-tuned model DepGPT, as well as advanced Deep learning models(LSTM, Bi-LSTM, GRU, BiGRU) and Transformer models(BERT, BanglaBERT, SahajBERT, BanglaBERT-Base). The study categorized Reddit and X datasets into "Depressive" and "Non-Depressive" segments, translated into Bengali by native speakers with expertise in mental health, resulting in the creation of the Bengali Social Media Depressive Dataset (BSMDD).',
-      tags: ['LLMs', 'Transformers', 'Deep Learning', 'Prompt Engineering', 'Fine-tuning', 'Explainable-AI', 'Psychology', 'GenAI'],
-      links: [
-        { icon: SiResearchgate, title: 'ResearchGate', url: 'https://www.researchgate.net/publication/380628761_Harnessing_large_language_models_over_transformer_models_for_detecting_Bengali_depressive_social_media_text_A_comprehensive_study', color: '#00796B' },
-        { icon: SiElsevier, title: 'ELSEVIER', url: 'https://www.sciencedirect.com/science/article/pii/S2949719124000232?via%3Dihub', color: '#FF6C00' },
-        { icon: SiGooglescholar, title: 'Google Scholar', url: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=6_LoU_kAAAAJ&citation_for_view=6_LoU_kAAAAJ:d1gkVwhDpl0C', color: '#4285F4' },
-        { icon: SiArxiv, title: 'arXiv', url: 'https://arxiv.org/html/2401.07310v1', color: '#B31B1B' },
-        { icon: FaAward, title: 'Proof of Acceptance', url: 'https://drive.google.com/file/d/1cveaaJXQnT5mTy_pQ6J-c_jRw8dwj7Ij/view?usp=sharing', color: '#D97706' },
-        { icon: FaYoutube, title: 'Video Demo', url: 'https://youtu.be/re6NRP1HtE0', color: '#FF0000' },
-        { icon: FaGithub, title: 'GitHub', url: 'https://github.com/SR-Sujon/Harnessing-LLMs-over-transformer-models-for-detecting-Bengali-depressive-text-A-comprehensive-study', color: '#181717' }
-      ],
-      gradient: 'from-blue-500 via-cyan-500 to-teal-500'
-    },
-    {
-      id: 3,
       type: 'dataset',
       title: 'Bengali Social Media Depressive Dataset (BSMDD)',
       venue: 'Mendeley Data',
@@ -133,11 +113,31 @@ const Research = ({ featured = false }) => {
         { icon: FaGithub, title: 'GitHub', url: 'https://github.com/SR-Sujon/Harnessing-LLMs-over-transformer-models-for-detecting-Bengali-depressive-text-A-comprehensive-study', color: '#181717' }
       ],
       gradient: 'from-purple-500 via-pink-500 to-red-500'
+    },
+    {
+      id: 3,
+      type: 'journal',
+      title: 'Harnessing Large Language Models Over Transformer Models for Detecting Bengali Depressive Social Media Text: A Comprehensive Study',
+      venue: 'Natural Language Processing Journal | ELSEVIER',
+      date: 'Volume 7, June 2024, 100075',
+      image: '/images/publications/ELSEVIER_NLP.png',
+      description: 'This study focuses on early detection of depression, particularly in extroverted social media users, using LLMs such as GPT 3.5, GPT 4 and our proposed GPT 3.5 fine-tuned model DepGPT, as well as advanced Deep learning models(LSTM, Bi-LSTM, GRU, BiGRU) and Transformer models(BERT, BanglaBERT, SahajBERT, BanglaBERT-Base). The study categorized Reddit and X datasets into "Depressive" and "Non-Depressive" segments, translated into Bengali by native speakers with expertise in mental health, resulting in the creation of the Bengali Social Media Depressive Dataset (BSMDD).',
+      tags: ['LLMs', 'Transformers', 'Deep Learning', 'Prompt Engineering', 'Fine-tuning', 'Explainable-AI', 'Psychology', 'GenAI'],
+      links: [
+        { icon: SiResearchgate, title: 'ResearchGate', url: 'https://www.researchgate.net/publication/380628761_Harnessing_large_language_models_over_transformer_models_for_detecting_Bengali_depressive_social_media_text_A_comprehensive_study', color: '#00796B' },
+        { icon: SiElsevier, title: 'ELSEVIER', url: 'https://www.sciencedirect.com/science/article/pii/S2949719124000232?via%3Dihub', color: '#FF6C00' },
+        { icon: SiGooglescholar, title: 'Google Scholar', url: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=6_LoU_kAAAAJ&citation_for_view=6_LoU_kAAAAJ:d1gkVwhDpl0C', color: '#4285F4' },
+        { icon: SiArxiv, title: 'arXiv', url: 'https://arxiv.org/html/2401.07310v1', color: '#B31B1B' },
+        { icon: FaAward, title: 'Proof of Acceptance', url: 'https://drive.google.com/file/d/1cveaaJXQnT5mTy_pQ6J-c_jRw8dwj7Ij/view?usp=sharing', color: '#D97706' },
+        { icon: FaYoutube, title: 'Video Demo', url: 'https://youtu.be/re6NRP1HtE0', color: '#FF0000' },
+        { icon: FaGithub, title: 'GitHub', url: 'https://github.com/SR-Sujon/Harnessing-LLMs-over-transformer-models-for-detecting-Bengali-depressive-text-A-comprehensive-study', color: '#181717' }
+      ],
+      gradient: 'from-blue-500 via-cyan-500 to-teal-500'
     }
   ];
 
   return (
-    <section id="research" className="section px-4 lg:px-8 pt-20 pb-20 bg-gradient-to-b from-gray-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 transition-colors duration-300 relative overflow-hidden">
+    <section id="research" className="section scroll-mt-20 px-4 lg:px-8 pt-20 pb-20 bg-gradient-to-b from-gray-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 transition-colors duration-300 relative overflow-hidden">
       {/* Academic Background Pattern */}
       <div className="absolute inset-0 opacity-5 dark:opacity-10">
         <div className="absolute inset-0" style={{
@@ -330,9 +330,9 @@ const Research = ({ featured = false }) => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.2 + 0.6 }}
-                        className="border-t-2 border-gray-100 pt-6"
+                        className="border-t-2 border-gray-100 dark:border-gray-800 pt-6"
                       >
-                        <h4 className="text-sm font-semibold text-gray-600 mb-4 uppercase tracking-wide">
+                        <h4 className="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-4 uppercase tracking-wide">
                           {t('research.accessResources')}
                         </h4>
                         <div className="flex flex-wrap gap-3">
@@ -347,13 +347,13 @@ const Research = ({ featured = false }) => {
                                 whileHover={{ scale: 1.05, y: -2 }}
                                 whileTap={{ scale: 0.95 }}
                                 transition={{ duration: 0.15, ease: 'easeOut' }}
-                                className="group relative flex items-center gap-2 px-4 py-3 rounded-xl text-white font-medium text-sm transition-all duration-150 shadow-md hover:shadow-xl"
+                                className="group relative flex items-center gap-2 px-4 py-3 rounded-xl text-white font-medium text-sm transition-all duration-150 shadow-md hover:shadow-xl dark:border dark:border-white/15"
                                 style={{ backgroundColor: link.color }}
                                 title={t(`items.research.links.${link.title}`, link.title)}
                               >
-                                <Icon className="text-lg" />
-                                <span className="hidden sm:inline">{t(`items.research.links.${link.title}`, link.title)}</span>
-                                <FaExternalLinkAlt className="text-xs opacity-70 group-hover:opacity-100" />
+                                <Icon className="text-lg shrink-0" />
+                                <span>{t(`items.research.links.${link.title}`, link.title)}</span>
+                                <FaExternalLinkAlt className="text-xs opacity-70 group-hover:opacity-100 shrink-0" />
                                 
                                 {/* Shine effect on hover */}
                                 <motion.div
@@ -403,7 +403,7 @@ const Research = ({ featured = false }) => {
                   <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
                 </motion.button>
               </Link>
-              <p className="text-gray-500 mt-3 text-sm">
+              <p className="text-gray-500 dark:text-gray-400 mt-3 text-sm">
                 {t('research.showing', { filtered: Math.min(2, publications.length), total: publications.length })}
               </p>
             </motion.div>
@@ -430,12 +430,6 @@ const Research = ({ featured = false }) => {
           </div>
         </motion.div>
       </div>
-
-      <style jsx>{`
-        .animation-delay-2000 {
-          animation-delay: 2s;
-        }
-      `}</style>
     </section>
   );
 };

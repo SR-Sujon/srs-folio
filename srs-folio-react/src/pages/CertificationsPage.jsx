@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaArrowLeft, FaSearch, FaCertificate, FaTrophy, FaExternalLinkAlt } from 'react-icons/fa';
 import { SiCredly } from 'react-icons/si';
@@ -16,22 +16,24 @@ const getCertificationTimestamp = (cert) => {
 
 const CertificationsPage = () => {
   const { t } = useLanguage();
+  const location = useLocation();
   const [filter, setFilter] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
-    if (window.location.hash) {
-      setTimeout(() => {
-        const id = window.location.hash.replace('#', '');
+    if (location.hash) {
+      const id = location.hash.replace('#', '');
+      const timer = setTimeout(() => {
         const elem = document.getElementById(id);
         if (elem) {
           elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }, 150);
-    } else {
-      window.scrollTo(0, 0);
+      return () => clearTimeout(timer);
     }
-  }, []);
+
+    window.scrollTo(0, 0);
+  }, [location.hash]);
 
   const certData = {
     programs: [
@@ -439,8 +441,8 @@ Assessment: 8 end-to-end applied data science projects and automated notebook ev
               className="text-center py-20"
             >
               <div className="text-6xl mb-4">🔍</div>
-              <h3 className="text-2xl font-bold text-gray-800 mb-2">No certifications found</h3>
-              <p className="text-gray-600">Try adjusting your search or filter criteria</p>
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-2">No certifications found</h3>
+              <p className="text-gray-600 dark:text-gray-400">Try adjusting your search or filter criteria</p>
             </motion.div>
           )}
         </div>

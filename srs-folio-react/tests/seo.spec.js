@@ -5,7 +5,7 @@ test.describe('SEO Meta Tags Tests', () => {
     await page.goto('/');
     
     // Check page title
-    await expect(page).toHaveTitle(/SR Sujon.*Full Stack Developer/);
+    await expect(page).toHaveTitle(/SR Sujon.*Software Engineer/);
     
     // Check meta description
     const description = await page.locator('meta[name="description"]').getAttribute('content');
@@ -28,7 +28,7 @@ test.describe('SEO Meta Tags Tests', () => {
     
     // Check meta description
     const description = await page.locator('meta[name="description"]').getAttribute('content');
-    expect(description).toContain('portfolio');
+    expect(description).toMatch(/projects|portfolio/i);
   });
 
   test('experience page should have unique meta tags', async ({ page }) => {
@@ -43,7 +43,7 @@ test.describe('SEO Meta Tags Tests', () => {
   test('certifications page should have unique meta tags', async ({ page }) => {
     await page.goto('/certifications');
     
-    await expect(page).toHaveTitle(/Certifications - SR Sujon/);
+    await expect(page).toHaveTitle(/Certifications.*SR Sujon/);
     
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     expect(description).toContain('certification');
@@ -52,10 +52,10 @@ test.describe('SEO Meta Tags Tests', () => {
   test('research page should have unique meta tags', async ({ page }) => {
     await page.goto('/research');
     
-    await expect(page).toHaveTitle(/Research.*SR Sujon/);
+    await expect(page).toHaveTitle(/Publications.*SR Sujon/);
     
     const description = await page.locator('meta[name="description"]').getAttribute('content');
-    expect(description).toContain('research');
+    expect(description).toMatch(/publications|research/i);
   });
 
   test('all pages should have Open Graph image', async ({ page }) => {

@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (theme === 'dark' || (theme !== 'light' && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          // Ignore storage/mediaQuery access errors
+        }
+      })();
+    </script>
     <title>SR Sujon - Software Engineer | Distributed Systems &amp; Applied AI</title>
     <meta name="description" content="Saidur Rahman Sujon - Mid-Level Software Engineer in Tokyo, Japan with 3 years of experience in Java Spring Boot, React.js, TypeScript, PostgreSQL, C#, Docker/Kubernetes, enterprise WMS/logistics, and Applied AI/RAG. Author of 'Architecting for Scale & Chaos' and IEEE/Elsevier researcher." />
     <meta name="keywords" content="Saidur Rahman Sujon, SR Sujon, スジョン エムディ サイドゥル ラーマン, Software Engineer, Mid-Level Software Engineer, Systems Architect, Oscorp Logistics, Warehouse Operations Simulator, Digital Twin, Java Spring Boot, React.js, TypeScript, C#, PostgreSQL, Docker, Kubernetes, Microservices, Warehouse Management System, Distributed Systems, Architecting for Scale & Chaos, Applied AI, LLM, RAG, WorldQuant University, Financial Engineering, Applied Data Science Lab, Tokyo, 日本語 職務経歴書, Middle East, ATS CV, Resume" />

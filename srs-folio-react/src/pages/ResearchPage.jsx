@@ -147,9 +147,18 @@ const ResearchPage = () => {
 
   const filteredPublications = publications.filter(pub => {
     const matchesType = filter === 'All' || String(pub.type || '').toLowerCase() === filter;
-    const matchesSearch = pub.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         pub.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         pub.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
+    const query = searchTerm.toLowerCase().trim();
+    if (!query) return matchesType;
+    const localizedTitle = t(`items.research.items.${pub.id}.title`, pub.title).toLowerCase();
+    const localizedDesc = t(`items.research.items.${pub.id}.description`, pub.description).toLowerCase();
+    const localizedVenue = t(`items.research.items.${pub.id}.venue`, pub.venue).toLowerCase();
+    const matchesSearch = pub.title.toLowerCase().includes(query) ||
+                         localizedTitle.includes(query) ||
+                         pub.description.toLowerCase().includes(query) ||
+                         localizedDesc.includes(query) ||
+                         pub.venue.toLowerCase().includes(query) ||
+                         localizedVenue.includes(query) ||
+                         pub.tags.some(tag => tag.toLowerCase().includes(query));
     return matchesType && matchesSearch;
   });
 
@@ -404,7 +413,7 @@ const ResearchPage = () => {
                               whileHover={{ scale: 1.05, y: -2 }}
                               whileTap={{ scale: 0.95 }}
                               transition={{ duration: 0.15, ease: 'easeOut' }}
-                              className="flex items-center gap-2 px-5 py-2.5 text-white rounded-lg font-medium shadow-md hover:shadow-lg transition-all duration-150"
+                              className="flex items-center gap-2 px-5 py-2.5 text-white rounded-lg font-medium shadow-md hover:shadow-lg transition-all duration-150 border border-white/10"
                               style={{ backgroundColor: link.color }}
                             >
                               <Icon className="text-lg" />
@@ -429,7 +438,7 @@ const ResearchPage = () => {
               className="text-center py-20"
             >
               <div className="text-6xl mb-4">🔍</div>
-              <h3 className="text-2xl font-bold text-gray-800 mb-2">{t('research.noResults')}</h3>
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-2">{t('research.noResults')}</h3>
             </motion.div>
           )}
         </div>

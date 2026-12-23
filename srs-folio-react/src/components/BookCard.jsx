@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   FaBook, 
@@ -325,6 +326,18 @@ const BookCard = ({ pub = {}, index = 0 }) => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isLightboxOpen, handlePrevPage, handleNextPage, handleZoomIn, handleZoomOut, handleResetZoom]);
+
+  // Lock background page scroll while Lightbox modal is open
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isLightboxOpen]);
 
   const journeyParts = [
     {
@@ -912,14 +925,25 @@ const BookCard = ({ pub = {}, index = 0 }) => {
       </motion.article>
 
       {/* Lightbox Modal for Full 10-Page Reader Inspection with Zoom In/Out */}
+      {typeof document !== 'undefined' && createPortal(
       <AnimatePresence>
         {isLightboxOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/90 backdrop-blur-md">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Book preview reader"
+            onClick={() => {
+              setIsLightboxOpen(false);
+              setZoomLevel(1);
+            }}
+            className="fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/90 backdrop-blur-md"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
               className="relative max-w-6xl w-full max-h-[96vh] flex flex-col items-center bg-gray-900 rounded-3xl p-3 sm:p-5 border border-gray-700 shadow-2xl overflow-hidden"
             >
               {/* Modal Top Bar */}
@@ -1134,7 +1158,9 @@ const BookCard = ({ pub = {}, index = 0 }) => {
             </motion.div>
           </div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </>
   );
 };

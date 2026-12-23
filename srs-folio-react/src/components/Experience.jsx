@@ -139,7 +139,7 @@ const Experience = ({ featured = false }) => {
   const displayedExperiences = featured ? experiences.slice(0, 2) : experiences;
 
   return (
-    <section id="experience" className="section px-4 lg:px-8 pt-20 pb-20 bg-white dark:bg-gray-950 transition-colors duration-300 relative overflow-hidden">
+    <section id="experience" className="section scroll-mt-20 px-4 lg:px-8 pt-20 pb-20 bg-white dark:bg-gray-950 transition-colors duration-300 relative overflow-hidden">
       <div className="container mx-auto max-w-6xl">
         {/* Section Title */}
         <motion.div

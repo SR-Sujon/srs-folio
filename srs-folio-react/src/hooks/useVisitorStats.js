@@ -24,6 +24,7 @@ export function useVisitorStats() {
 
   useEffect(() => {
     let mounted = true;
+    let timeoutId = null;
     const isDevelopment = import.meta.env.DEV;
 
     // Track current visitor
@@ -76,8 +77,8 @@ export function useVisitorStats() {
         
         if (mounted) {
           setStats({
-            totalVisitors: data.totalVisitors,
-            countries: data.countries,
+            totalVisitors: Number(data?.totalVisitors) || 0,
+            countries: Array.isArray(data?.countries) ? data.countries : [],
             loading: false,
             error: null
           });
@@ -96,13 +97,17 @@ export function useVisitorStats() {
 
     // Track visitor first, then fetch stats
     trackVisitor().then(() => {
+      if (!mounted) return;
       // In development, fetch immediately; in production, wait for tracking
       const delay = isDevelopment ? 0 : 500;
-      setTimeout(fetchStats, delay);
+      timeoutId = setTimeout(fetchStats, delay);
     });
 
     return () => {
       mounted = false;
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
+      }
     };
   }, []);
 

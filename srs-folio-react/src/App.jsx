@@ -10,6 +10,7 @@ import PortfolioPage from './pages/PortfolioPage'
 import ExperiencePage from './pages/ExperiencePage'
 import CertificationsPage from './pages/CertificationsPage'
 import ResearchPage from './pages/ResearchPage'
+import NotFoundPage from './pages/NotFoundPage'
 import './App.css'
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
                 <Route path="/experience" element={<ExperiencePage />} />
                 <Route path="/certifications" element={<CertificationsPage />} />
                 <Route path="/research" element={<ResearchPage />} />
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </main>
             <Footer />

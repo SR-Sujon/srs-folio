@@ -15,12 +15,15 @@ import { useLanguage } from '../contexts/LanguageContext';
 const Hero = () => {
   const { t, language } = useLanguage();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [cvVersion, setCvVersion] = useState(language === 'ja' ? 'jp' : 'global');
+  const [cvVersionSelection, setCvVersionSelection] = useState({ lang: null, version: null });
   const dropdownRef = useRef(null);
 
-  useEffect(() => {
-    setCvVersion(language === 'ja' ? 'jp' : 'global');
-  }, [language]);
+  const cvVersion =
+    cvVersionSelection.lang === language && cvVersionSelection.version
+      ? cvVersionSelection.version
+      : language === 'ja'
+        ? 'jp'
+        : 'global';
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -191,7 +194,7 @@ const Hero = () => {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 8, scale: 0.96 }}
                           transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                          className="absolute left-0 mt-2.5 z-50 w-80 sm:w-[22rem] p-3 rounded-2xl bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl border border-gray-200/90 dark:border-gray-700/80 shadow-2xl shadow-blue-500/10 dark:shadow-black/50 text-left"
+                          className="absolute left-0 mt-2.5 z-50 w-[min(22rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] p-3 rounded-2xl bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl border border-gray-200/90 dark:border-gray-700/80 shadow-2xl shadow-blue-500/10 dark:shadow-black/50 text-left"
                         >
                           {/* Dropdown Header */}
                           <div className="flex items-center justify-between px-2 pt-1 pb-2 border-b border-gray-100 dark:border-gray-700/60 mb-2">
@@ -286,7 +289,7 @@ const Hero = () => {
                             <div className="mt-2 flex flex-wrap items-center gap-1.5" role="group" aria-label="CV version selection">
                               <button
                                 type="button"
-                                onClick={() => setCvVersion('global')}
+                                onClick={() => setCvVersionSelection({ lang: language, version: 'global' })}
                                 className={`px-2.5 py-1 text-[11px] font-semibold rounded-md border transition-colors cursor-pointer ${
                                   cvVersion === 'global'
                                     ? 'bg-purple-600 text-white border-purple-600'
@@ -297,7 +300,7 @@ const Hero = () => {
                               </button>
                               <button
                                 type="button"
-                                onClick={() => setCvVersion('jp')}
+                                onClick={() => setCvVersionSelection({ lang: language, version: 'jp' })}
                                 className={`px-2.5 py-1 text-[11px] font-semibold rounded-md border transition-colors cursor-pointer ${
                                   cvVersion === 'jp'
                                     ? 'bg-purple-600 text-white border-purple-600'
@@ -308,7 +311,7 @@ const Hero = () => {
                               </button>
                               <button
                                 type="button"
-                                onClick={() => setCvVersion('me')}
+                                onClick={() => setCvVersionSelection({ lang: language, version: 'me' })}
                                 className={`px-2.5 py-1 text-[11px] font-semibold rounded-md border transition-colors cursor-pointer ${
                                   cvVersion === 'me'
                                     ? 'bg-purple-600 text-white border-purple-600'
@@ -383,7 +386,7 @@ const Hero = () => {
           </div>
         </div>
       </div>
-      <div className="bg-home dark:from-gray-900"></div>
+      <div className="bg-home dark:from-gray-950"></div>
     </section>
   );
 };

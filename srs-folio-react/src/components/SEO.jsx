@@ -4,7 +4,7 @@ const SEO = ({
   title, 
   description, 
   keywords, 
-  ogImage = '/images/og-image.jpg',
+  ogImage = '/images/publications/books/arch_scale_chaos/arch_scale_and_chaos_cover_page_front.jpg',
   ogType = 'website',
   canonicalUrl,
   schema

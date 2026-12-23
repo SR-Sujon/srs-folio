@@ -133,12 +133,12 @@ const PortfolioPage = () => {
       title: 'EDA: US-based Retail Store',
       image: '/images/portfolio/data-analytics/EDA.PNG',
       duration: '2023.11-2023.12 (1 month)',
-      description: 'Exploratory Data Analysis of a US-based reatil store highlights the sales report with interactive data visualization graphs and charts in PowerBI. This project was an internship task of The Sparks Foundation. Slicers, geographical analysis, matrix, hierarchy, tree map, bar, gauge and pie charts etc. were used to finding valuable insights from the data.',
+      description: 'Exploratory Data Analysis of a US-based retail store highlights the sales report with interactive data visualization graphs and charts in PowerBI. This project was an internship task of The Sparks Foundation. Slicers, geographical analysis, matrix, hierarchy, tree map, bar, gauge and pie charts etc. were used to finding valuable insights from the data.',
       technologies: ['Data Analytics', 'PowerBI', 'Excel', 'Data Visualization'],
       category: 'Data Analytics',
       links: [
         { type: 'youtube', url: 'https://youtu.be/UzLW6n-iJvE', icon: FaYoutube, title: 'Watch on YouTube' },
-        { type: 'github', url: 'https://github.com/SR-Sujon/thesparksfoundation/tree/main/Data Science %26 Business Analytics', icon: FaGithub, title: 'See GitHub Repo' },
+        { type: 'github', url: 'https://github.com/SR-Sujon/thesparksfoundation/tree/main/Data%20Science%20%26%20Business%20Analytics', icon: FaGithub, title: 'See GitHub Repo' },
       ],
       delay: 500,
     },
@@ -166,7 +166,6 @@ const PortfolioPage = () => {
       category: 'Web Development',
       links: [
         { type: 'github', url: 'https://github.com/SR-Sujon/BharaDibo-1/tree/master', icon: FaGithub, title: 'See GitHub Repo' },
-        { type: 'live', url: 'https://github.com/SR-Sujon/BharaDibo-1/tree/master', icon: FaGlobe, title: 'Watch on YouTube' },
       ],
       delay: 700,
     },
@@ -207,7 +206,6 @@ const PortfolioPage = () => {
       category: 'Game Development',
       links: [
         { type: 'github', url: 'https://github.com/SR-Sujon/Fullmetal-Alchemist-Redemption', icon: FaGithub, title: 'See GitHub Repo' },
-        { type: 'youtube', url: 'https://github.com/SR-Sujon/Fullmetal-Alchemist-Redemption', icon: FaYoutube, title: 'Watch on Youtube' },
       ],
       delay: 700,
     },
@@ -217,9 +215,15 @@ const PortfolioPage = () => {
 
   const filteredProjects = projects.filter(project => {
     const matchesCategory = filter === 'All' || project.category === filter;
-    const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         project.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         project.technologies.some(tech => tech.toLowerCase().includes(searchTerm.toLowerCase()));
+    const query = searchTerm.toLowerCase().trim();
+    if (!query) return matchesCategory;
+    const localizedTitle = t(`items.portfolio.items.${project.id}.title`, project.title).toLowerCase();
+    const localizedDesc = t(`items.portfolio.items.${project.id}.description`, project.description).toLowerCase();
+    const matchesSearch = project.title.toLowerCase().includes(query) ||
+                         localizedTitle.includes(query) ||
+                         project.description.toLowerCase().includes(query) ||
+                         localizedDesc.includes(query) ||
+                         project.technologies.some(tech => tech.toLowerCase().includes(query));
     return matchesCategory && matchesSearch;
   });
 

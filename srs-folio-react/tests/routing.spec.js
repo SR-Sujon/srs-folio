@@ -34,7 +34,7 @@ test.describe('Routing and Navigation Tests', () => {
     
     // Should be on certifications page
     await expect(page).toHaveURL('/certifications');
-    await expect(page).toHaveTitle(/Certifications - SR Sujon/);
+    await expect(page).toHaveTitle(/Certifications.*SR Sujon/);
   });
 
   test('should navigate to Research page', async ({ page }) => {
@@ -46,7 +46,7 @@ test.describe('Routing and Navigation Tests', () => {
     
     // Should be on research page
     await expect(page).toHaveURL('/research');
-    await expect(page).toHaveTitle(/Research.*SR Sujon/);
+    await expect(page).toHaveTitle(/Publications.*SR Sujon/);
   });
 
   test('should navigate back to homepage from dedicated pages', async ({ page }) => {
@@ -75,8 +75,8 @@ test.describe('Routing and Navigation Tests', () => {
     await page.getByRole('navigation').getByText('Certifications').first().click();
     await expect(page).toHaveURL('/certifications');
     
-    // Click Research in navbar
-    await page.getByRole('navigation').getByText('Research').first().click();
+    // Click Publications in navbar
+    await page.getByRole('navigation').getByText('Publications').first().click();
     await expect(page).toHaveURL('/research');
   });
 

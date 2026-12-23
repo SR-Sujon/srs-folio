@@ -214,7 +214,7 @@ const ExperiencePage = () => {
                     <motion.span
                       animate={{ scale: [1, 1.05, 1] }}
                       transition={{ duration: 2, repeat: Infinity }}
-                      className="px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-semibold"
+                      className="px-4 py-2 bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 rounded-full text-sm font-semibold"
                     >
                       NOW
                     </motion.span>
@@ -257,7 +257,7 @@ const ExperiencePage = () => {
                 <div className="space-y-4 mb-6">
                   <h4 className="text-xl font-bold text-gray-800 dark:text-gray-100">{t('experience.responsibilities')}:</h4>
                   {(t(`items.experience.${exp.id}.responsibilities`) || exp.responsibilities).map((resp, idx) => (
-                    <div key={idx} className="bg-gray-50 dark:bg-gray-900/60 rounded-xl p-5 border-l-4 border-blue-500 border-gray-100 dark:border-gray-800">
+                    <div key={idx} className="bg-gray-50 dark:bg-gray-900/60 rounded-xl p-5 border border-gray-100 dark:border-gray-800 border-l-4 border-l-blue-500 dark:border-l-blue-400">
                       <h5 className="font-bold text-gray-800 dark:text-gray-100 mb-2">{resp.title}</h5>
                       <p className="text-gray-700 dark:text-gray-300 leading-relaxed">{resp.details}</p>
                     </div>
@@ -274,7 +274,7 @@ const ExperiencePage = () => {
                   <div className="border-t-2 border-gray-100 dark:border-gray-800 pt-6">
                     <h4 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-4 flex items-center gap-2">
                       <FaCertificate className="text-blue-600 dark:text-blue-400" />
-                      Certifications:
+                      {t('certifications.title', 'Certifications')}:
                     </h4>
                     <div className="flex flex-wrap gap-3">
                       {exp.certificates.map((cert, idx) => (
