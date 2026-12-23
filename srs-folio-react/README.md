@@ -215,7 +215,7 @@ srs-folio-react/
 ├── vite.config.js           # Vite configuration
 ├── eslint.config.js         # ESLint configuration
 ├── vercel.json              # Vercel deployment config
-├── package.json             # Dependencies (v3.4.8)
+├── package.json             # Dependencies (v3.4.9)
 └── README.md                # This file
 ```
 
@@ -560,7 +560,7 @@ npm run build
 
 ## 📊 Project Stats
 
-- **Version**: 3.4.8
+- **Version**: 3.4.9
 - **Total Components**: 15+
 - **Total Pages**: 6 (1 landing + 4 dedicated + 404 fallback)
 - **Projects Showcased**: 14 (featuring *Oscorp Logistics* Warehouse Digital Twin)
@@ -613,7 +613,7 @@ This project is licensed under the terms specified in [LICENSE-free.txt](../LICE
 
 ## 📌 Version Management
 
-Current Version: **v3.4.8**
+Current Version: **v3.4.9**
 
 This project follows [Semantic Versioning](https://semver.org/). The version is displayed in the website footer and managed through `package.json`.
 

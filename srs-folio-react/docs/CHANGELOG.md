@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.4.9] - 2026-12-23
+
+### Added
+- Added localized 404 fallback page (`NotFoundPage.jsx`) wired to the catch-all `*` route with matching `en.json` and `ja.json` strings.
+- Added pre-paint inline theme script in `index.html` to eliminate dark-mode FOUC on load.
+- Added 11 Playwright UI/UX, dark mode, mobile, modal, routing, localized search, and SEO regression tests in `tests/ui-ux-regressions.spec.js` (43/43 tests passing).
+
+### Changed
+- Switched `Navbar` to always-on `sticky top-0 z-40` (removing the scroll jump) with `Escape`/route-change mobile menu close, ARIA attributes, and `scroll-mt-20` offsets across all 8 homepage sections.
+- Updated `HomePage` direct hash-link navigation (`/#contact`, etc.) to use `behavior: 'instant'` so deep links land immediately on the target section.
+- Moved shared blob/delay animations into `src/index.css` and removed all 5 Next.js-only `<style jsx>` blocks (zero React DOM console warnings).
+- Extracted `CertificateCard` outside `Certifications`, derived `Hero` CV version state without `useEffect`, hardened `useVisitorStats` timeout cleanup and response guards, and added Node globals override in `eslint.config.js` (0 errors, 0 warnings).
+- Updated `PortfolioPage` and `ResearchPage` search filters to match both English and localized Japanese strings.
+- Updated stale assertions in `tests/routing.spec.js` and `tests/seo.spec.js`, and synchronized root `README.md`, `srs-folio-react/README.md`, `docs/VERSION.md`, and `docs/CHANGELOG.md` for `v3.4.9`.
+
+### Fixed
+- Fixed dark-mode styling and contrast across `LanguageSwitcher` (also removed duplicate `id`), `SocialLinks`, `Skills` (live-updating unfilled bars + dark-safe accent colors), `Research`, `Contact`, `Footer`, `ExperiencePage` (restored blue left accent border), `CertificationsPage`, `ResearchPage`, and `Hero` bottom fade; wrapped `ThemeContext` `localStorage` calls in `try/catch`.
+- Fixed mobile UX: constrained Hero Resume/CV dropdown width for 320px–360px screens, lowered `Skills` `IntersectionObserver` threshold to `0.05`, and kept certificate/publication link labels visible on mobile.
+- Fixed `BookCard` lightbox stacking under the sticky navbar by rendering via `createPortal(..., document.body)` at `z-[60]`, added body scroll lock, backdrop-click close, and dialog ARIA attributes.
+- Fixed `CommandPalette` keyboard/safety edge cases: guarded `ArrowUp`/`ArrowDown` with 0 results, scrolled active item into view, switched `Ctrl+K`/`Cmd+K` listener to `document` (case-insensitive), added clipboard fallback + `useEffect` reset, and added `noopener,noreferrer` to `window.open`.
+- Fixed swapped publication IDs in `Research.jsx` (`id: 2` BSMDD, `id: 3` Elsevier), fixed EDA typo/URL encoding, removed duplicate GitHub links on BharaDibo and Fullmetal Alchemist Redemption, removed `target="_blank"` on `mailto:`, and pointed default `og:image` in `SEO.jsx` to an existing cover image (HTTP 200 across all routes).
+
 ## [3.4.8] - 2026-12-23
 
 ### Changed
